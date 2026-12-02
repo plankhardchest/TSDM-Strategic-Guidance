@@ -265,21 +265,21 @@ const DOCS = [
   current:"2025 National Security Strategy. Released 4 Dec 2025. The cover is dated November 2025.",
   says:{q:"“Each national security strategy report shall set forth the national security strategy of the United States”", cite:"50 U.S.C. 3043(b)"},
   eucom:{q:"“Enabling Europe to stand on its own feet and operate as a group of aligned sovereign nations, including by taking primary responsibility for its own defense”", cite:"2025 NSS, p. 27"},
-  takes:[], hands:["nrs","nssts","state","nis","qhsr","nds","cyber","ct","ata","nci"], sessions:["IS-9","FX"],
+  takes:[], hands:["nrs","nssts","nis","qhsr","nds","cyber","ct","ata","nci"], sessions:["IS-9","FX"],
   editions:[{d:"2015-02-06",label:"2015 NSS"},{d:"2017-12-18",label:"2017 NSS"},{d:"2021-03",label:"Interim National Security Strategic Guidance"},{d:"2022-10-12",label:"2022 NSS"},{d:"2025-12-04",label:"2025 NSS"}],
   dues:[{d:"2017-06-19",label:"150 days after 20 Jan 2017",met:"2017-12-18"},{d:"2021-06-19",label:"150 days after 20 Jan 2021",met:"2022-10-12"},{d:"2025-06-19",label:"150 days after 20 Jan 2025",met:"2025-12-04"}],
   src:[{t:"50 U.S.C. 3043",u:"https://www.law.cornell.edu/uscode/text/50/3043"},{t:"USNI News, 2025 U.S. National Security Strategy, 5 Dec 2025",u:"https://news.usni.org/2025/12/05/2025-u-s-national-security-strategy"},{t:"National Security Strategy (United States), list of editions",u:"https://en.wikipedia.org/wiki/National_Security_Strategy_(United_States)"},{t:"Federation of American Scientists, official documents list (March 2021 interim guidance)",u:"https://irp.fas.org/offdocs/"}]},
 
- {id:"state", everyYears:4, often:"Every four years.", oftenCite:"GPRA Modernization Act, OMB Circular A-11", code:"Strategic Plan", name:"Department of State Agency Strategic Plan, Fiscal Years 2026 to 2030", who:"State", parent:"nss", kind:"other",
+ {id:"state", everyYears:4, often:"Every four years.", oftenCite:"5 U.S.C. 306(a). GPRA Modernization Act, OMB Circular A-11", code:"State Strategic Plan", name:"Department of State Agency Strategic Plan, Fiscal Years 2026 to 2030", who:"State", parent:null, kind:"other",
   author:"Secretary of State", forWhom:null,
-  basis:"GPRA Modernization Act. OMB Circular A-11, section 230.",
+  basis:"This is the Department\u2019s agency strategic plan under 5 U.S.C. 306. It is not a national security strategy required by statute, as the NDS is. It replaced the State and USAID Joint Strategic Plan. GPRA Modernization Act. OMB Circular A-11, section 230.",
   timing:"Every four years. The plan for fiscal years 2026 to 2030 was due no later than February 2026.",
   current:"Published 15 Jan 2026.",
   says:{q:"“aligns with the President’s National Security Strategy”", cite:"Department of State, FY 2027 Congressional Budget Justification"},
-  takes:["nss"], hands:["jrs"], sessions:["IS-9"],
+  takes:[], hands:["jrs"], sessions:["IS-9"],
   editions:[{d:"2026-01-15",label:"Agency Strategic Plan FY 2026 to 2030"}],
   dues:[{d:"2026-02",label:"February 2026",met:"2026-01-15"}],
-  src:[{t:"Department of State, Agency Strategic Plan FY 2026-2030",u:"https://www.state.gov/wp-content/uploads/2026/01/Agency-Strategic-Plan-for-Fiscal-Years-2026-2030.pdf"},{t:"Department of State, FY 2027 Congressional Budget Justification",u:"https://www.state.gov/wp-content/uploads/2026/04/FY2027-Department-of-State-Congressional-Budget-Justification-Final-4.3.2026.pdf"},{t:"OMB Circular A-11 (2025), section 230",u:"https://www.whitehouse.gov/wp-content/uploads/2025/08/s230.pdf"}]},
+  src:[{t:"State and USAID Joint Strategic Plan, FY 2022 to 2026",u:"https://uatweb.usaid.gov/sites/default/files/2022-05/Final_State-USAID_FY_2022-2026_Joint_Strategic_Plan_29MAR2022.pdf"},{t:"Department of State, Agency Strategic Plan FY 2026-2030",u:"https://www.state.gov/wp-content/uploads/2026/01/Agency-Strategic-Plan-for-Fiscal-Years-2026-2030.pdf"},{t:"Department of State, FY 2027 Congressional Budget Justification",u:"https://www.state.gov/wp-content/uploads/2026/04/FY2027-Department-of-State-Congressional-Budget-Justification-Final-4.3.2026.pdf"},{t:"OMB Circular A-11 (2025), section 230",u:"https://www.whitehouse.gov/wp-content/uploads/2025/08/s230.pdf"}]},
 
  {id:"ics", lastNote:"One per mission", often:"A four-year plan.", oftenCite:"18 FAM 301.2", code:"ICS", name:"Integrated Country Strategy", who:"Chief of Mission", parent:"jrs", kind:"other",
   author:"Chief of Mission, with the mission's country team", forWhom:null,
@@ -1539,6 +1539,7 @@ function addLink(a,b,hat,w){ if(!byId[a]||!byId[b]||colOf[a]>=colOf[b])return; c
 DOCS.forEach(d=>{ if(d.parent)addLink(d.parent,d.id); (d.takes||[]).forEach(t=>addLink(t,d.id)); (d.hands||[]).forEach(h=>addLink(d.id,h)); });
 HATS.forEach(([a,b,l])=>addLink(a,b,l));
 /* who issues it and who requires it: thin ribbons from the two starting blocks and from each department */
+addLink("nss","state",null,true);
 DOCS.filter(d=>d.kind==="dept").forEach(d=>{ addLink("pres",d.id,null,true); (d.docs||[]).forEach(x=>addLink(d.id,x,null,true)); });
 if(typeof STATUTE!=="undefined")STATUTE.forEach(([id,t,cite])=>{ addLink("law",id,null,true); LINKNOTES["law>"+id]={t,cite}; });
 const ins={},outs={}; DOCS.forEach(d=>{ins[d.id]=[];outs[d.id]=[];});
@@ -1606,6 +1607,10 @@ DOCS.filter(d=>d.kind==="agy"&&d.up&&P[d.up]&&P[d.id]).forEach(d=>{ const l={a:d
 DOCS.filter(d=>d.named).forEach(d=>d.named.forEach(([a,t,cite])=>{ if(!byId[a]||!P[a])return;
   const l={a,b:d.id,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note={t,cite};
   l.el=mk("path",{class:"rb thin","data-link":l.i,"stroke-opacity":0,d:tieD(P[a],P[d.id])}); l.el.style.pointerEvents="none"; $("rb").appendChild(l.el); }));
+/* agency documents: dashed ties from an agency to the documents it prepares */
+DOCS.filter(d=>d.kind==="agy"&&d.docs).forEach(d=>d.docs.forEach(x=>{ if(!byId[x]||!P[x]||!P[d.id])return;
+  const l={a:d.id,b:x,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note=d.tie?{t:"Prepares this document. "+d.tie[0],cite:d.tie[1]}:null;
+  l.el=mk("path",{class:"rb thin","data-link":l.i,"stroke-opacity":0,d:tieD(P[d.id],P[x])}); l.el.style.pointerEvents="none"; $("rb").appendChild(l.el); }));
 { const bt=mk("text",{id:"bandT",class:"d",x:BX,y:BT-28,style:"font-size:13px;font-weight:600;fill:var(--mute)"}); bt.textContent="Agencies, by department"; $("gg").appendChild(bt);
   BANDH.forEach(b=>{ b.el=mk("text",{class:"d",x:b.x,y:b.y,style:"font-size:12px;font-weight:600;fill:var(--dept)"}); b.el.textContent=byId[b.id].code; $("gg").appendChild(b.el); }); }
 DOCS.forEach(d=>{
@@ -1644,7 +1649,7 @@ const LMAX=6, LDEF=6; const STEPS=["President","Core chain","War Department","Ot
 const CORE=new Set(["nds","nms","jscp","cpg","gfmig","dpg","gcp","ts","ccp","oplan","ps","nato","natoms","dda","natorp","natoct","noragr","nortor","norjs","norstrat","normod"]);
 const lvl=id=>{const k=byId[id]&&byId[id].kind; return (k==="dept"||k==="agy")?6:id==="law"?1:(k==="ppbe"||k==="cong")?5:(k==="nat"||id==="ucp")?1:CORE.has(id)?2:(k==="def"||k==="cocom")?3:4;};
 const S={level:LDEF,extra:new Set(),sel:null,peer:null,link:null,filter:null,hover:null,hoverL:null,focus:false,chain:false,more:false,ov:false,hide:false,cmd:null};
-const VIEWS=[["all","All"],["cong","Congress"],["exec","President and executive branch"],["dow","DoW"],["coc","COCOMs"]];
+const VIEWS=[["all","All"],["cong","Congress"],["exec","President and executive branch"],["dow","DoW"],["coc","CCMDs"]];
 const viewOf=()=>{const f=S.filter; return !f?"all":f.t==="law"?"cong":f.t==="svc"?"dow":f.t==="view"?f.k:null;};
 const cmdOk=id=>!byId[id].cmd||byId[id].cmd===S.cmd;
 const cq=d=>S.cmd==="EUCOM"?d.eucom:((COMMANDS[S.cmd]||{}).q||{})[d.id];
@@ -1675,7 +1680,7 @@ function filterSet(){
   if(f.t==="fam"){const m=new Set(DOCS.filter(d=>d.kind===f.k).map(d=>d.id)),s=new Set(m);LINKS.forEach(l=>{if(m.has(l.a))s.add(l.b);if(m.has(l.b))s.add(l.a);});s.members=m;return s;}
   return null;
 }
-const agyOn=id=>{ const a=byId[id], s=S.sel&&byId[S.sel]; return !!(S.full||(s&&(s.id===id||s.id===a.up||(s.kind==="agy"&&s.up===a.up)))||(filterSet()&&filterSet().has(id))); };
+const agyOn=id=>{ const a=byId[id], s=S.sel&&byId[S.sel]; return !!(S.full||!S.filter||(s&&(s.id===id||s.id===a.up||(s.kind==="agy"&&s.up===a.up)||(!isOrg(s)&&(((a.docs||[]).includes(s.id))||(a.named||[]).some(n=>n[0]===s.id)))))||(filterSet()&&filterSet().has(id))); };
 const vis=id=>cmdOk(id)&&(byId[id].kind!=="agy"||agyOn(id));
 const peersVis=()=>S.level>=3||S.extra.has("@peers")||(S.filter&&S.filter.t==="les"&&PEERS.some(p=>!p.me&&p.sessions.includes(S.filter.k))||(S.filter&&S.filter.t==="svc"));
 function lineage(id){
@@ -1787,7 +1792,7 @@ function drawSide(){
       +`<p class="nm">${d.name.toLowerCase()!==d.code.toLowerCase()?esc(d.name):""}</p>`+(d.author?`<p class="by">${esc(d.author)}</p>`:"")
       +stats(d)+(isOrg(d)?openLink(((d.src||[]).find(x=>x.u)||{}).u,"Open the source"):openLink(d.id==="ps"?psLink():DOCLINK[d.id]))+`<dl>`+quote(d.says,false)+(euTop?quote(cQ,true):"")
       +(isOrg(d)?`<div><dt>Part of</dt>${chips([d.kind==="agy"?d.up:"pres"])}</div>`+(d.kind==="dept"&&DOCS.some(a=>a.up===d.id)?`<div><dt>Includes</dt>${chips(DOCS.filter(a=>a.up===d.id).map(a=>a.id))}</div>`:"")
-        :((ins2.some(i=>i==="pres"||byId[i].kind==="dept")?`<div><dt>Issued by</dt>${chips(ins2.filter(i=>i==="pres"||byId[i].kind==="dept"))}</div>`:"")+(ins2.includes("law")?`<div><dt>Required by law</dt>${chips(["law"])}</div>`:"")
+        :((DOCS.some(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id))?`<div><dt>Prepared by</dt>${chips(DOCS.filter(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id)).map(o=>o.id))}</div>`:"")+(ins2.some(i=>i==="pres"||byId[i].kind==="dept")?`<div><dt>Issued by</dt>${chips(ins2.filter(i=>i==="pres"||byId[i].kind==="dept"))}</div>`:"")+(ins2.includes("law")?`<div><dt>Required by law</dt>${chips(["law"])}</div>`:"")
         +(ins2.some(i=>i!=="pres"&&i!=="law"&&byId[i].kind!=="dept")?`<div><dt>Takes from</dt>${chips(ins2.filter(i=>i!=="pres"&&i!=="law"&&byId[i].kind!=="dept"))}</div>`:"")
         +(outs2.length?`<div><dt>${d.id==="pres"?"Leads to":"Hands to"}</dt>${chips(outs2)}</div>`:"")))+`</dl>`
       +`<dl class="rest">`
