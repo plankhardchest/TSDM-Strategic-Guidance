@@ -212,6 +212,7 @@ html.mob .side>.fam{padding-right:52px;margin-top:-34px;min-height:20px}
 html.mob .side>.fam+h2{margin-top:6px}
 html.mob .lesm{position:fixed;left:10px;right:10px;top:104px;grid-template-columns:repeat(4,1fr)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:370px){html.mob .lv .l{display:none}}
 </style>
 </head>
 <body>
@@ -1297,7 +1298,7 @@ requestAnimationFrame(()=>{document.querySelectorAll("[data-peer]").forEach(g=>{
 requestAnimationFrame(()=>document.querySelectorAll(".nd text.c").forEach(t=>{try{if(t.getComputedTextLength()>DX-30){t.setAttribute("textLength",DX-30);t.setAttribute("lengthAdjust","spacingAndGlyphs");}}catch(_){}}));
 
 /* ---- state ---- */
-const LMAX=5; const lvl=id=>Math.min(LMAX,colOf[id]+1);
+const LMAX=6; const lvl=id=>(byId[id]&&(byId[id].kind==="ppbe"||byId[id].kind==="cong"))?6:Math.min(5,colOf[id]+1);
 const S={level:LMAX,extra:new Set(),sel:null,peer:null,link:null,filter:null,hover:null,hoverL:null,focus:false,chain:false,more:false,ov:false,hide:false,cmd:"EUCOM"};
 const cmdOk=id=>!byId[id].cmd||byId[id].cmd===S.cmd;
 const cq=d=>S.cmd==="EUCOM"?d.eucom:((COMMANDS[S.cmd]||{}).q||{})[d.id];
@@ -1322,7 +1323,7 @@ function filterSet(){
   return null;
 }
 const vis=id=>cmdOk(id)&&(lvl(id)<=S.level||S.extra.has(id)||!!(filterSet()&&filterSet().has(id)));
-const peersVis=()=>S.level>=LMAX||S.extra.has("@peers")||(S.filter&&S.filter.t==="les"&&PEERS.some(p=>!p.me&&p.sessions.includes(S.filter.k))||(S.filter&&S.filter.t==="svc"));
+const peersVis=()=>S.level>=5||S.extra.has("@peers")||(S.filter&&S.filter.t==="les"&&PEERS.some(p=>!p.me&&p.sessions.includes(S.filter.k))||(S.filter&&S.filter.t==="svc"));
 function lineage(id){
   const set=new Set([id]), ls=new Set(), up=[id], dn=[id], su=new Set([id]), sd=new Set([id]);
   while(up.length){const x=up.pop();ins[x].forEach(l=>{ls.add(l);set.add(l.a);if(!su.has(l.a)){su.add(l.a);up.push(l.a);}});}
@@ -1353,7 +1354,7 @@ function paint(){
   { const t=nodeEl.ps.querySelector("text.d"); if(t)t.textContent=lastTxt(eff(byId.ps)); }
   LINKS.forEach(l=>{const off=!cmdOk(l.a)||!cmdOk(l.b);l.el.classList.toggle("off",off);if(l.lab)l.lab.classList.toggle("off",off);});
   paintLinks();
-  $("lv").innerHTML='<span class="l">Levels</span>'+[1,2,3,4,5].map(n=>`<button data-lv="${n}" aria-pressed="${S.level===n}" aria-label="Show levels 1 to ${n}">${n}</button>`).join("");
+  $("lv").innerHTML='<span class="l">Levels</span>'+[1,2,3,4,5,6].map(n=>`<button data-lv="${n}" aria-pressed="${S.level===n}" aria-label="Show levels 1 to ${n}">${n}</button>`).join("");
   $("chain").setAttribute("aria-pressed",S.chain);
   drawLegend(); drawSide(); drawShow(); drawCap();
   $("side").classList.toggle("open",mob()&&!S.hide&&!!((S.sel&&S.focus)||S.peer||L||S.filter||S.ov));
