@@ -270,10 +270,10 @@ const DOCS = [
   dues:[{d:"2017-06-19",label:"150 days after 20 Jan 2017",met:"2017-12-18"},{d:"2021-06-19",label:"150 days after 20 Jan 2021",met:"2022-10-12"},{d:"2025-06-19",label:"150 days after 20 Jan 2025",met:"2025-12-04"}],
   src:[{t:"50 U.S.C. 3043",u:"https://www.law.cornell.edu/uscode/text/50/3043"},{t:"USNI News, 2025 U.S. National Security Strategy, 5 Dec 2025",u:"https://news.usni.org/2025/12/05/2025-u-s-national-security-strategy"},{t:"National Security Strategy (United States), list of editions",u:"https://en.wikipedia.org/wiki/National_Security_Strategy_(United_States)"},{t:"Federation of American Scientists, official documents list (March 2021 interim guidance)",u:"https://irp.fas.org/offdocs/"}]},
 
- {id:"state", everyYears:4, often:"Every four years.", oftenCite:"5 U.S.C. 306(a). GPRA Modernization Act, OMB Circular A-11", code:"State Strategic Plan", name:"Department of State Agency Strategic Plan, Fiscal Years 2026 to 2030", who:"State", parent:null, kind:"other",
+ {id:"state", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a). GPRA Modernization Act, OMB Circular A-11", code:"State Strategic Plan", name:"Department of State Agency Strategic Plan, Fiscal Years 2026 to 2030", who:"State", parent:null, kind:"other",
   author:"Secretary of State", forWhom:null,
   basis:"This is the Department\u2019s agency strategic plan under 5 U.S.C. 306. It is not a national security strategy required by statute, as the NDS is. It replaced the State and USAID Joint Strategic Plan. GPRA Modernization Act. OMB Circular A-11, section 230.",
-  timing:"Every four years. The plan for fiscal years 2026 to 2030 was due no later than February 2026.",
+  timing:"With each new presidential term. The plan for fiscal years 2026 to 2030 was due no later than February 2026.",
   current:"Published 15 Jan 2026.",
   says:{q:"“aligns with the President’s National Security Strategy”", cite:"Department of State, FY 2027 Congressional Budget Justification"},
   takes:[], hands:["jrs"], sessions:["IS-9"],
@@ -340,7 +340,7 @@ const DOCS = [
   current:"CJCSI 3110.01L, 2023 Joint Strategic Campaign Plan, 5 Jan 2024. Classified.",
   takes:["nms","cpg","gfmig","ucp"], hands:["ts","ccp","gcp"], sessions:["IS-12","IS-19"],
   editions:[{d:"2024-01-05",label:"2023 JSCP (CJCSI 3110.01L)"}], dues:[],
-  src:[{t:"CJCS Current Directives, 1 May 2025",u:"https://www.jcs.mil/Portals/36/Documents/Library/SupportDocs/CJCS Reports/CJCS CURRENT DIRECTIVES - 1 May 2025.pdf"},{t:"CJCSI 3100.01F, 29 Jan 2024",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3100.01F.pdf"}]},
+  src:[{t:"CJCS Current Directives, 1 Jan 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/SupportDocs/CJCS%20Reports/CJCS%20CURRENT%20DIRECTIVES%20-%201%20Jan%202026.pdf"},{t:"CJCSI 3100.01F, 29 Jan 2024",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%203100.01F.pdf"}]},
 
  {id:"ts", code:"Theater Strategy", name:"Theater strategy", who:"EUCOM commander", parent:"jscp", kind:"cocom",
   author:"Combatant commander. EUCOM is the worked example.", forWhom:null,
@@ -353,11 +353,11 @@ const DOCS = [
 
  {id:"ccp", code:"Campaign Plan", name:"Combatant command campaign plan (CCP)", who:"EUCOM commander", parent:"ts", kind:"cocom",
   author:"Combatant commander", forWhom:null,
-  basis:"JP 5-0. CJCSI 3141.01F, Management and Review of Campaign and Contingency Plans, 31 Jan 2019.",
+  basis:"JP 5-0. CJCSI 3141.01G, Review and Management of Contingency and Campaign Plans, 24 Sep 2026.",
   timing:null, current:null,
   takes:["ts","jscp","cpg"], hands:["ps"], sessions:["IS-12","FX"],
   editions:[], dues:[],
-  src:[{t:"CJCS Current Directives, 1 Jan 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/SupportDocs/CJCS Reports/CJCS CURRENT DIRECTIVES - 1 Jan 2026.pdf"},{t:"JP 5-0, Joint Planning, 1 Dec 2020",u:"https://www.jcs.mil/Doctrine/DOCNET/JP-5-0-Joint-Planning"},{t:"CJCSI 3141.01F",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3141.01F.pdf"}]},
+  src:[{t:"CJCS Current Directives, 1 Jan 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/SupportDocs/CJCS%20Reports/CJCS%20CURRENT%20DIRECTIVES%20-%201%20Jan%202026.pdf"},{t:"JP 5-0, Joint Planning, 1 Dec 2020",u:"https://www.jcs.mil/Doctrine/DOCNET/JP-5-0-Joint-Planning"},{t:"CJCSI 3141.01G, 24 Sep 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/cjcsi%203141.01g.pdf"}]},
 
  {id:"ps", everyYears:1, often:"Every year, after the budget request arrives.", oftenCite:"CRS IF10515, 4 Dec 2025", code:"Posture Statement", name:"Combatant command posture statement", who:"EUCOM commander", parent:"ccp", kind:"cocom",
   author:"Commander, U.S. European Command", forWhom:"Senate and House Armed Services Committees",
@@ -371,12 +371,13 @@ const DOCS = [
 
  {id:"jfrp", code:"JFRP", name:"Joint Force Requirements Process", who:"Chairman", parent:null, kind:"def",
   author:"Chairman of the Joint Chiefs of Staff. Joint Requirements Oversight Council.", forWhom:null,
-  basis:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities, 20 Aug 2025. CJCSI 5123.01J, 15 Jan 2026.",
+  basis:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities, 20 Aug 2025, released again under the War title on 7 Nov 2025. CJCSI 5123.01J, 15 Jan 2026.",
   timing:null,
-  current:"CJCSI 5123.01J, 15 Jan 2026, with Change 1 of 5 Aug 2026. Manual CJCSM 5123.01A, 5 Aug 2026. It replaced JCIDS.",
+  current:"CJCSI 5123.01J, 15 Jan 2026, with Change 1 of 5 Aug 2026. Manual CJCSM 5123.01A, 5 Aug 2026. It replaced JCIDS. The JROC ranks the Joint Operational Problems, which the memorandum called Key Operational Problems. Each budget cycle the Requirements and Resourcing Alignment Board, co-chaired by the Vice Chairman and the Deputy Secretary of War, takes topics from the top of that list, issues programming guidance and recommends funding from the Joint Acceleration Reserve. The reserve is held back from top line Fiscal Guidance, beginning with the FY 2027 budget cycle. No public record was found on 3 Dec 2026 that the board has met.",
+  says:{q:"“the Department's single decision forum for aligning fiscal resources”", cite:"Memorandum of 7 Nov 2025, Attachment 1"},
   takes:["nds"], hands:[], sessions:["IS-20"],
-  editions:[{d:"2025-08-20",label:"Memorandum ends JCIDS"},{d:"2026-01-15",label:"CJCSI 5123.01J"}], dues:[],
-  src:[{t:"Secretary’s memorandum, 20 Aug 2025",u:"https://www.airandspaceforces.com/app/uploads/2025/08/SecDef-Memo-20-Aug-2025.pdf"},{t:"Warfighting Acquisition University, 2026 Joint Force Requirements Process overview",u:"https://www.waru.edu/sites/default/files/2026-01/RRQM%20005%20Joint%20Force%20Requirements%20Process%20Overview.pdf"},{t:"Azcuna Dynamics, What replaced JCIDS? (dates of the instruction and manual)",u:"https://www.azcunadynamics.com/blog/what-replaced-jcids"}]},
+  editions:[{d:"2025-08-20",label:"Memorandum ends JCIDS"},{d:"2025-11-07",label:"Memorandum released again"},{d:"2026-01-15",label:"CJCSI 5123.01J"}], dues:[],
+  src:[{t:"Secretary’s memorandum, 7 Nov 2025, with Attachments 1 to 5",u:"https://media.defense.gov/2025/Nov/10/2003819442/-1/-1/1/REFORMING-THE-JOINT-REQUIREMENTS-PROCESS-TO-ACCELERATE-FIELDING-OF-WARFIGHTING-CAPABILITIES.PDF"},{t:"Secretary’s memorandum, 20 Aug 2025",u:"https://www.airandspaceforces.com/app/uploads/2025/08/SecDef-Memo-20-Aug-2025.pdf"},{t:"Deputy Secretary of War, Mission Engineering and Integration Activity Charter, 2026",u:"https://www.waru.edu/sites/default/files/2026-05/MEIA%20Charter%20-%202026.pdf"},{t:"CJCSI 5123.01J, 15 Jan 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%205123.01J.pdf"},{t:"Warfighting Acquisition University, 2026 Joint Force Requirements Process overview",u:"https://www.waru.edu/sites/default/files/2026-01/RRQM%20005%20Joint%20Force%20Requirements%20Process%20Overview.pdf"},{t:"Azcuna Dynamics, What replaced JCIDS? (dates of the instruction and manual)",u:"https://www.azcunadynamics.com/blog/what-replaced-jcids"}]},
 
  {id:"dpg", often:"Every year, in February.", oftenCite:"10 U.S.C. 113(g)(2)", code:"DPG", name:"Defense Planning Guidance", who:"Secretary of War", parent:"nds", kind:"def",
   author:"Secretary of War, with the advice of the Chairman", forWhom:"Military departments, service chiefs, combatant commanders, defense agencies",
@@ -401,7 +402,7 @@ const DOCS = [
   current:"Not public.",
   takes:["nds"], hands:["jscp"], sessions:["IS-19"],
   editions:[], dues:[],
-  src:[{t:"CJCS Guide 3130",u:"https://www.jcs.mil/Portals/36/Documents/Library/Handbooks/CJCS%20Guide%203130.pdf"},{t:"CJCSI 3100.01F, Enclosure E, Global Force Management",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3100.01F.pdf"}]},
+  src:[{t:"CJCS Guide 3130",u:"https://www.jcs.mil/Portals/36/Documents/Library/Handbooks/CJCS%20Guide%203130.pdf"},{t:"CJCSI 3100.01F, Enclosure E, Global Force Management",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%203100.01F.pdf"}]},
 
  {id:"npr", code:"NPR", name:"Nuclear Posture Review", who:"Secretary of War", parent:"nds", kind:"def",
   author:"Secretary of War", forWhom:null, basis:null, timing:null,
@@ -518,7 +519,7 @@ const DOCS = [
   current:"Not public.",
   takes:["nms"], hands:[], sessions:[],
   editions:[], dues:[],
-  src:[{t:"10 U.S.C. 153",u:"https://www.law.cornell.edu/uscode/text/10/153"},{t:"CJCSM 3105.01C, Joint Risk Analysis Methodology, 10 Jul 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/Manuals/CJCSM 3105.01C.pdf"}]},
+  src:[{t:"10 U.S.C. 153",u:"https://www.law.cornell.edu/uscode/text/10/153"},{t:"CJCSM 3105.01C, Joint Risk Analysis Methodology, 10 Jul 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/Manuals/CJCSM%203105.01C.pdf"}]},
 
  {id:"nato", cmd:"EUCOM", code:"NATO Strategic Concept", name:"NATO 2022 Strategic Concept", who:"NATO", parent:null, kind:"ally",
   author:"NATO Heads of State and Government", forWhom:null, basis:null, timing:null,
@@ -621,7 +622,7 @@ const DOCS = [
  {id:"nes", code:"Nuclear Employment Strategy", name:"Report on the Nuclear Employment Strategy of the United States", who:"President. Secretary reports.", parent:"npr", kind:"def",
   author:"The President issues the employment guidance. The Secretary submits the report.", forWhom:"Congress",
   basis:"10 U.S.C. 491.",
-  timing:"A report to Congress when the President issues a new strategy. A briefing to the defense committees by 15 March each year.",
+  timing:"A report to Congress at least 60 days before the President puts a changed strategy into effect. A briefing to the defense committees by 15 March each year.",
   current:"Report submitted 15 Nov 2024.",
   takes:["npr"], hands:[], sessions:[],
   editions:[{d:"2020",label:"2020 report"},{d:"2024-11-15",label:"2024 report"}], dues:[],
@@ -629,10 +630,10 @@ const DOCS = [
 
  {id:"gcp", code:"GCPs", name:"Global Campaign Plans", who:"Chairman", parent:"jscp", kind:"def",
   author:"Chairman of the Joint Chiefs of Staff. Tasked through the JSCP.", forWhom:"Combatant commanders",
-  basis:"CJCSI 3100.01F, Joint Strategic Planning System, 29 Jan 2024. CJCSI 3141.01F, 31 Jan 2019.",
-  timing:null, current:"Not public.",
+  basis:"CJCSI 3100.01F, Joint Strategic Planning System, 29 Jan 2024. CJCSI 3141.01G, 24 Sep 2026.",
+  timing:null, current:"CJCSI 3110.20, Global Campaign Plans, 13 Sep 2024. Classified (S/REL). Not public.",
   takes:["jscp"], hands:["ccp"], sessions:[], editions:[], dues:[],
-  src:[{t:"CJCSI 3141.01F, Management and Review of Campaign and Contingency Plans",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3141.01F.pdf"},{t:"Army War College, Global and Functional Campaign Plans",u:"https://ssl.armywarcollege.edu/dde/learningmodules/jsps/terms/gfcp.cfm"},{t:"CJCSI 3100.01F",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3100.01F.pdf"}]},
+  src:[{t:"CJCS Current Directives, 1 Jan 2026 (lists CJCSI 3110.20, Global Campaign Plans, 13 Sep 2024)",u:"https://www.jcs.mil/Portals/36/Documents/Library/SupportDocs/CJCS%20Reports/CJCS%20CURRENT%20DIRECTIVES%20-%201%20Jan%202026.pdf"},{t:"CJCSI 3141.01G, Review and Management of Contingency and Campaign Plans, 24 Sep 2026",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/cjcsi%203141.01g.pdf"},{t:"Army War College, Global and Functional Campaign Plans",u:"https://ssl.armywarcollege.edu/dde/learningmodules/jsps/terms/gfcp.cfm"},{t:"CJCSI 3100.01F",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%203100.01F.pdf"}]},
 
  {id:"natoct", cmd:"EUCOM", often:"A four-year cycle.", oftenCite:"NATO Defence Planning Process", code:"NATO Capability Targets", name:"NATO capability targets", who:"NATO Defence Ministers", parent:"natorp", kind:"ally",
   author:"NATO Defence Ministers, through the NATO Defence Planning Process", forWhom:"Each Ally",
@@ -650,7 +651,7 @@ const DOCS = [
   says:{q:"“The joint force’s answer to the NDS call” is the Joint Warfighting Concept.", cite:"Joint Force Quarterly 111, 4th Quarter 2023"},
   takes:["nds"], hands:["jfrp"], sessions:[],
   editions:[], dues:[],
-  src:[{t:"Joint Force Quarterly 111, A Symphony of Capabilities, 4th Quarter 2023",u:"https://ndupress.ndu.edu/Portals/68/Documents/jfq/jfq-111/jfq-111_4-15_Walsh-Huber.pdf"},{t:"DefenseScoop, US military publishes new joint warfighting doctrine, 13 Sep 2023",u:"https://defensescoop.com/2023/09/13/us-military-publishes-new-joint-warfighting-doctrine/"},{t:"CJCSI 3030.01B, 1 Jul 2025",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI 3030.01B.pdf"},{t:"JP 1, Volume 1, Joint Warfighting, 27 Aug 2023",u:"https://keystone.ndu.edu/Portals/86/Joint Warfighting.pdf"},{t:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities"}]},
+  src:[{t:"Joint Force Quarterly 111, A Symphony of Capabilities, 4th Quarter 2023",u:"https://ndupress.ndu.edu/Portals/68/Documents/jfq/jfq-111/jfq-111_4-15_Walsh-Huber.pdf"},{t:"DefenseScoop, US military publishes new joint warfighting doctrine, 13 Sep 2023",u:"https://defensescoop.com/2023/09/13/us-military-publishes-new-joint-warfighting-doctrine/"},{t:"CJCSI 3030.01B, 1 Jul 2025",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%203030.01B.pdf"},{t:"JP 1, Volume 1, Joint Warfighting, 27 Aug 2023",u:"https://keystone.ndu.edu/Portals/86/Joint%20Warfighting.pdf"},{t:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities"}]},
 
  {id:"dowai", code:"DoW AI Strategy", name:"Artificial Intelligence Strategy for the Department of War", who:"Secretary of War", parent:"eo", kind:"def",
   author:"Secretary of War", forWhom:"Senior Pentagon leadership, commanders of the combatant commands, defense agency and field activity directors",
@@ -849,57 +850,57 @@ const DOCS = [
   editions:[], dues:[],
   src:[{t:"JP 5-0, Joint Planning, executive summary",u:"https://www.usmcu.edu/Portals/218/JP%205-0%20Executive%20Summary.pdf"},{t:"10 U.S.C. 113",u:"https://www.law.cornell.edu/uscode/text/10/113"}]},
 
- {id:"dowsp", everyYears:4, often:"Every four years.", oftenCite:"GPRA Modernization Act, OMB Circular A-11", code:"DoW Strategic Plan", name:"Department of War Strategic Plan, Fiscal Years 2026 to 2030", who:"Secretary of War", parent:null, kind:"def",
+ {id:"dowsp", everyYears:4, often:"With each new presidential term.", oftenCite:"GPRA Modernization Act, OMB Circular A-11", code:"DoW Strategic Plan", name:"Department of War Strategic Plan, Fiscal Years 2026 to 2030", who:"Secretary of War", parent:null, kind:"def",
   author:"Department of War", forWhom:null,
-  basis:"GPRA Modernization Act. OMB Circular A-11, section 230.", timing:"Every four years.",
+  basis:"GPRA Modernization Act. OMB Circular A-11, section 230.", timing:"With each new presidential term.",
   current:"Fiscal years 2026 to 2030. The file is dated 6 Apr 2026. It carries the fiscal year 2027 Agency Performance Plan.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026-04-06",label:"FY 2026 to 2030 plan"}], dues:[],
   src:[{t:"Department of War Strategic Plan, Fiscal Years 2026 to 2030",u:"https://dam.defense.gov/Portals/47/Documents/Strategic%20Management%20Plan/FY26-30%20DoW%20Strategic%20Plan%206Apr2026%20r18.pdf?ver=hXqjVWlYOwuL98sd_5C6Hw%3D%3D"}]},
 
- {id:"dhssp", everyYears:4, often:"Every four years.", oftenCite:"GPRA Modernization Act", code:"DHS Strategic Plan", name:"Department of Homeland Security Strategic Plan, Fiscal Years 2023 to 2027", who:"Homeland Security", parent:"qhsr", kind:"other",
+ {id:"dhssp", everyYears:4, often:"With each new presidential term.", oftenCite:"GPRA Modernization Act", code:"DHS Strategic Plan", name:"Department of Homeland Security Strategic Plan, Fiscal Years 2023 to 2027", who:"Homeland Security", parent:"qhsr", kind:"other",
   author:"Secretary of Homeland Security", forWhom:null,
-  basis:"GPRA Modernization Act of 2010.", timing:"Every four years.",
+  basis:"GPRA Modernization Act of 2010.", timing:"With each new presidential term.",
   current:"Fiscal years 2023 to 2027. Published November 2024. No plan for fiscal years 2026 to 2030 was found.",
   takes:["qhsr"], hands:[], sessions:[],
   editions:[{d:"2024-11",label:"FY 2023 to 2027 plan"}], dues:[],
   src:[{t:"DHS Strategic Plan, Fiscal Years 2023 to 2027",u:"https://dhs.gov/sites/default/files/2024-11/24_1119_plcy_dhs-strategic-plan-fy23-27.pdf"},{t:"DHS, Strategic Planning",u:"https://dhs.gov/strategic-planning"},{t:"GAO-25-107269, Quadrennial Homeland Security Review",u:"https://www.gao.gov/assets/gao-25-107269.pdf"}]},
 
- {id:"treassp", everyYears:4, often:"At least every four years.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Treasury Strategic Plan", name:"U.S. Department of the Treasury Strategic Plan, 2026 to 2030", who:"Treasury", parent:null, kind:"other",
+ {id:"treassp", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Treasury Strategic Plan", name:"U.S. Department of the Treasury Strategic Plan, 2026 to 2030", who:"Treasury", parent:null, kind:"other",
   author:"Secretary of the Treasury", forWhom:null,
-  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency issues a strategic plan at least every four years, with the President\u2019s budget in the second year of a presidential term. It covers at least four years.",
+  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",
   current:"Strategic Plan for Fiscal Years 2026 to 2030. The day it was published was not found.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026",label:"FYs 2026 to 2030"}], dues:[],
   src:[{t:"U.S. Treasury Strategic Plan 2026-2030",u:"https://home.treasury.gov/system/files/266/Treasury_Strategic_Plan_2026-2030.pdf"},{t:"GAO, agency strategic plan requirements, 5 U.S.C. 306",u:"https://www.gao.gov/assets/agency_strategic_plan.pdf"}]},
 
- {id:"dojsp", everyYears:4, often:"At least every four years.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Justice Strategic Plan", name:"Department of Justice Strategic Plan, Fiscal Years 2026 to 2030", who:"Justice", parent:null, kind:"other",
+ {id:"dojsp", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Justice Strategic Plan", name:"Department of Justice Strategic Plan, Fiscal Years 2026 to 2030", who:"Justice", parent:null, kind:"other",
   author:"Attorney General", forWhom:null,
-  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency issues a strategic plan at least every four years, with the President\u2019s budget in the second year of a presidential term. It covers at least four years.",
+  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",
   current:"Strategic Plan for Fiscal Years 2026 to 2030. The day it was published was not found.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026",label:"FYs 2026 to 2030"}], dues:[],
   src:[{t:"Department of Justice, FYs 2026-2030 Strategic Plan",u:"https://www.justice.gov/media/1462266/dl"},{t:"GAO, agency strategic plan requirements, 5 U.S.C. 306",u:"https://www.gao.gov/assets/agency_strategic_plan.pdf"}]},
 
- {id:"dotsp", everyYears:4, often:"At least every four years.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Transportation Strategic Plan", name:"U.S. Department of Transportation Strategic Plan, FY 2026 to 2030", who:"Transportation", parent:null, kind:"other",
+ {id:"dotsp", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Transportation Strategic Plan", name:"U.S. Department of Transportation Strategic Plan, FY 2026 to 2030", who:"Transportation", parent:null, kind:"other",
   author:"Secretary of Transportation", forWhom:null,
-  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency issues a strategic plan at least every four years, with the President\u2019s budget in the second year of a presidential term. It covers at least four years.",
+  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",
   current:"Strategic Plan for Fiscal Years 2026 to 2030, published March 2026.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026-03",label:"FYs 2026 to 2030"}], dues:[],
   src:[{t:"DOT Strategic Plan FY 2026 to 2030",u:"https://www.transportation.gov/sites/dot.gov/files/2026-03/DOT-Strategic-Plan-FY2026-2030.pdf"},{t:"GAO, agency strategic plan requirements, 5 U.S.C. 306",u:"https://www.gao.gov/assets/agency_strategic_plan.pdf"}]},
 
- {id:"doisp", everyYears:4, often:"At least every four years.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Interior Strategic Plan", name:"U.S. Department of the Interior Strategic Plan, FY 2026 to 2030", who:"Interior", parent:null, kind:"other",
+ {id:"doisp", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Interior Strategic Plan", name:"U.S. Department of the Interior Strategic Plan, FY 2026 to 2030", who:"Interior", parent:null, kind:"other",
   author:"Secretary of the Interior", forWhom:null,
-  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency issues a strategic plan at least every four years, with the President\u2019s budget in the second year of a presidential term. It covers at least four years.",
+  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",
   current:"Strategic Plan for Fiscal Years 2026 to 2030, released 10 Nov 2026.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026-11-10",label:"FYs 2026 to 2030"}], dues:[],
   src:[{t:"Department of the Interior Strategic Plan 2026 to 2030",u:"https://www.doi.gov/sites/default/files/documents/2026-11/doi-strategic-plan-2026-11-10.pdf"},{t:"GAO, agency strategic plan requirements, 5 U.S.C. 306",u:"https://www.gao.gov/assets/agency_strategic_plan.pdf"}]},
 
- {id:"dolsp", everyYears:4, often:"At least every four years.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Labor Strategic Plan", name:"U.S. Department of Labor Strategic Plan, FY 2026 to 2030", who:"Labor", parent:null, kind:"other",
+ {id:"dolsp", everyYears:4, often:"With each new presidential term.", oftenCite:"5 U.S.C. 306(a), as GAO summarizes it", code:"Labor Strategic Plan", name:"U.S. Department of Labor Strategic Plan, FY 2026 to 2030", who:"Labor", parent:null, kind:"other",
   author:"Secretary of Labor", forWhom:null,
-  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency issues a strategic plan at least every four years, with the President\u2019s budget in the second year of a presidential term. It covers at least four years.",
+  basis:"5 U.S.C. 306, as amended by the GPRA Modernization Act of 2010.", timing:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",
   current:"Strategic Plan for Fiscal Years 2026 to 2030. The day it was published was not found.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2026",label:"FYs 2026 to 2030"}], dues:[],
@@ -926,7 +927,7 @@ const DOCS = [
   editions:[], dues:[],
   src:[{t:"CRS R47178, DOD Planning, Programming, Budgeting, and Execution (PPBE): Overview and Selected Issues for Congress, 11 Jul 2022",u:"https://crsreports.congress.gov/product/pdf/R/R47178"},{t:"DoD Directive 7045.14, 29 Aug 2017",u:"https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodd/704514p.pdf"},{t:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities"}]},
 
- {id:"pb", everyYears:1, often:"Every year, on or about the first Monday in February.", oftenCite:"CRS IF10515, 4 Dec 2025. 31 U.S.C. 1105(a)", code:"President's Budget", name:"President’s budget request", who:"President", parent:"pom", kind:"ppbe",
+ {id:"pb", everyYears:1, often:"Every year, by the first Monday in February.", oftenCite:"CRS IF10515, 4 Dec 2025. 31 U.S.C. 1105(a)", code:"President's Budget", name:"President’s budget request", who:"President", parent:"pom", kind:"ppbe",
   author:"President. The Department’s part is the output of the budgeting phase.", forWhom:"Congress",
   basis:"31 U.S.C. 1105(a).",
   timing:"On or about the first Monday in February. CRS notes that submission is sometimes delayed.",
@@ -983,7 +984,7 @@ const DOCS = [
   says:{t:"The 2006 renewal added a maritime warning mission to aerospace warning and aerospace control.", cite:"NORAD, NORAD Agreement fact sheet"},
   takes:[], hands:["nortor"], sessions:["IS-13"],
   editions:[{d:"2006-04-28",label:"NORAD Agreement"}], dues:[],
-  src:[{t:"NORAD Agreement, 28 Apr 2006",u:"https://www.norad.mil/Portals/29/Documents/History/NORAD Agreements/2006 NORAD Agreement.pdf"},{t:"NORAD, NORAD Agreement fact sheet",u:"https://www.norad.mil/Newsroom/Fact-Sheets/Article-View/Article/578772/norad-agreement"},{t:"NORAD, U.S., Canada strengthen NORAD agreement",u:"https://www.norad.mil/Newsroom/Article/578134/us-canada-strengthen-norad-agreement"}]},
+  src:[{t:"NORAD Agreement, 28 Apr 2006",u:"https://www.norad.mil/Portals/29/Documents/History/NORAD%20Agreements/2006%20NORAD%20Agreement.pdf"},{t:"NORAD, NORAD Agreement fact sheet",u:"https://www.norad.mil/Newsroom/Fact-Sheets/Article-View/Article/578772/norad-agreement"},{t:"NORAD, U.S., Canada strengthen NORAD agreement",u:"https://www.norad.mil/Newsroom/Article/578134/us-canada-strengthen-norad-agreement"}]},
 
  {id:"nortor", cmd:"NORTHCOM", code:"Terms of Reference", name:"NORAD Terms of Reference", who:"Chairman and Canada's Chief of the Defence Staff", parent:"noragr", kind:"norad",
   author:"Agreed between the Chairman of the Joint Chiefs of Staff and Canada's Chief of the Defence Staff", forWhom:"Commander, NORAD",
@@ -991,7 +992,7 @@ const DOCS = [
   current:"Not public.",
   takes:["noragr"], hands:["norstrat"], sessions:[],
   editions:[], dues:[],
-  src:[{t:"NORAD Agreement, 28 Apr 2006",u:"https://www.norad.mil/Portals/29/Documents/History/NORAD Agreements/2006 NORAD Agreement.pdf"},{t:"NORAD and USNORTHCOM, Defending Our Homeland, 2006",u:"https://apps.dtic.mil/sti/tr/pdf/ADA640816.pdf"}]},
+  src:[{t:"NORAD Agreement, 28 Apr 2006",u:"https://www.norad.mil/Portals/29/Documents/History/NORAD%20Agreements/2006%20NORAD%20Agreement.pdf"},{t:"NORAD and USNORTHCOM, Defending Our Homeland, 2006",u:"https://apps.dtic.mil/sti/tr/pdf/ADA640816.pdf"}]},
 
  {id:"norjs", cmd:"NORTHCOM", code:"Joint Statement", name:"Joint Statement on NORAD Modernization", who:"Secretary of Defense and Canada's Minister of National Defence", parent:null, kind:"norad",
   author:"U.S. Secretary of Defense and Canada's Minister of National Defence", forWhom:null,
@@ -1091,7 +1092,7 @@ const LINKNOTES = {
  "jscp>ts":{t:"JP 5-0 lists the JSCP among the documents that direct joint planning.",cite:"JP 5-0 executive summary, p. I-2"},
  "nms>ts":{t:"JP 5-0 lists the National Military Strategy among the documents that direct joint planning.",cite:"JP 5-0 executive summary, p. I-2"},
  "nss>ts":{q:"“The command strategy provides the link between national strategic guidance” and the command’s plans.",cite:"JP 5-0 executive summary, p. xvii"},
- "cpg>ccp":{q:"The Secretary gives “written policy guidance on the preparation and review of campaign and contingency plans”",cite:"JP 5-0 executive summary, p. xvii. 10 U.S.C. 113(g)(3)"},
+ "cpg>ccp":{q:"The Secretary gives “written guidance … on the preparation and review of contingency and campaign plans”",cite:"10 U.S.C. 113(g)(3)(A)"},
  "gcp>ccp":{q:"Combatant commanders “develop campaigns to support the global campaign”",cite:"JP 5-0 executive summary, p. xxv"},
  "ccp>oplan":{q:"A campaign plan includes “contingency plans, subordinate and supporting plans”",cite:"JP 5-0 executive summary, p. xxvi"},
  "cpg>oplan":{t:"The Secretary’s guidance covers contingency and campaign plans and is produced every two years, or more often as needed.",cite:"10 U.S.C. 113(g)(3)"},
@@ -1146,7 +1147,8 @@ const LINKNOTES = {
  ,"eo>arms":{t:"The order itself establishes the strategy.",cite:"Executive Order 14383, 6 Feb 2026"}
  ,"qhsr>dhssp":{t:"DHS guidance calls for using the QHSR to inform the strategic plan and the budget.",cite:"GAO-25-107269"}
  ,"dpg>pom":{t:"Planning ends with the Defense Planning Guidance. Programming turns planning decisions into program and resource requirements.",cite:"CRS R47178, 11 Jul 2022, table 1"}
- ,"jfrp>pom":{t:"Each budget cycle a board co-chaired by the Vice Chairman and the Deputy Secretary issues programming guidance from the top-ranked Key Operational Problems.",cite:"Secretary’s memorandum, Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities"}
+ ,"jfrp>pom":{t:"Each Program and Budget Review cycle, the Requirements and Resourcing Alignment Board issues programming guidance on the top-ranked operational problems and recommends Joint Acceleration Reserve funding. Unless the Deputy Secretary directs otherwise, its decisions go straight into the budget build.",cite:"Secretary’s memorandum, 7 Nov 2025, p. 2 and Attachments 1 and 3"}
+ ,"dowai>jfrp":{q:"“expanded budget withhold (Joint Acceleration Reserve) flexibility”",cite:"Artificial Intelligence Strategy for the Department of War, Jan 2026"}
  ,"pom>pb":{t:"In the budgeting phase the Comptroller reviews Budget Estimate Submissions and prepares the annual budget request.",cite:"CRS R47178, 11 Jul 2022, summary"}
  ,"pom>fydp":{t:"The memorandums are incorporated into the Future Years Defense Program database.",cite:"CRS R47178, 11 Jul 2022, summary"}
  ,"pb>ndaa":{t:"The NDAA process begins with the submission of the President’s budget request.",cite:"CRS IF10515, 4 Dec 2025"}
@@ -1179,7 +1181,7 @@ const DOCLINK = {
  ndis:"https://www.businessdefense.gov/docs/ndis/2023-NDIS.pdf",
  inno:"https://media.defense.gov/2026/Jan/12/2003855657/-1/-1/0/TRANSFORMING-THE-DEFENSE-INNOVATION-ECOSYSTEM-TO-ACCELERATE-WARFIGHTING-ADVANTAGE.PDF",
  ucp:["https://www.federalregister.gov/documents/2025/06/04/2025-10323/unified-command-plan-change","Open the 2025 change"],
- jfrp:["https://www.airandspaceforces.com/app/uploads/2025/08/SecDef-Memo-20-Aug-2025.pdf","Open the memorandum"],
+ jfrp:["https://media.defense.gov/2025/Nov/10/2003819442/-1/-1/1/REFORMING-THE-JOINT-REQUIREMENTS-PROCESS-TO-ACCELERATE-FIELDING-OF-WARFIGHTING-CAPABILITIES.PDF","Open the memorandum"],
  gd:["https://www.govinfo.gov/content/pkg/DCPD-202500190/html/DCPD-202500190.htm","Open the executive order"],
  upl:["https://www.law.cornell.edu/uscode/text/10/222a","Open the statute"],
  affd:["https://www.af.mil/News/Article-Display/article/4644820/us-air-force-force-design-2026-designing-the-air-force-for-the-future-fight/","Open the announcement"],
@@ -1221,7 +1223,7 @@ const DOCLINK = {
  cgfd:"https://www.uscg.mil/forcedesign2028/",
  ndaa:"https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
  approp:"https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm",
- noragr:"https://www.norad.mil/Portals/29/Documents/History/NORAD Agreements/2006 NORAD Agreement.pdf",
+ noragr:"https://www.norad.mil/Portals/29/Documents/History/NORAD%20Agreements/2006%20NORAD%20Agreement.pdf",
  norstrat:"https://www.northcom.mil/Portals/28/NORAD%20and%20USNORTHCOM%20UNCLASS%20STRATEGY_FINAL%202026.pdf",
  normod:"https://www.canada.ca/en/department-national-defence/corporate/reports-publications/north-strong-free-2024/annex-c-canada-norad-modernization-plan.html"
 };
@@ -1273,21 +1275,21 @@ const STATUTE=[
  ["illicit","Prepared under the law that calls for a national strategy against terrorist and illicit financing.","Public Law 115-44, sections 261 and 262"],
  ["nssts","A strategy after each National Security Strategy.","42 U.S.C. 19221"],
  ["trade","A report each year, by 1 March.","19 U.S.C. 2213"],
- ["state","A strategic plan at least every four years.","5 U.S.C. 306(a), GPRA Modernization Act"],
- ["dhssp","A strategic plan at least every four years.","5 U.S.C. 306(a), GPRA Modernization Act"],
- ["dowsp","A strategic plan at least every four years.","5 U.S.C. 306(a), GPRA Modernization Act"],
- ["treassp","A strategic plan at least every four years.","5 U.S.C. 306(a)"],
- ["dojsp","A strategic plan at least every four years.","5 U.S.C. 306(a)"],
- ["dotsp","A strategic plan at least every four years.","5 U.S.C. 306(a)"],
- ["doisp","A strategic plan at least every four years.","5 U.S.C. 306(a)"],
- ["dolsp","A strategic plan at least every four years.","5 U.S.C. 306(a)"],
+ ["state","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a), GPRA Modernization Act"],
+ ["dhssp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a), GPRA Modernization Act"],
+ ["dowsp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a), GPRA Modernization Act"],
+ ["treassp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a)"],
+ ["dojsp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a)"],
+ ["dotsp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a)"],
+ ["doisp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a)"],
+ ["dolsp","A strategic plan by the first Monday in February of the year after each presidential term begins.","5 U.S.C. 306(a)"],
  ["ucp","The Chairman reviews it at least every two years. Congress is notified of a new command.","10 U.S.C. 161(b)"],
  ["nds","A national defense strategy every four years.","10 U.S.C. 113(g)(1)"],
  ["dpg","Written guidance each year.","10 U.S.C. 113(g)(2)"],
  ["cpg","Written guidance every two years, or more often as needed.","10 U.S.C. 113(g)(3)"],
  ["nms","Each even-numbered year the Chairman determines whether to prepare a new strategy or an update.","10 U.S.C. 153(b)"],
  ["cra","A risk assessment each year.","10 U.S.C. 153(b)(2)"],
- ["nes","A report to Congress when the President issues a new strategy.","10 U.S.C. 491"],
+ ["nes","A report to Congress at least 60 days before a changed strategy takes effect.","10 U.S.C. 491(a)"],
  ["mantech","A plan for the program, updated at least every four years.","10 U.S.C. 4841(e)"],
  ["pb","The President submits a budget each year.","31 U.S.C. 1105(a)"],
  ["fydp","Submitted each year, within five days of the President\u2019s budget.","10 U.S.C. 221"],
@@ -1399,7 +1401,7 @@ const S_={
  ct:{t:"2026 United States Counterterrorism Strategy",u:"https://www.whitehouse.gov/wp-content/uploads/2026/05/2026-USCT-Strategy-1.pdf"},
  mt:{t:"Department of War Manufacturing Technology Program Strategic Plan, 30 Sep 2026",u:"https://www.dodmantech.mil/Portals/107/2026%20Strategic%20Plan/DoW_ManTech_Strategy_FINAL_2026-10-01.pdf"},
  inno:{t:"Secretary’s memorandum, Transforming the Defense Innovation Ecosystem, 9 Jan 2026",u:"https://media.defense.gov/2026/Jan/12/2003855657/-1/-1/0/TRANSFORMING-THE-DEFENSE-INNOVATION-ECOSYSTEM-TO-ACCELERATE-WARFIGHTING-ADVANTAGE.PDF"},
- nro:{t:"National Reconnaissance Office, fact sheet, March 2023",u:"https://www.nro.gov/Portals/65/documents/about/nro/10026_NRO One_Pager_March2023.pdf"},
+ nro:{t:"National Reconnaissance Office, fact sheet, March 2023",u:"https://www.nro.gov/Portals/65/documents/about/nro/10026_NRO%20One_Pager_March2023.pdf"},
  nro2:{t:"National Reconnaissance Office, brochure",u:"https://www.nro.gov/Portals/65/documents/about/nro/NRObrochure.pdf"},
  dowsp:{t:"Department of War Strategic Plan, Fiscal Years 2026 to 2030"},
  ndsup:{t:"Update on Implementation of the 2026 National Defense Strategy, 22 Sep 2026"},
@@ -1416,7 +1418,7 @@ const ORGS=[
  {id:"a_dia",code:"DIA",name:"Defense Intelligence Agency",up:"d_war",tie:["A combat support agency.","10 U.S.C. 193(f)"],own:"Defense Intelligence Agency Strategy, October 2022. An earlier strategy is dated 24 Jun 2021.",src:[S_.u193,S_.u3003,{t:"Defense Intelligence Agency Strategy, October 2022",u:"https://www.dia.mil/Portals/110/Documents/DIA_Strategy_Oct_2022.pdf"}],named:[IC_("D")]},
  {id:"a_nsa",code:"NSA",name:"National Security Agency",up:"d_war",tie:["Treated as a combat support agency for the combat support functions it performs for the Department.","10 U.S.C. 193(d)"],role:"The commander of U.S. Cyber Command is also its Director.",own:"No current public agency strategy found on 2 Dec 2026. A reorganization was reported in September 2026.",src:[{t:"Nextgov, NSA plans major reorganization, September 2026",u:"https://www.nextgov.com/modernization/2026/09/nsa-plans-major-reorganization-new-ai-china-and-cyber-centers/415984/"},S_.u193,S_.u3003],named:[IC_("C")]},
  {id:"a_nga",code:"NGA",name:"National Geospatial-Intelligence Agency",up:"d_war",tie:["A combat support agency.","10 U.S.C. 193(f)"],own:"NGA Strategy. Via Satellite reported a new strategy on 6 May 2026.",src:[S_.u193,S_.u3003,{t:"NGA Strategy",u:"https://www.nga.mil/about/NGA_Strategy.html"},{t:"Via Satellite, 6 May 2026",u:"https://satellitetoday.com/imagery-and-sensing/2026/05/06/enabled-by-ai-nga-director-focused-on-mission-transformation-and-workforce/"}],named:[IC_("E")]},
- {id:"a_nro",code:"NRO",name:"National Reconnaissance Office",up:"d_war",tie:["A member of both the Intelligence Community and the Department of Defense. Its Director reports to both the Director of National Intelligence and the Secretary.","NRO fact sheet, March 2023. NRO brochure"],role:"Builds and operates the nation’s reconnaissance satellites, in its own words.",own:"Strategic Priorities, 2022, and an artificial intelligence strategy.",src:[{t:"NRO Strategic Priorities, 2022",u:"https://www.nro.gov/Portals/65/documents/about/nro/10063_Strategic Priorities_2022_WEB_02.pdf"},S_.nro,S_.nro2,S_.u3003],named:[IC_("F")]},
+ {id:"a_nro",code:"NRO",name:"National Reconnaissance Office",up:"d_war",tie:["A member of both the Intelligence Community and the Department of Defense. Its Director reports to both the Director of National Intelligence and the Secretary.","NRO fact sheet, March 2023. NRO brochure"],role:"Builds and operates the nation’s reconnaissance satellites, in its own words.",own:"Strategic Priorities, 2022, and an artificial intelligence strategy.",src:[{t:"NRO Strategic Priorities, 2022",u:"https://www.nro.gov/Portals/65/documents/about/nro/10063_Strategic%20Priorities_2022_WEB_02.pdf"},S_.nro,S_.nro2,S_.u3003],named:[IC_("F")]},
  {id:"a_dla",code:"DLA",name:"Defense Logistics Agency",up:"d_war",tie:["A combat support agency.","10 U.S.C. 193(f)"],own:"Strategic Plan 2025 to 2030, DLA Transforms: A Call to Action, March 2025. Annual guidance for fiscal year 2027, 15 Jul 2026.",src:[{t:"DLA Strategic Plan 2025 to 2030",u:"https://www.dla.mil/Portals/104/Documents/Headquarters/StrategicPlan/DLAStrategicPlan2025-2030March2025.pdf"},{t:"DLA Fiscal 2027 Annual Guidance, 15 Jul 2026",u:"https://www.dla.mil/Portals/104/Documents/Headquarters/StrategicPlan/Fiscal2027AgencyAnnualGuidance15July2026.pdf"},S_.u193,S_.mt],named:[["mantech","One of five component programs that carry out the plan.","ManTech Strategic Plan, PDF pp. 10 and 17"]]},
  {id:"a_disa",code:"DISA",name:"Defense Information Systems Agency",up:"d_war",tie:["A combat support agency.","10 U.S.C. 193(f)"],own:"DISA Next Strategy, fiscal years 2025 to 2029, released May 2024 and aligned to the 2022 NDS.",src:[{t:"DISA Next Strategy",u:"https://disa.mil/DISA-Next-Strategy"},{t:"DefenseScoop, 1 May 2024",u:"https://defensescoop.com/2024/05/01/disa-next-unveil-strategic-plan-2025-2029/"},S_.u193]},
  {id:"a_dtra",code:"DTRA",name:"Defense Threat Reduction Agency",up:"d_war",tie:["The agency describes itself as both a Defense Agency and a Combat Support Agency.","DTRA, Strategy page"],role:"Provides countering weapons of mass destruction support, in its own words.",own:"Director’s Strategic Intent, 2022 to 2027.",src:[S_.dtra,S_.dtra2]},
@@ -1424,7 +1426,7 @@ const ORGS=[
  {id:"a_mda",code:"MDA",name:"Missile Defense Agency",up:"d_war",tie:["Named as a member of the Joint Defense Manufacturing Technology Panel.","ManTech Strategic Plan, PDF p. 10"],own:"No public agency strategy found on 2 Dec 2026.",src:[{t:"Missile Defense Agency, About",u:"https://www.mda.mil/about/about.html"},S_.mt],named:[["gd","Says it is preparing to play an integral role in Golden Dome for America.","Missile Defense Agency, About page"]]},
  {id:"a_darpa",code:"DARPA",name:"Defense Advanced Research Projects Agency",up:"d_war",tie:["Aligned under the Under Secretary of War for Research and Engineering.","Secretary’s memorandum of 9 Jan 2026, PDF p. 4"],own:"No published agency strategy found on 2 Dec 2026.",src:[S_.inno,S_.ndsup],named:[["ndsup","Said to push innovation to prevent technological surprise.","NDS implementation update, PDF p. 15"]]},
  {id:"a_diu",code:"DIU",name:"Defense Innovation Unit",up:"d_war",tie:["Named an execution organization in the Department’s innovation ecosystem.","Secretary’s memorandum of 9 Jan 2026, PDF p. 4"],own:"DIU 3.0 strategy, late 2023. Designated a Department of War Field Activity on 14 Jan 2026. Established in law by 10 U.S.C. 4127.",src:[{t:"10 U.S.C. 4127, Defense Innovation Unit",u:"https://uscode.house.gov/us/usc/t10/s4127/"},{t:"DIU release, 14 Jan 2026",u:"https://www.diu.mil/latest/defense-innovation-unit-announces-new-director-designation-as-defense-field"},S_.inno,S_.ndsup],named:[["inno","Designated a Field Activity as part of the overhaul this memorandum set out.","DIU release, 14 Jan 2026"],["ndsup","Said to bring commercial innovation to the warfighter.","NDS implementation update, PDF p. 15"]]},
- {id:"a_dcsa",code:"DCSA",name:"Defense Counterintelligence and Security Agency",up:"d_war",tie:["Named for mitigating foreign ownership, control or influence.","S&T Strategy, p. 14"],own:"Strategic Plan 2025 to 2030, March 2025. A Strategic Execution Plan followed in 2026.",src:[{t:"DCSA Strategic Plan 2025 to 2030",u:"https://www.dcsa.mil/Portals/128/Documents/about/err/DCSA 2025-2030 Strategic Plan.pdf"},S_.snt]},
+ {id:"a_dcsa",code:"DCSA",name:"Defense Counterintelligence and Security Agency",up:"d_war",tie:["Named for mitigating foreign ownership, control or influence.","S&T Strategy, p. 14"],own:"Strategic Plan 2025 to 2030, March 2025. A Strategic Execution Plan followed in 2026.",src:[{t:"DCSA Strategic Plan 2025 to 2030",u:"https://www.dcsa.mil/Portals/128/Documents/about/err/DCSA%202025-2030%20Strategic%20Plan.pdf"},S_.snt]},
  {id:"d_dni",code:"Director of National Intelligence",name:"Office of the Director of National Intelligence",kind:"dept",up:"nss",tie:["The strategy gives the Intelligence Community tasks on supply chains and regional resources.","2025 NSS, pp. 13 and 17"],role:"Its documents on this chart are the National Intelligence Strategy, the Annual Threat Assessment and the Counterintelligence Strategy.",docs:["nis","ata","nci"],own:"ODNI Strategy, 2024.",src:[{t:"ODNI Strategy 2024",u:"https://dni.gov/files/ODNI/documents/ODNI-Strategy-2024.pdf"},S_.nss,S_.u3003],named:[["ct","Names the Intelligence Community.","Counterterrorism Strategy, p. 6"]]},
  {id:"a_cia",code:"CIA",name:"Central Intelligence Agency",up:"d_dni",tie:["Its Director reports to the Director of National Intelligence on the agency’s activities.","50 U.S.C. 3036(b)"],role:"Provides intelligence to the President, the National Security Council and other policymakers, in its own words.",own:"No public agency-wide strategy found on 2 Dec 2026. Its Directorate of Mission Systems describes a digital strategy.",src:[{t:"CIA, Directorate of Mission Systems",u:"https://www.cia.gov/about/organization/directorate-of-mission-systems/"},{t:"50 U.S.C. 3036",u:"https://www.law.cornell.edu/uscode/text/50/3036"},S_.u3003,S_.cia],named:[["ct","Said to identify the most dangerous groups.","Counterterrorism Strategy, p. 7"]]},
  {id:"d_state",code:"State Department",name:"Department of State",kind:"dept",up:"nss",tie:["Lists the Department of State among those assessing investment opportunities in the region.","2025 NSS, p. 18"],role:"Its documents on this chart are the Agency Strategic Plan, the bureau strategies and the Integrated Country Strategy.",docs:["state","jrs","ics"],src:[S_.nss,S_.u3021],
@@ -1539,7 +1541,7 @@ function addLink(a,b,hat,w){ if(!byId[a]||!byId[b]||colOf[a]>=colOf[b])return; c
 DOCS.forEach(d=>{ if(d.parent)addLink(d.parent,d.id); (d.takes||[]).forEach(t=>addLink(t,d.id)); (d.hands||[]).forEach(h=>addLink(d.id,h)); });
 HATS.forEach(([a,b,l])=>addLink(a,b,l));
 /* who issues it and who requires it: thin ribbons from the two starting blocks and from each department */
-addLink("nss","state",null,true);
+addLink("nss","state",null,true); addLink("dowai","jfrp",null,true);
 DOCS.filter(d=>d.kind==="dept").forEach(d=>{ addLink("pres",d.id,null,true); (d.docs||[]).forEach(x=>addLink(d.id,x,null,true)); });
 if(typeof STATUTE!=="undefined")STATUTE.forEach(([id,t,cite])=>{ addLink("law",id,null,true); LINKNOTES["law>"+id]={t,cite}; });
 const ins={},outs={}; DOCS.forEach(d=>{ins[d.id]=[];outs[d.id]=[];});
