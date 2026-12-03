@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Designed with Chad Wharton, TSDM Seminar 6">
 <!-- Designed with Chad Wharton, TSDM Seminar 6 -->
-<title>U.S. Strategic Guidance</title>
+<title>U.S. Strategic Architecture Map</title>
 <style>
 /*
 VOICE: quiet, exact, made to be read from the back of a seminar room. The cookie chart's manner.
@@ -28,7 +28,7 @@ button:focus-visible,.nd:focus-visible{outline:3px solid var(--gold);outline-off
 button.go{border-color:var(--ink);font-weight:600}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-.app{height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.app{height:100vh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px 10px;border-bottom:1px solid var(--line)}
 .bar h1{font-size:20px;font-weight:600;margin:0 12px 0 0;white-space:nowrap}
 #count{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;min-width:54px}
@@ -178,7 +178,7 @@ html.mob #q{width:104px;font-size:16px;height:40px}
 html.mob #cap{left:10px;right:10px;transform:none;bottom:70px;width:auto;max-width:none}
 /* phones and tablets, desktop mode included: chart full screen, details in a sheet */
 .xbtn,#ov{display:none}
-html.mob .app{height:100svh;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+html.mob .app{height:100svh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
 html.mob .bar{flex-wrap:wrap;overflow:visible;padding:8px 10px;gap:6px}
 html.mob .bar::-webkit-scrollbar{display:none}
 html.mob .bar h1{font-size:16px;margin-right:4px;flex:none}
@@ -225,12 +225,35 @@ html.mob .lesm{position:fixed;left:10px;right:10px;top:104px;grid-template-colum
 #sub[hidden]{display:none!important}
 html.mob #sub{min-height:40px;max-width:none}
 @media(max-width:1500px){html:not(.mob) .bar h1{display:none}html:not(.mob) .lv .l{display:none}html:not(.mob) #sub{max-width:170px}html:not(.mob) .lv button{padding:4px 7px}}
+
+.brand{display:flex;align-items:center;gap:12px;padding:12px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand .bs{color:var(--mute);font-size:13.5px;line-height:1.3}
+.brand .bt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bar .lv{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.bar .lv .l{display:inline!important;font-size:13px;font-weight:600;color:var(--ink);margin:0 6px 0 6px;white-space:nowrap}
+.hint{position:absolute;top:12px;left:14px;z-index:4;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 8px 7px 12px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.hint[hidden]{display:none}
+.hint button{min-height:32px;min-width:32px;padding:0;border:0;background:transparent;font-size:16px;color:var(--mute)}
+.side h2.ab{font-size:17px;color:var(--mute);font-weight:600;margin-top:2px}
+html.mob .brand{padding:5px 12px 4px;gap:8px}
+html.mob .brand .mark{width:22px;height:22px}
+html.mob .brand h1{font-size:16px}
+html.mob .brand .bs{font-size:12.5px}
+html.mob .hint{top:8px;left:10px;max-width:calc(100% - 20px);font-size:13px}
+@media (max-height:480px){html.mob .brand{display:none}}
+html.mob .bar .lv .l{display:none!important}
+html.mob .bar .lv{padding:2px;justify-content:space-between}
+html.mob .bar .lv button{padding:6px 9px;flex:1 1 auto;min-width:0}
+html.mob .bar{padding:6px 10px;gap:6px}
+@media (max-width:420px){html.mob .brand .bs{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
+  <header class="brand"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="5" width="5" height="24" rx="1.5" fill="var(--nat)"/><rect x="15" y="3" width="5" height="12" rx="1.5" fill="var(--def)"/><rect x="15" y="19" width="5" height="12" rx="1.5" fill="var(--other)"/><rect x="27" y="11" width="5" height="12" rx="1.5" fill="var(--cocom)"/><path d="M7 9C11 9 11 6 15 6v6c-4 0-4 3-8 3z" fill="var(--nat)" opacity=".35"/><path d="M7 20c4 0 4 2 8 2v6c-4 0-4-3-8-3z" fill="var(--nat)" opacity=".35"/><path d="M20 7c4 0 3 6 7 6v5c-4 0-3-6-7-6z" fill="var(--def)" opacity=".35"/></svg><div class="bt"><h1>U.S. Strategic Architecture Map</h1></div></header>
   <div class="bar">
-    <h1>U.S. strategic guidance</h1>
     <span class="lv" id="lv" role="group" aria-label="View as"></span>
     <select id="sub" aria-label="Narrow the view" hidden></select>
     <button id="clear">Reset</button>
@@ -244,8 +267,9 @@ html.mob #sub{min-height:40px;max-width:none}
   <div class="legend" id="legend"></div>
   <div class="main">
     <div class="chart" id="chart">
-      <svg id="svg" role="img" aria-label="Flow of U.S. strategic guidance from the NSS to EUCOM, with NATO's line"><g id="gg"></g><g id="rb"></g><g id="nd"></g></svg>
+      <svg id="svg" role="img" aria-label="Map of U.S. national security documents and how they connect"><g id="gg"></g><g id="rb"></g><g id="nd"></g></svg>
       <div id="tip" hidden></div><div id="cap" hidden></div>
+      <div class="hint" id="hint" role="note"><span id="hintT"></span><button id="hintX" aria-label="Dismiss">&#x2715;</button></div>
       <div class="zc"><button id="chain" aria-pressed="false">Whole chain</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset">Fit</button><button id="full" aria-pressed="false">Full view</button></div>
     </div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -1712,11 +1736,11 @@ function paint(){
   PEERS.filter(p=>!p.me).forEach(p=>{const g=peerEl[p.code], c=shown(p.code), sp=PEERS.find(x=>x.code===c); if(g.dataset.peer!==c){g.dataset.peer=c;g.querySelector("text.c").textContent=c;const dt=g.querySelector("text.d");dt.textContent=short(sp.last);try{dt.setAttribute("x",+g.querySelector("text.c").getAttribute("x")+g.querySelector("text.c").getComputedTextLength()+8);}catch(_){}} g.classList.toggle("ghost",!pv);g.classList.toggle("sel",S.peer===c);g.classList.toggle("fade",pv&&(!!lin||!!L||(!!lp&&!sp.sessions.includes(lp))||(!!fs&&!lp&&svp!==sp.code)));});
   $("peerL").style.opacity=pv?(lin||L||fs?.2:1):0; if($("peerL2"))$("peerL2").style.opacity=$("peerL").style.opacity; if($("peerL3"))$("peerL3").style.opacity=$("peerL").style.opacity; if($("peerT"))$("peerT").style.opacity=$("peerL").style.opacity;
   { let any=false; BANDH.forEach(b=>{ const on=b.ags.some(vis); any=any||on; b.el.style.opacity=on?1:0; }); $("bandT").style.opacity=any?1:0; }
-  const anyC=["ts","ccp","ps"].some(vis); $("grpR").style.opacity=anyC?"":"0"; $("grpL").style.opacity=anyC?"":"0"; $("grpL").textContent=S.cmd||"Combatant command"; svg.setAttribute("aria-label","Flow of U.S. strategic guidance from the NSS to "+(S.cmd||"the combatant commands"));
+  const anyC=["ts","ccp","ps"].some(vis); $("grpR").style.opacity=anyC?"":"0"; $("grpL").style.opacity=anyC?"":"0"; $("grpL").textContent=S.cmd||"Combatant command"; svg.setAttribute("aria-label","Map of U.S. national security documents and how they connect"+(S.cmd?", with "+S.cmd+"'s documents":""));
   { const t=nodeEl.ps.querySelector("text.d"); if(t)t.textContent=lastTxt(eff(byId.ps)); }
   LINKS.forEach(l=>{const off=!cmdOk(l.a)||!cmdOk(l.b);l.el.classList.toggle("off",off);if(l.lab)l.lab.classList.toggle("off",off);});
   paintLinks();
-  { const v=viewOf(); $("lv").innerHTML='<span class="l">View as</span>'+VIEWS.map(([k,t])=>`<button data-va="${k}" aria-pressed="${v===k}">${t}</button>`).join("");
+  { const v=viewOf(); $("lv").innerHTML='<span class="l">View as</span>'+VIEWS.map(([k,t])=>`<button data-va="${k}" aria-pressed="${v===k}" aria-label="${t}">${mob()&&k==="exec"?"President":t}</button>`).join("");
     const sb=$("sub"), o=(val,l)=>`<option value="${esc(val)}">${esc(l)}</option>`; let opts="", val="";
     if(v==="coc"){ opts=o("","All commands")+Object.keys(COMMANDS).map(c=>o(c,c)).join(""); val=S.cmd||""; }
     else if(v==="dow"){ opts=o("","All services")+SERVICES.map(x=>o(x.k,x.k)).join(""); val=S.filter.t==="svc"?S.filter.k:""; }
@@ -1823,7 +1847,7 @@ function drawSide(){
     const sub=(f.t==="yr"?DOCS.filter(d=>yrCat(d)===f.k):DOCS.filter(d=>d.kind===f.k)).filter(d=>cmdOk(d.id));
     h=`<div class="fam">${f.t==="fam"?`<i style="background:var(--${f.k})"></i>Family`:"Last edition"}</div><h2>${esc(filterLabel(f))}</h2><p class="nm">${sub.length} documents</p><div class="list">${sub.map(d=>`<div><button class="chip" data-go="${d.id}">${esc(d.code)}</button> <span class="qc">${esc(hasStats(d)?lastFull(d):"")}</span></div>`).join("")}</div>`;
   } else {
-    h=`<h2>U.S. strategic guidance</h2><p class="nm" style="line-height:1.5">A reference chart of U.S. strategic guidance documents, from the National Security Strategy to the combatant commands. Each entry gives the current edition, how often the document is required, what it draws on and what it informs, with sources.</p><p class="nm" style="line-height:1.5;margin-top:10px">A ribbon shows what a document is required to draw on. Ideas and plans also move the other way, and Congress requires many of these documents by law.</p><p class="nm" style="margin-top:10px">Updated ${esc(CHECKED)}.</p><div class="credit">Designed with Chad Wharton, TSDM Seminar 6</div>`;
+    h=`<h2 class="ab">About this chart</h2><p class="nm" style="line-height:1.5">A reference to U.S. national security documents: who issues each one, what law requires it, how often it comes out, what it draws on and what it informs. It covers Congress, the President, the executive departments and agencies, the War Department, the combatant commands and the budget.</p><p class="nm" style="line-height:1.5;margin-top:10px">A ribbon shows what a document is required to draw on. Ideas and plans also move the other way, and Congress requires many of these documents by law.</p><p class="nm" style="margin-top:10px">Sources validated monthly. Last checked ${esc(CHECKED)}.</p><div class="credit">Designed with Chad Wharton, TSDM Seminar 6</div>`;
   }
   const key=(S.link!=null?"L"+S.link:"")||S.sel||S.peer||(f?f.t+f.k:""); if(el.dataset.k!==key){el.scrollTop=0;el.dataset.k=key;}
   /* phones: a document opens as a short bar so the highlighted path stays in view. Details opens the full card. */
@@ -1833,7 +1857,7 @@ function drawSide(){
     if(S.sel&&S.focus){ const d=eff(byId[S.sel]); c=`var(--${d.kind})`; t=d.code; u=hasStats(d)?"Last published: "+lastFull(d):d.name; }
     else if(S.peer){ const p=PEERS.find(x=>x.code===S.peer); t=p.code; u="Last published: "+fmt(p.last); }
     else if(f){ t=(f.t==="eu"||(f.t==="view"&&f.k==="coc"&&S.cmd))?S.cmd+" in each document":f.t==="les"?f.k+" "+sesById[f.k].title:filterLabel(f); const n=(filterSet().members||filterSet()).size-(f.t==="law"?3:0); u=n+" documents"; if(f.t==="fam")c=`var(--${f.k})`; if(f.t==="eu")c="var(--cocom)"; }
-    else { t="U.S. strategic guidance"; u="Updated "+CHECKED; }
+    else { t="U.S. Strategic Architecture Map"; u="Last checked "+CHECKED; }
     el.innerHTML=`<div class="pk"><button id="xp" aria-label="Open details for ${esc(t)}"><i style="background:${c}"></i><div class="tx"><b>${esc(t)}</b><span>${esc(u)}</span></div></button><button id="xs" aria-label="Close">&#x2715;</button></div>`;
     return; }
   el.innerHTML=(mob()?'<button class="xbtn" id="xs" aria-label="Close">&#x2715;</button>':'')+h+(mob()?'<div class="moreb end" aria-hidden="true">More below <span class="dn">&#x2304;</span></div>':'');
@@ -2027,6 +2051,18 @@ svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
 
 MQ.addEventListener?MQ.addEventListener("change",setMob):MQ.addListener(setMob);
 setMob();
+}
+</script>
+<script>
+{ const h=document.getElementById("hint"), t=document.getElementById("hintT"), sv=document.getElementById("svg");
+  let done=false; try{ done=localStorage.getItem("usgHint")==="1"; }catch(e){}
+  const touch=document.documentElement.classList.contains("mob");
+  t.textContent=touch?"Drag to move. Pinch or use + and \u2212 to zoom. Tap any block or ribbon for its card and sources.":"Drag to move. Scroll or use + and \u2212 to zoom. Click any block or ribbon for its card and sources.";
+  const hide=()=>{ h.hidden=true; try{ localStorage.setItem("usgHint","1"); }catch(e){} };
+  if(done) h.hidden=true;
+  document.getElementById("hintX").addEventListener("click",hide);
+  let moves=0; sv.addEventListener("pointermove",e=>{ if(e.buttons&&++moves>25) hide(); });
+  let wh=0; sv.addEventListener("wheel",()=>{ if(++wh>4) hide(); },{passive:true});
 }
 </script>
 <script data-goatcounter="https://plankhardchest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
