@@ -15,7 +15,7 @@ COLOUR and TYPE: warm paper, near-black ink, five muted family colours, ribbons 
 LAYOUT: a thin top bar, the chart full height, a narrow detail column on the right that fills when a document is clicked.
 */
 :root{--bg:#fbfaf7;--panel:#fffefb;--ink:#1c1b19;--mute:#6b6963;--line:#dcd9d0;--soft:#f2f0ea;
-  --nat:#b8432c;--other:#1d9e75;--def:#3d6db5;--cocom:#7b52b0;--ally:#d8892a;--ppbe:#c9478a;--norad:#d8892a;--cong:#8b5e34;--dept:#0e7f86;--agy:#5f7286;--gold:#c99400;--goldsoft:#fbf1d2;color-scheme:light}
+  --nat:#b8432c;--natl:#8a8f2a;--other:#1d9e75;--def:#3d6db5;--cocom:#7b52b0;--ally:#d8892a;--ppbe:#c9478a;--norad:#d8892a;--cong:#8b5e34;--dept:#0e7f86;--agy:#5f7286;--gold:#c99400;--goldsoft:#fbf1d2;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#34332f;--soft:#262624;--goldsoft:#3a3216;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#34332f;--soft:#262624;--goldsoft:#3a3216;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -88,7 +88,14 @@ html.mob .moreb.end{opacity:0}
 @media (prefers-reduced-motion:reduce){.moreb .dn{animation:none}}
 .credit{margin-top:22px;font-size:11px;color:var(--mute);opacity:.6}
 #cmd{font:inherit;font-weight:600;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);flex:none}
+.nd.bhd text.c{font-size:18px;font-weight:700}
+.nd.bdep text.c{font-size:13.5px;font-weight:700}
+.nd.bsub text.c{font-weight:700}
+.nd.bag text.c{font-weight:400}
+.brule{stroke:var(--line);stroke-width:1.5}
+[data-peer].nd,#peerL,#peerL2,#peerL3,#peerT{display:none}
 .nd.fade rect.bar,.nd.fade text{opacity:.14}
+svg.rv .nd.fade rect.bar,svg.rv .nd.fade text{opacity:.07}
 .nd.mark .ring{opacity:.6}
 .hatl{font-size:12.5px;font-weight:600;fill:var(--ally);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .grp{fill:none;stroke:var(--cocom);stroke-width:1.2;stroke-dasharray:2 5;opacity:.6}
@@ -280,7 +287,7 @@ html.mob .bar{padding:6px 10px;gap:6px}
    DATA. One entry per document in DOCS. Later days add entries here.
    Taken unchanged from the 1 Dec 2026 page (DOCS, PEERS, SESSIONS).
    ===================================================================== */
-const CHECKED = "4 Dec 2026";
+const CHECKED = "7 Dec 2026";
 const DOCS = [
  {id:"nss", everyYears:1, often:"Every year. A new President: within 150 days.", oftenCite:"50 U.S.C. 3043", code:"NSS", name:"National Security Strategy", who:"President", parent:null, kind:"nat",
   author:"President", forWhom:"Congress",
@@ -500,6 +507,17 @@ const DOCS = [
   takes:[], hands:["seafood","map","gd","ai","ats"], sessions:[],
   editions:[], dues:[],
   src:[{t:"Executive Order 14186, The Iron Dome for America, 27 Jan 2025",u:"https://www.govinfo.gov/content/pkg/DCPD-202500190/html/DCPD-202500190.htm"},{t:"Executive Order 14269, Restoring America's Maritime Dominance, 9 Apr 2025",u:"https://www.govinfo.gov/content/pkg/DCPD-202500462/html/DCPD-202500462.htm"},{t:"Executive Order, Restoring American Seafood Competitiveness, April 2025",u:"https://www.govinfo.gov/content/pkg/DCPD-202500495/html/DCPD-202500495.htm"}]},
+
+ {id:"nspm", code:"NSPMs", name:"National Security Presidential Memoranda", who:"President", parent:null, kind:"nat",
+  author:"President", forWhom:"Executive departments and agencies",
+  basis:"NSPM-1 says the series has “replaced both National Security Memoranda and National Security Study Memoranda” (section E).",
+  timing:null,
+  current:"The chart ties three memoranda to its departments and agencies: NSPM-1 of 20 Jan 2025, NSPM-11 of 5 Jun 2026 and NSPM-12 of 12 Jun 2026. None of the three names a strategy on this chart. The full series is listed below for information.",
+  list:[["NSPM-1","Organization of the National Security Council and Subcommittees","20 Jan 2025"],["NSPM-2","Imposing Maximum Pressure on the Government of the Islamic Republic of Iran, Denying Iran All Paths to a Nuclear Weapon, and Countering Iran’s Malign Influence","4 Feb 2025"],["NSPM-3","America First Investment Policy","21 Feb 2025"],["NSPM-4","Military Mission for Sealing the Southern Border of the United States and Repelling Invasions","11 Apr 2025"],["NSPM-5","Reissuance of and Amendments to National Security Presidential Memorandum 5 on Strengthening the Policy of the United States Toward Cuba","30 Jun 2025"],["NSPM-6","No public title or text found.",""],["NSPM-7","Countering Domestic Terrorism and Organized Political Violence","25 Sep 2025"],["NSPM-8","Use of Available Department of War Funds for Military Pay and Allowances during the Lapse in Annual Appropriations","15 Oct 2025"],["NSPM-9","No public title or text found.",""],["NSPM-10","No public title or text found.",""],["NSPM-11","Artificial Intelligence in the National Security Enterprise","5 Jun 2026"],["NSPM-12","National Policy for the Cybersecurity of National Security Systems","12 Jun 2026"],["Number not confirmed","Expanding Capabilities to Combat Transnational Cyber-Enabled Crime","12 Aug 2026"],["Number not confirmed","National Space Transportation Policy","20 Aug 2026"]],
+  listCite:"Federation of American Scientists list of NSPMs and the American Presidency Project list, read 4 Dec 2026",
+  takes:[], hands:[], sessions:[],
+  editions:[{d:"2025-01-20",label:"NSPM-1, Organization of the National Security Council and Subcommittees"},{d:"2026-06-05",label:"NSPM-11, Artificial Intelligence in the National Security Enterprise"},{d:"2026-06-12",label:"NSPM-12, National Policy for the Cybersecurity of National Security Systems"}], dues:[],
+  src:[{t:"NSPM-1, Organization of the National Security Council and Subcommittees, 20 Jan 2025",u:"https://www.whitehouse.gov/presidential-actions/2025/01/organization-of-the-national-security-council-and-subcommittees/"},{t:"NSPM-11, Artificial Intelligence in the National Security Enterprise, 5 Jun 2026",u:"https://www.govinfo.gov/content/pkg/DCPD-202600387/html/DCPD-202600387.htm"},{t:"NSPM-12, National Policy for the Cybersecurity of National Security Systems, 12 Jun 2026",u:"https://www.whitehouse.gov/presidential-actions/2026/06/national-security-presidential-memorandum-nspm-12/"},{t:"Federation of American Scientists, NSPMs in the second Trump Administration",u:"https://irp.fas.org/offdocs/47-nspm/index.html"},{t:"American Presidency Project, National Security Presidential Memoranda",u:"https://www.presidency.ucsb.edu/documents/app-attributes/national-security-presidential-memoranda"}]},
 
  {id:"seafood", code:"Seafood Strategy", name:"America First Seafood Strategy", who:"Commerce", parent:"eo", kind:"other",
   author:"Secretary of Commerce, in consultation with the Secretary of Agriculture", forWhom:null,
@@ -856,7 +874,7 @@ const DOCS = [
  {id:"pres", code:"President and executive branch", name:"The President and the executive departments", who:"President", parent:null, kind:"nat",
   author:null, forWhom:null, basis:"U.S. Constitution, Article II.", timing:null,
   current:null,
-  takes:[], hands:["nss","eo","ucp"], sessions:[],
+  takes:[], hands:["nss","eo","nspm","ucp"], sessions:[],
   editions:[], dues:[],
   src:[{t:"5 U.S.C. 101, Executive departments",u:"https://www.law.cornell.edu/uscode/text/5/101"}]},
 
@@ -1529,6 +1547,115 @@ const LEAD={"d_nsc": ["The President presides over the Council (50 U.S.C. 3021).
 LINKNOTES["pres>eo"]={t:"Each executive order states that the President issues it under the Constitution and the laws of the United States.",cite:"Executive Order 14186, 27 Jan 2025, opening line"};
 DOCLINK["unc"]=["https://www.jcs.mil/Portals/36/Documents/Library/Instructions/cjcsi%202015.01b.pdf","Open the instruction"];
 
+LINKNOTES["pres>nspm"]={t:"Each memorandum states that the President issues it under the Constitution and the laws of the United States.",cite:"NSPM-11, 5 Jun 2026, opening line"};
+DOCLINK["nspm"]=["https://www.whitehouse.gov/presidential-actions/presidential-memoranda/","Open the White House list"];
+(function(){ const add=(id,t,c)=>{ const o=DOCS.find(x=>x.id===id); if(o)(o.named=o.named||[]).push(["nspm",t,c]); };
+ add("d_nsc","NSPM-1 sets how the Council and its committees are organized.","NSPM-1, 20 Jan 2025, sections A to D");
+ add("d_dhs","NSPM-1 makes the Secretary of Homeland Security a member when the Council convenes as the Homeland Security Council.","NSPM-1, 20 Jan 2025, section A");
+ add("d_war","NSPM-11 directs the Secretary of War to update DoD Directive 3000.09 within 90 days. NSPM-12 makes the Secretary a member of the Committee on National Security Systems.","NSPM-11, 5 Jun 2026, sec. 3. NSPM-12, 12 Jun 2026, sec. 3(a)(i)(A)");
+ add("d_dni","NSPM-11 directs the Director and the Secretary of War to develop an AI for National Security Curriculum within 120 days. NSPM-12 makes the Director a member of the Committee on National Security Systems.","NSPM-11, 5 Jun 2026, sec. 5. NSPM-12, 12 Jun 2026, sec. 3(a)(i)(B)");
+ add("d_state","NSPM-11 directs the Secretary of State to develop a strategy to engage allies and partners.","NSPM-11, 5 Jun 2026, sec. 4");
+ add("a_nsa","NSPM-12 says the Director of the NSA is the National Manager for national security systems.","NSPM-12, 12 Jun 2026, sec. 5(a)");
+})();
+
+/* 4 Dec 2026: department strategic plans move from chart blocks to the department cards. The War Department plan stays on the chart. */
+const PLAN={
+ d_state:{t:"Agency Strategic Plan, fiscal years 2026 to 2030. Published 15 Jan 2026. It replaced the State and USAID Joint Strategic Plan. The Department’s fiscal year 2027 budget justification says the plan “aligns with the President’s National Security Strategy”.",u:"https://www.state.gov/wp-content/uploads/2026/01/Agency-Strategic-Plan-for-Fiscal-Years-2026-2030.pdf"},
+ d_treas:{t:"Strategic Plan, fiscal years 2026 to 2030. The day it was published was not found.",u:"https://home.treasury.gov/system/files/266/Treasury_Strategic_Plan_2026-2030.pdf"},
+ d_war:{t:"Department of War Strategic Plan, fiscal years 2026 to 2030. It has its own block on the chart.",u:null},
+ d_doj:{t:"Strategic Plan, fiscal years 2026 to 2030. The day it was published was not found.",u:"https://www.justice.gov/media/1462266/dl"},
+ d_doi:{t:"Strategic Plan, fiscal years 2026 to 2030. Released 10 Nov 2026.",u:"https://www.doi.gov/sites/default/files/documents/2026-11/doi-strategic-plan-2026-11-100.pdf"},
+ d_usda:{t:"A framework for the 2026 to 2030 plan is published. The full plan is still in development.",u:"https://www.usda.gov/sites/default/files/documents/usda-fy-2026-2030-strategic-plan-framework.pdf",label:"Open the framework"},
+ d_com:{t:"Strategic Plan, 2022 to 2026. A plan for 2026 to 2030 was not found on 2 Dec 2026.",u:null},
+ d_dol:{t:"Strategic Plan, fiscal years 2026 to 2030. The day it was published was not found.",u:"https://dol.gov/sites/dolgov/files/general/reports/FY2026-2030-DOL-StrategicPlan.pdf"},
+ d_hhs:{t:"Strategic Plan, 2022 to 2026. The Department’s page says an updated plan is forthcoming. The page was last reviewed 30 Jan 2025. Its Administration for Strategic Preparedness and Response published a 2026 to 2029 plan.",u:"https://www.hhs.gov/about/strategic-plan/2022-2026/index.html"},
+ d_hud:{t:"Strategic Plan, fiscal years 2026 to 2030. The file is dated 19 Oct 2026.",u:"https://www.hud.gov/sites/default/files/Main/documents/HUDs-FY-2026-2030-Strategic-Plan.pdf"},
+ d_dot:{t:"Strategic Plan, fiscal years 2026 to 2030. Published March 2026.",u:"https://www.transportation.gov/sites/dot.gov/files/2026-03/DOT-Strategic-Plan-FY2026-2030.pdf"},
+ d_energy:{t:"A department plan for 2026 to 2030 was not found on 2 Dec 2026. Its Inspector General and two of its offices have published 2026 to 2030 plans.",u:null},
+ d_ed:{t:"Strategic Plan, fiscal years 2022 to 2026. Released 8 Jul 2022. No plan for 2026 to 2030 was found on 4 Dec 2026.",u:"https://www.ed.gov/about/ed-overview/ed-strategic-plans-and-annual-reports",label:"Open the plans page"},
+ d_va:{t:"Strategic Plan, fiscal years 2022 to 2028.",u:"https://www.va.gov/oei/docs/va-strategic-plan-2022-2028.pdf"},
+ d_dhs:{t:"Strategic Plan, fiscal years 2023 to 2027. Published November 2024. No plan for fiscal years 2026 to 2030 was found. DHS guidance calls for using the QHSR to inform the strategic plan and the budget (GAO-25-107269).",u:"https://dhs.gov/sites/default/files/2024-11/24_1119_plcy_dhs-strategic-plan-fy23-27.pdf"}
+};
+(function(){
+ const MOVED={state:"d_state",dhssp:"d_dhs",treassp:"d_treas",dojsp:"d_doj",dotsp:"d_dot",doisp:"d_doi",dolsp:"d_dol"};
+ const byI=id=>DOCS.find(x=>x.id===id);
+ Object.entries(MOVED).forEach(([doc,dep])=>{ const o=byI(doc), p=byI(dep); if(!o||!p)return;
+   (o.src||[]).forEach(s=>{ if(!/A-11/.test(s.t)&&!p.src.some(x=>x.u===s.u))p.src.push(s); });
+   DOCS.splice(DOCS.indexOf(o),1); });
+ DOCS.forEach(x=>{ if(MOVED[x.parent])x.parent=null;
+   if(x.takes)x.takes=x.takes.filter(i=>!MOVED[i]); if(x.hands)x.hands=x.hands.filter(i=>!MOVED[i]);
+   if(x.docs)x.docs=x.docs.filter(i=>!MOVED[i]);
+   if(x.named)x.named=x.named.map(n=>MOVED[n[0]]?[MOVED[n[0]],n[1].replace(/\.$/,"")+", in the Department’s strategic plan.",n[2]]:n); });
+ SERVICES.forEach(s=>{ (s.ties||[]).forEach(t=>{ if(MOVED[t.id]){ t.id=MOVED[t.id]; t.t="The Department’s strategic plan lists the Coast Guard as the only military service within the Department and as a lead for Objective 2.2."; } }); });
+ Object.entries(PLAN).forEach(([id,p])=>{ const o=byI(id); if(o){ o.plan=p; o.own=null; } });
+ DOCS.push({id:"execband",code:"Executive departments and agencies",name:"Executive departments and agencies",kind:"dept",band:false,up:null,side:0,who:"President",parent:null,author:null,forWhom:null,basis:null,timing:null,current:null,
+   role:"The 15 executive departments, the National Security Council and the Director of National Intelligence, with the agencies under them. Each department’s card carries its strategic plan.",own:null,docs:null,named:null,
+   placed:{t:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",cite:"5 U.S.C. 306(a)"},
+   takes:[],hands:[],sessions:[],editions:[],dues:[],src:[{t:"5 U.S.C. 101, Executive departments",u:"https://www.law.cornell.edu/uscode/text/5/101"},{t:"5 U.S.C. 306, Agency strategic plans",u:"https://www.law.cornell.edu/uscode/text/5/306"}]});
+ LINKNOTES["pres>execband"]={t:"The law lists 15 executive departments.",cite:"5 U.S.C. 101"};
+ LINKNOTES["law>execband"]={t:"Each agency makes a strategic plan public by the first Monday in February of the year after a presidential term begins. It covers at least four years.",cite:"5 U.S.C. 306(a)"};
+})();
+
+/* 4 Dec 2026: services, the 4th Estate and the combatant commands become blocks under the War Department. Service documents move to the service cards and to one chart block, Service Strategies. */
+const PEERBLK={};
+(function(){
+ const byI=id=>DOCS.find(x=>x.id===id), peer=c=>PEERS.find(p=>p.code===c);
+ const post=c=>{ const p=peer(c); return p?{t:(p.what?p.what+". ":"")+p.note,u:(p.src[0]||{}).u||null}:null; };
+ const fm=s=>{ if(!s)return ""; const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=s.split("-").map(Number); return p[2]?p[2]+" "+M[p[1]-1]+" "+p[0]:p[1]?M[p[1]-1]+" "+p[0]:String(p[0]); };
+ const sdoc=id=>{ const o=byI(id), e=(o.editions||[]).slice(-1)[0], L=DOCLINK[id]; return {n:o.name.replace(/^Service (strategy|plan)\. [^:]+: /,""),when:e?fm(e.d):"",u:L?(Array.isArray(L)?L[0]:L):null,c:o.current,full:o}; };
+ const OWN={s_army:["ati","fascom"],s_navy:["svc","nwc","ndc","fd2045","ncp"],s_usmc:["mcfd"],s_af:["affd"],s_sf:["objf"],a_uscg:["cgfd"]};
+ const RM=[].concat(...Object.values(OWN)), owner={}; Object.entries(OWN).forEach(([s,a])=>a.forEach(i=>owner[i]=s));
+ const SNAME={s_army:"Army",s_navy:"Navy",s_usmc:"Marine Corps",s_af:"Air Force",s_sf:"Space Force",a_uscg:"Coast Guard"};
+ const sd={}; Object.entries(OWN).forEach(([s,a])=>sd[s]=a.map(sdoc));
+ const srcs={}; Object.entries(OWN).forEach(([s,a])=>{ srcs[s]=[]; a.forEach(i=>byI(i).src.forEach(x=>{ if(!srcs[s].some(y=>y.u===x.u))srcs[s].push(x); })); });
+ const mk=(id,code,name,sub,o)=>DOCS.push(Object.assign({id,code,name,kind:"agy",band:true,up:"d_war",sub,side:0,who:"War Department",parent:null,author:"Under Department of War",forWhom:null,basis:null,timing:null,current:null,role:null,own:null,docs:null,named:null,placed:null,takes:[],hands:[],sessions:[],editions:[],dues:[],src:[]},o||{}));
+ const U101={t:"10 U.S.C. 101, Definitions",u:"https://www.law.cornell.edu/uscode/text/10/101"},U191={t:"10 U.S.C. 191, Secretary of Defense: authority to provide for common performance of supply or service activities",u:"https://www.law.cornell.edu/uscode/text/10/191"},U162={t:"10 U.S.C. 162, Combatant commands: assigned forces; chain of command",u:"https://www.law.cornell.edu/uscode/text/10/162"};
+ mk("a_svc","Services","The military services",null,{hdr:true,role:"The Army, Navy, Marine Corps, Air Force and Space Force. The Marine Corps is in the Department of the Navy. The Space Force is in the Department of the Air Force. The Coast Guard is listed under Homeland Security.",placed:{t:"The law names three military departments: the Army, the Navy and the Air Force.",cite:"10 U.S.C. 101(a)(8)"},src:[U101]});
+ mk("a_4e","4th Estate","Defense Agencies and Department of Defense Field Activities",null,{hdr:true,role:"“4th Estate” is the informal name for the Defense Agencies and Department of Defense Field Activities. They are the parts of the Department outside the military departments and the combatant commands.",placed:{t:"The Secretary may have a single agency of the Department perform a supply or service activity that is common to more than one military department.",cite:"10 U.S.C. 191(a)"},src:[U191]});
+ mk("a_ccmd","Combatant commands","Unified combatant commands",null,{hdr:true,role:"Six geographic commands and five functional commands.",placed:{t:"The chain of command runs from the President to the Secretary and from the Secretary to the commander of the combatant command.",cite:"10 U.S.C. 162(b)"},src:[U162]});
+ DOCS.forEach(x=>{ if(x.kind==="agy"&&x.up==="d_war"&&!x.sub&&!x.hdr&&x.id!=="a_js")x.sub="a_4e"; });
+ const SV=[["s_army","Army","U.S. Army","In the Department of the Army.","Army"],["s_navy","Navy","U.S. Navy","In the Department of the Navy.","Navy and Marine Corps"],["s_usmc","Marine Corps","U.S. Marine Corps","In the Department of the Navy.","Navy and Marine Corps"],["s_af","Air Force","U.S. Air Force","In the Department of the Air Force.","Air Force and Space Force"],["s_sf","Space Force","U.S. Space Force","In the Department of the Air Force.","Air Force and Space Force"]];
+ SV.forEach(([id,code,name,role,pc])=>{ const S=SERVICES.find(s=>s.k===code), also=[], named=[];
+   S.ties.forEach(t=>{ if(RM.includes(t.id)){ if(owner[t.id]!==id)also.push({t:"The "+SNAME[owner[t.id]]+"’s "+byI(t.id).code+": "+t.t,cite:t.cite}); } else if(byI(t.id))named.push([t.id,t.t,t.cite]); });
+   mk(id,code,name,"a_svc",{role,sdocs:sd[id],post:post(pc),also,named,docs:["svcstrat"],src:srcs[id].concat((peer(pc)||{src:[]}).src.slice(0,2))}); PEERBLK[pc]=PEERBLK[pc]||id; });
+ const cg=byI("a_uscg"), CG=SERVICES.find(s=>s.k==="Coast Guard"); cg.sdocs=sd.a_uscg; cg.post=post("Coast Guard"); cg.docs=(cg.docs||[]).concat(["svcstrat"]); cg.also=CG.ties.filter(t=>RM.includes(t.id)&&owner[t.id]!=="a_uscg").map(t=>({t:"The "+SNAME[owner[t.id]]+"’s "+byI(t.id).code+": "+t.t,cite:t.cite}));
+ srcs.a_uscg.forEach(x=>{ if(!cg.src.some(y=>y.u===x.u))cg.src.push(x); }); PEERBLK["Coast Guard"]="a_uscg";
+ const w=byI("d_war"); w.post=post("Secretary and Chairman"); PEERBLK["Secretary and Chairman"]="d_war";
+ const FN={STRATCOM:"U.S. Strategic Command",SPACECOM:"U.S. Space Command",CYBERCOM:"U.S. Cyber Command",SOCOM:"U.S. Special Operations Command",TRANSCOM:"U.S. Transportation Command"};
+ PEERS.filter(p=>p.grp!=="svc").forEach(p=>{ const id="c_"+p.code.toLowerCase(), geo=!p.grp;
+   mk(id,p.code,geo?COMMANDS[p.code].name:FN[p.code],"a_ccmd",{role:geo?"Geographic combatant command.":"Functional combatant command.",post:post(p.code),setcmd:geo?p.code:null,src:p.src}); PEERBLK[p.code]=id; });
+ /* one chart block for the service documents */
+ const note=LINKNOTES["nds>mcfd"];
+ const at=DOCS.findIndex(x=>x.id==="mcfd");
+ const ss={id:"svcstrat",code:"Service Strategies",name:"Service strategies and force designs",who:"Service chiefs and secretaries",parent:"nds",kind:"def",author:"Each service",forWhom:null,
+   basis:"No single law requires these documents. Each service issues its own.",timing:null,
+   current:"Ten documents from five services, and the Coast Guard’s Force Design. Each is listed on its service’s card under the chart.",
+   groups:Object.entries(OWN).map(([s,a])=>({s,name:SNAME[s],docs:sd[s]})),
+   takes:["nds"],hands:[],sessions:[],editions:[],dues:[],src:[].concat(...Object.keys(OWN).map(s=>srcs[s].slice(0,1)))};
+ RM.forEach(i=>{ const k=DOCS.findIndex(x=>x.id===i); if(k>=0)DOCS.splice(k,1); });
+ DOCS.splice(Math.max(0,DOCS.findIndex(x=>x.id==="npr")),0,ss);
+ DOCS.forEach(x=>{ if(RM.includes(x.parent))x.parent=null; if(x.takes)x.takes=x.takes.filter(i=>!RM.includes(i)); if(x.hands)x.hands=x.hands.filter(i=>!RM.includes(i)); if(x.docs)x.docs=x.docs.filter(i=>!RM.includes(i)); if(x.named)x.named=x.named.filter(n=>!RM.includes(n[0])); });
+ SERVICES.forEach(s=>{ s.ties=s.ties.filter(t=>!RM.includes(t.id)); s.ties.unshift({id:"svcstrat",t:"Lists this service’s own documents.",cite:"See the service’s card"}); });
+ LINKNOTES["nds>svcstrat"]={t:"The Marine Corps Force Design Update says the Marine Corps is guided by the National Defense Strategy. The Navy\u2019s Fighting Instructions do not name it.",cite:"Force Design Update, October 2025, p. 4. Fighting Instructions, 9 Feb 2026"};
+ const LD={s_army:"Chief of Staff of the Army, under the Secretary of the Army",s_navy:"Chief of Naval Operations, under the Secretary of the Navy",s_usmc:"Commandant of the Marine Corps, under the Secretary of the Navy",s_af:"Chief of Staff of the Air Force, under the Secretary of the Air Force",s_sf:"Chief of Space Operations, under the Secretary of the Air Force"};
+ Object.entries(LD).forEach(([k,v])=>{ LEAD[k]=[v,null]; });
+ DOCS.filter(x=>x.sub==="a_ccmd").forEach(x=>{ LEAD[x.id]=["Commander, "+x.name,null]; });
+})();
+
+/* 4 Dec 2026: Title 10 placement for the services, the 4th Estate and the combatant commands. Read on law.cornell.edu in the built-in browser. */
+(function(){ const byI=id=>DOCS.find(x=>x.id===id), L=n=>({t:"10 U.S.C. "+n,u:"https://www.law.cornell.edu/uscode/text/10/"+n});
+ const set=(id,t,cite,srcs)=>{ const o=byI(id); if(!o)return; o.placed={t,cite}; srcs.forEach(n=>{ const s=L(n); if(!o.src.some(x=>x.u===s.u))o.src.unshift(s); }); };
+ set("a_svc","The Department is composed of, among others, the Department of the Army, the Department of the Navy and the Department of the Air Force.","10 U.S.C. 111(b)(6) to (8)",["111"]);
+ set("a_4e","The Department includes the Defense Agencies and the Department of Defense Field Activities. An agency set up to perform a supply or service activity common to more than one military department is designated a Defense Agency or a Department of Defense Field Activity.","10 U.S.C. 111(b)(4) and (5). 10 U.S.C. 191",["111"]);
+ set("a_ccmd","The Department includes the unified and specified combatant commands. Unless the President directs otherwise, the chain of command runs from the President to the Secretary and from the Secretary to the commander of the combatant command.","10 U.S.C. 111(b)(9). 10 U.S.C. 162(b)",["111"]);
+ set("s_army","The Army is within the Department of the Army. That department operates under the authority, direction and control of the Secretary.","10 U.S.C. 7062(b). 10 U.S.C. 7011",["7062","7011"]);
+ set("s_navy","The Navy is within the Department of the Navy. That department operates under the authority, direction and control of the Secretary.","10 U.S.C. 8062(a). 10 U.S.C. 8011",["8062","8011"]);
+ set("s_usmc","The Marine Corps is within the Department of the Navy.","10 U.S.C. 8063(a)",["8063","8011"]);
+ set("s_af","There is a United States Air Force within the Department of the Air Force. That department operates under the authority, direction and control of the Secretary.","10 U.S.C. 9062(b). 10 U.S.C. 9011",["9062","9011"]);
+ set("s_sf","The Space Force is established as an armed force within the Department of the Air Force.","10 U.S.C. 9081(a)",["9081"]);
+ DOCS.filter(x=>x.sub==="a_ccmd").forEach(x=>set(x.id,"The President, through the Secretary, establishes unified combatant commands to perform military missions.","10 U.S.C. 161(a)",["161"]));
+})();
+
 </script>
 <script>
 {
@@ -1536,10 +1663,10 @@ DOCLINK["unc"]=["https://www.jcs.mil/Portals/36/Documents/Library/Instructions/c
 /* Column of each document, left to right. A document not listed goes one column right of its parent. */
 const COLS=[
  ["law","pres","nato","natoms"],
- ["nss","ucp","eo"],
- ["state","nis","ata","nci","qhsr","cyber","ct","drug","bio","nssts","nrs","nds","ai","ats","arms","drone","seafood","map","gd","trade","illicit","treassp","dojsp","dotsp","doisp","dolsp","dda","cpr"],
- ["jrs","dhssp","mcfd","svc","objf","ati","affd","merid","ndsup","arctic","npr","mdr","jwc","nms","cpg","gfmig","dpg","dowsp","dowai","cuxs","mantech","ndis","inno"],
- ["nwc","ndc","fd2045","ncp","awc","fascom","ics","cgfd","nes","cra","jscp","jfrp","natorp"],
+ ["nss","ucp","eo","nspm"],
+ ["cyber","ct","drug","bio","nssts","nrs","ai","arms","map","trade","nis","ata","nci","qhsr","nds","ats","drone","seafood","gd","illicit","dda","cpr"],
+ ["jrs","svcstrat","merid","ndsup","arctic","npr","mdr","jwc","nms","cpg","gfmig","dpg","dowsp","dowai","cuxs","mantech","ndis","inno"],
+ ["awc","ics","nes","cra","jscp","jfrp","natorp"],
  ["gcp","_","ts","_","pom","natoct"],
  ["_","ccp","_","pb","fydp","upl"],
  ["ipl","oplan","ps","_"],
@@ -1547,24 +1674,31 @@ const COLS=[
 const HATS=Object.values(COMMANDS).filter(c=>c.hat).map(c=>c.hat);
 /* NORAD documents sit where the NATO ones sit. Only one of the two lanes shows at a time. */
 const ALIAS={noragr:"nato",norjs:"natoms",nortor:"dda",norstrat:"natorp",normod:"natoct",unc:"nato"};
-const REVEAL=["nss","state","ics","nis","qhsr","cyber","ct","drug","bio","eo","seafood","map","gd","nds","nms","cra","dpg","cpg","gfmig","npr","mdr","svc","arctic","jfrp","ucp","jscp","ts","ccp","ps","nato","natoms","dda","natorp","@peers"];
+const REVEAL=["nss","state","ics","nis","qhsr","cyber","ct","drug","bio","eo","nspm","seafood","map","gd","nds","nms","cra","dpg","cpg","gfmig","npr","mdr","svc","arctic","jfrp","ucp","jscp","ts","ccp","ps","nato","natoms","dda","natorp","@peers"];
 const FAM={nat:"President",other:"Other departments and the White House",def:"War Department and Joint Staff",cocom:"Combatant command",ally:"NATO",norad:"NORAD",ppbe:"PPBE",cong:"Congress",dept:"Departments",agy:"Agencies"};
 const YR=[["2026","Published 2026"],["2025","Published 2025"],["old","2024 or older"],["np","Not public"]];
-let H=1010; const W=1866,U=15,GAP=22,BW=8,X0=24,DX=196,TOP=26,SPACE=44;
+let H=1010; let W=1866; const U=15,GAP=22,BW=8,X0=24,DX=196,TOP=26,SPACE=44;
 
 const $=id=>document.getElementById(id);
+const cmdInfo=c=>{ const b=byId["c_"+c.toLowerCase()], own=DOCS.filter(d=>d.cmd===c).map(d=>d.id), hat=(COMMANDS[c]||{}).hat; if(!b)return "";
+  return `<dl><div><dt>Command</dt>${chips([b.id])}</div>`+(LEAD[b.id]?`<div><dt>Led by</dt><dd>${esc(LEAD[b.id][0])}</dd></div>`:"")+(hat&&hat[2]?`<div><dt>Second role</dt><dd>${esc(hat[2])}</dd></div>`:"")
+    +(b.post?`<div><dt>Posture statement, 2026</dt><div>${esc(b.post.t)}</div>${b.post.u?`<div style="margin:4px 0"><a href="${esc(b.post.u)}" target="_blank" rel="noopener">Open the statement ↗</a></div>`:""}</div>`:"")
+    +(own.length?`<div><dt>Documents shown only for ${esc(c)}</dt>${chips(own)}</div>`:"")+`</dl>`; };
+const sdocH=a=>a.map(x=>`<div style="margin:6px 0 10px;font-size:13.5px;line-height:1.4"><b>${esc(x.n)}</b>${x.when?` <span class="qc">${esc(x.when)}</span>`:""}${x.c?`<div>${esc(x.c)}</div>`:""}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Open ↗</a>`:""}</div>`).join("");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=s=>{const p=s.split("-").map(Number);return p[2]?p[2]+" "+MON[p[1]-1]+" "+p[0]:p[1]?MON[p[1]-1]+" "+p[0]:String(p[0]);};
 const short=s=>{const p=s.split("-").map(Number);return p[1]?MON[p[1]-1]+" "+p[0]:String(p[0]);};
+SESSIONS.length=0; DOCS.forEach(d=>{d.sessions=[];}); PEERS.forEach(p=>{p.sessions=[];});
 const byId=Object.fromEntries(DOCS.map(d=>[d.id,d]));
 const sesById=Object.fromEntries(SESSIONS.map(s=>[s.id,s]));
 const lastEd=d=>(d.editions||[]).slice(-1)[0];
 const lastTxt=d=>{const e=lastEd(d);return e?short(e.d):(d.current&&/^Not public/.test(d.current)?"Not public":"");};
 const yrCat=d=>{const e=lastEd(d);if(e){const y=+e.d.slice(0,4);return y>=2026?"2026":y===2025?"2025":"old";}return d.current&&/^Not public/.test(d.current)?"np":null;};
 const colOf={}; COLS.forEach((c,i)=>c.forEach(id=>{ if(byId[id]) colOf[id]=i; }));
+DOCS.forEach(d=>{ if(d.kind==="dept"&&d.id!=="execband")d.band=true; }); colOf.execband=2;
 DOCS.filter(d=>d.band).forEach(d=>{ colOf[d.id]=20; });
 const isOrg=d=>d.kind==="dept"||d.kind==="agy";
 const UB=6, lw=l=>(l.w||byId[l.a].band||byId[l.b].band)?UB:U, sw=a=>a.reduce((s,l)=>s+lw(l),0), nodeH=id=>Math.max(sw(ins[id]),sw(outs[id]),U);
@@ -1579,7 +1713,7 @@ DOCS.forEach(d=>{ if(d.parent)addLink(d.parent,d.id); (d.takes||[]).forEach(t=>a
 HATS.forEach(([a,b,l])=>addLink(a,b,l));
 /* who issues it and who requires it: thin ribbons from the two starting blocks and from each department */
 addLink("nss","state",null,true); addLink("dowai","jfrp",null,true);
-DOCS.filter(d=>d.kind==="dept").forEach(d=>{ addLink("pres",d.id,null,true); (d.docs||[]).forEach(x=>addLink(d.id,x,null,true)); });
+addLink("pres","execband",null,true); addLink("law","execband",null,true);
 if(typeof STATUTE!=="undefined")STATUTE.forEach(([id,t,cite])=>{ addLink("law",id,null,true); LINKNOTES["law>"+id]={t,cite}; });
 const ins={},outs={}; DOCS.forEach(d=>{ins[d.id]=[];outs[d.id]=[];});
 LINKS.forEach(l=>{outs[l.a].push(l);ins[l.b].push(l);});
@@ -1598,13 +1732,22 @@ Object.entries(ALIAS).forEach(([a,b])=>{ if(byId[a]&&P[b]) P[a]={x:P[b].x,y:P[b]
 const GRPB=Math.max(P.ipl?P.ipl.y+P.ipl.h:0,P.ts.y+P.ts.h,P.ccp.y+P.ccp.h,P.ps.y+P.ps.h)+20;
 const PEERP={}; let SVCY=null; { const y0=Math.max(GRPB+50,P.dpg?P.dpg.y+46:0,P.approp?P.approp.y+P.approp.h+64:0,P.upl?P.upl.y+P.upl.h+64:0); let y=y0, y2=y0, y3=y0; PEERS.filter(p=>!p.me).forEach(p=>{ if(p.grp==="fn"){ PEERP[p.code]={x:(P.pb||P.ps).x,y:y3}; y3+=30; } else if(p.grp==="svc"){ if(SVCY==null)SVCY=y0-12; PEERP[p.code]={x:(P.ndaa||P.ps).x,y:y2}; y2+=30; } else { PEERP[p.code]={x:P.ps.x,y}; y+=30; } }); }
 /* departments and agencies: a band under the main chart. Departments sit beside their agencies. */
-const HM=H; let BT=0, BX=X0+2*DX; const BANDH=[];
-{ let top=HM; Object.values(PEERP).forEach(p=>{top=Math.max(top,p.y+30);}); BT=top+34; const RP=24, MAXR=15; let c=2, r=0, yEnd=BT;
-  DOCS.filter(d=>d.kind==="dept").forEach(dep=>{ const ags=DOCS.filter(a=>a.kind==="agy"&&a.up===dep.id); if(!ags.length)return;
-    if(r&&r+ags.length+1>MAXR){ c++; r=0; }
-    const x=X0+c*DX; BANDH.push({id:dep.id,x,y:BT+r*RP+9,ags:ags.map(a=>a.id)}); r++;
-    ags.forEach(a=>{ P[a.id]={x,y:BT+r*RP,h:UB+4}; r++; }); r++; yEnd=Math.max(yEnd,BT+r*RP); });
-  H=yEnd+40; }
+const BRULES=[]; const HM=H; let BT=0, BX=X0+2*DX; const BANDH=[];
+{ let top=HM; BT=top+96; BX=X0+DX; const RP=24, MAXR=17; let c=1, r=0, yEnd=BT;
+  const col=i=>X0+(1+i)*DX, put=(id,x,y)=>{ if(byId[id])P[id]={x,y,h:UB+4}; }, agsOf=id=>DOCS.filter(a=>a.kind==="agy"&&a.up===id);
+  DOCS.forEach(d=>{ if(d.kind==="dept"&&d.id!=="execband"&&d.code.length>26)d.wrap2=true; });
+  P.execband={x:BX,y:BT-58,h:nodeH("execband")}; const y0=BT;
+  const group=(id,x,row)=>{ const d=byId[id]; if(!d)return row; put(id,x,y0+row*RP); row+=d.wrap2?1.7:1; agsOf(id).forEach(a=>{ put(a.id,x+14,y0+row*RP); row++; }); yEnd=Math.max(yEnd,y0+row*RP); return row+.8; };
+  let r0=group("d_nsc",col(0),0); group("d_dni",col(0),r0);
+  put("d_war",col(1),y0); put("a_js",col(2),y0); BRULES.push([col(1),y0+RP-3,col(4)-34]);
+  ["a_svc","a_4e","a_ccmd"].forEach((h,gi)=>{ const gx=col(1+gi); let rr=1.6; put(h,gx,y0+rr*RP); rr++; DOCS.filter(a=>a.sub===h).forEach(a=>{ put(a.id,gx+14,y0+rr*RP); rr++; }); yEnd=Math.max(yEnd,y0+rr*RP); });
+  const placed=new Set(["d_nsc","d_dni","d_war","execband"]), ORD=["d_state","d_treas","d_doj","d_doi","d_usda","d_com","d_dol","d_hhs","d_hud","d_dot","d_energy","d_ed","d_va","d_dhs"];
+  DOCS.forEach(d=>{ if(d.kind==="dept"&&!placed.has(d.id)&&!ORD.includes(d.id))ORD.push(d.id); });
+  const withA=ORD.filter(id=>byId[id]&&agsOf(id).length), solo=ORD.filter(id=>byId[id]&&!agsOf(id).length);
+  c=4; let rr=0; withA.forEach(id=>{ const n=agsOf(id).length+1; if(rr&&rr+n>MAXR-1){ c++; rr=0; } rr=group(id,col(c),rr); });
+  if(rr+solo.length*1.2>MAXR){ c++; rr=0; } solo.forEach(id=>{ put(id,col(c),y0+rr*RP); rr+=byId[id].wrap2?1.9:1.2; yEnd=Math.max(yEnd,y0+rr*RP); });
+  H=yEnd+50; W=Math.max(W,col(c)+DX+40); BRULES.unshift([BX,BT-30,W-40]); }
+BRULES.forEach(([x1,y,x2])=>$("gg").appendChild(mk("line",{class:"brule",x1,y1:y,x2,y2:y})));
 /* slots: outgoing sorted by target height, incoming by source height */
 DOCS.forEach(d=>{
   let y=P[d.id].y; outs[d.id].slice().sort((p,q)=>P[p.b].y-P[q.b].y).forEach(l=>{l.sy=y;y+=lw(l);});
@@ -1647,17 +1790,20 @@ DOCS.filter(d=>d.named).forEach(d=>d.named.forEach(([a,t,cite])=>{ if(!byId[a]||
   const l={a,b:d.id,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note={t,cite};
   l.el=mk("path",{class:"rb thin","data-link":l.i,"stroke-opacity":0,d:tieD(P[a],P[d.id])}); l.el.style.pointerEvents="none"; $("rb").appendChild(l.el); }));
 /* agency documents: dashed ties from an agency to the documents it prepares */
-DOCS.filter(d=>d.kind==="agy"&&d.docs).forEach(d=>d.docs.forEach(x=>{ if(!byId[x]||!P[x]||!P[d.id])return;
-  const l={a:d.id,b:x,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note=d.tie?{t:"Prepares this document. "+d.tie[0],cite:d.tie[1]}:null;
+DOCS.filter(d=>isOrg(d)&&d.docs).forEach(d=>d.docs.forEach(x=>{ if(!byId[x]||!P[x]||!P[d.id])return;
+  const l={a:d.id,b:x,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note=d.kind==="dept"?{t:"The department issues this document.",cite:(byId[x].src&&byId[x].src[0])?byId[x].src[0].t:""}:null;
   l.el=mk("path",{class:"rb thin","data-link":l.i,"stroke-opacity":0,d:tieD(P[d.id],P[x])}); l.el.style.pointerEvents="none"; $("rb").appendChild(l.el); }));
-{ const bt=mk("text",{id:"bandT",class:"d",x:BX,y:BT-28,style:"font-size:13px;font-weight:600;fill:var(--mute)"}); bt.textContent="Agencies, by department"; $("gg").appendChild(bt);
-  BANDH.forEach(b=>{ b.el=mk("text",{class:"d",x:b.x,y:b.y,style:"font-size:12px;font-weight:600;fill:var(--dept)"}); b.el.textContent=byId[b.id].code; $("gg").appendChild(b.el); }); }
+DOCS.filter(d=>d.kind==="dept"&&d.band).forEach(d=>{ const l={a:"execband",b:d.id,thin:true}; LINKS.push(l); l.i=LINKS.length-1; l.note=LINKNOTES["pres>"+d.id]||null;
+  l.el=mk("path",{class:"rb thin","data-link":l.i,"stroke-opacity":0,d:tieD(P.execband,P[d.id])}); l.el.style.pointerEvents="none"; $("rb").appendChild(l.el); });
 DOCS.forEach(d=>{
   const p=P[d.id], g=mk("g",{class:"nd ghost","data-id":d.id,tabindex:"0",role:"button"});
   g.appendChild(mk("rect",{class:"ring",x:p.x-4,y:p.y-4,width:BW+8,height:p.h+8,rx:4}));
   g.appendChild(mk("rect",{class:"bar",x:p.x,y:p.y,width:BW,height:p.h,rx:1.5,fill:COLOR(d.kind)}));
   const cy=p.y+p.h/2, lt=lastTxt(d);
-  const t=mk("text",{class:"c",x:p.x+BW+7,y:lt?cy-1:cy+5}); t.textContent=d.code; g.appendChild(t);
+  const t=mk("text",{class:"c",x:p.x+BW+7,y:lt?cy-1:cy+5});
+  if(d.wrap2){ const w=d.code.split(" "); let k=1,best=1e9; for(let i=1;i<w.length;i++){ const df=Math.abs(w.slice(0,i).join(" ").length-d.code.length/2); if(df<best){best=df;k=i;} }
+    [w.slice(0,k).join(" "),w.slice(k).join(" ")].forEach((x,i)=>{ const ts=mk("tspan",{x:p.x+BW+7,dy:i?15:0}); ts.textContent=x; t.appendChild(ts); }); } else t.textContent=d.code;
+  g.appendChild(t); if(d.id==="execband")g.classList.add("bhd"); else if(d.kind==="dept")g.classList.add("bdep"); else if(d.hdr)g.classList.add("bsub"); else if(d.band)g.classList.add("bag");
   if(lt){const t2=mk("text",{class:"d",x:p.x+BW+7,y:cy+13}); t2.textContent=lt; g.appendChild(t2);}
   const hit=mk("rect",{x:p.x-6,y:p.y-6,width:150,height:Math.max(p.h,30)+12,fill:"transparent"}); g.insertBefore(hit,g.firstChild);
   $("nd").appendChild(g); nodeEl[d.id]=g;
@@ -1681,10 +1827,10 @@ PEERS.filter(p=>!p.me).forEach(p=>{
 }
 /* keep long labels inside their column */
 requestAnimationFrame(()=>{document.querySelectorAll("[data-peer]").forEach(g=>{const t=g.querySelector("text.c"),d=g.querySelector("text.d");try{d.setAttribute("x",+t.getAttribute("x")+t.getComputedTextLength()+8);}catch(_){}});});
-requestAnimationFrame(()=>document.querySelectorAll(".nd text.c").forEach(t=>{try{if(t.getComputedTextLength()>DX-30){t.setAttribute("textLength",DX-30);t.setAttribute("lengthAdjust","spacingAndGlyphs");}}catch(_){}}));
+requestAnimationFrame(()=>document.querySelectorAll(".nd:not(.bhd):not(.bdep):not(.bsub):not(.bag) text.c").forEach(t=>{try{if(t.getComputedTextLength()>DX-30){t.setAttribute("textLength",DX-30);t.setAttribute("lengthAdjust","spacingAndGlyphs");}}catch(_){}}));
 
 /* ---- state ---- */
-const LMAX=6, LDEF=6; const STEPS=["President","Core chain","War Department","Other strategies","Budget and Congress","Departments and agencies"];
+const LMAX=6, LDEF=6; const STEPS=["President","Core chain","War Department","White House and departments","Budget and Congress","Departments and agencies"];
 const CORE=new Set(["nds","nms","jscp","cpg","gfmig","dpg","gcp","ts","ccp","oplan","ps","nato","natoms","dda","natorp","natoct","noragr","nortor","norjs","norstrat","normod"]);
 const lvl=id=>{const k=byId[id]&&byId[id].kind; return (k==="dept"||k==="agy")?6:id==="law"?1:(k==="ppbe"||k==="cong")?5:(k==="nat"||id==="ucp")?1:CORE.has(id)?2:(k==="def"||k==="cocom")?3:4;};
 const S={level:LDEF,extra:new Set(),sel:null,peer:null,link:null,filter:null,hover:null,hoverL:null,focus:false,chain:false,more:false,ov:false,hide:false,cmd:null};
@@ -1695,10 +1841,10 @@ const cq=d=>S.cmd==="EUCOM"?d.eucom:((COMMANDS[S.cmd]||{}).q||{})[d.id];
 const shown=code=>code;
 function eff(d){
   if(S.cmd==="EUCOM"||!["ts","ccp","ps"].includes(d.id))return d;
-  if(!S.cmd){ const o={who:"Combatant commander"}; if(d.id==="ps"){o.name="Posture statement";o.author="Each combatant commander";o.current="Each commander gives one to Congress each year. The 2026 statements are listed under the chart.";o.editions=[];o.src=[];} return Object.assign({},d,o); }
+  if(!S.cmd){ const o={who:"Combatant commander"}; if(d.id==="ps"){o.name="Posture statement";o.author="Each combatant commander";o.current="Each commander gives one to Congress each year. The 2026 statements are listed below.";o.editions=[];o.src=[];} return Object.assign({},d,o); }
   const o={who:S.cmd+" commander"}, p=PEERS.find(x=>x.code===S.cmd);
   if(d.id==="ts")o.author="Combatant commander";
-  if(d.id==="ps"&&p){o.name=S.cmd+" posture statement";o.author="Commander, "+S.cmd;o.current="2026 statement. "+p.note;o.editions=[{d:p.last,label:"2026"}];o.src=p.src;o.sessions=p.sessions;}
+  if(d.id==="ps"&&p){o.name=S.cmd+" posture statement";o.author="Commander, "+S.cmd;o.current="2026 statement. "+p.note;o.editions=[{d:p.last,label:"2026"}];o.src=p.src;o.sessions=[];}
   return Object.assign({},d,o);
 }
 const psLink=()=>{ if(!S.cmd)return null; if(S.cmd==="EUCOM")return DOCLINK.ps; const p=PEERS.find(x=>x.code===S.cmd); return ((p&&p.src||[]).find(x=>/\.pdf$|download\/testimony/i.test(x.u||""))||{}).u; };
@@ -1713,8 +1859,8 @@ function filterSet(){
   if(f.t==="eu")return new Set(DOCS.filter(d=>cmdOk(d.id)&&cq(d)).map(d=>d.id));
   if(f.t==="svc")return new Set(svcTies(f.k).map(x=>x.id));
   if(f.t==="route")return new Set(ROUTE.filter(x=>byId[x]));
-  if(f.t==="law")return new Set(["law","ndaa","approp",...lawTies().map(x=>x[0])].filter(x=>byId[x]));
-  if(f.t==="view"){ const K=f.k==="exec"?["nat","other","dept","agy"]:f.k==="dow"?["def","ppbe"]:["cocom"]; const s=new Set(DOCS.filter(d=>cmdOk(d.id)&&K.includes(d.kind)).map(d=>d.id));
+  if(f.t==="law")return new Set(["law","ndaa","approp","execband",...lawTies().map(x=>x[0])].filter(x=>byId[x]));
+  if(f.t==="view"){ const K=f.k==="exec"?["nat","natl","other","dept","agy"]:f.k==="dow"?["def","ppbe"]:["cocom"]; const s=new Set(DOCS.filter(d=>cmdOk(d.id)&&K.includes(d.kind)).map(d=>d.id));
     if(f.k==="dow")DOCS.forEach(d=>{ if(d.id==="d_war"||d.up==="d_war")s.add(d.id); });
     if(f.k==="coc"){ [...s].forEach(id=>lineage(id).forEach(x=>{ if(cmdOk(x))s.add(x); })); ["ipl","cpr","dpg"].forEach(x=>{ if(byId[x])s.add(x); }); if(S.cmd)DOCS.forEach(d=>{ if(d.cmd===S.cmd||(cmdOk(d.id)&&cq(d)))s.add(d.id); }); }
     return s; }
@@ -1737,6 +1883,7 @@ function paint(){
   const fs=filterSet(), lin=selLin(), L=S.link!=null?LINKS[S.link]:null;
   const direct=lin?new Set([S.sel,...ins[S.sel].map(l=>l.a),...outs[S.sel].map(l=>l.b)]):null;
   const focus=L?new Set([L.a,L.b]):lin||fs;
+  svg.classList.toggle("rv",!!(S.filter&&S.filter.t==="view"));
   DOCS.forEach(d=>{
     const g=nodeEl[d.id], v=vis(d.id);
     g.classList.toggle("off",!cmdOk(d.id));
@@ -1750,7 +1897,6 @@ function paint(){
   const pv=peersVis(), lp=S.filter&&S.filter.t==="les"?S.filter.k:null, svp=S.filter&&S.filter.t==="svc"?svcOf(S.filter.k).peer:null;
   PEERS.filter(p=>!p.me).forEach(p=>{const g=peerEl[p.code], c=shown(p.code), sp=PEERS.find(x=>x.code===c); if(g.dataset.peer!==c){g.dataset.peer=c;g.querySelector("text.c").textContent=c;const dt=g.querySelector("text.d");dt.textContent=short(sp.last);try{dt.setAttribute("x",+g.querySelector("text.c").getAttribute("x")+g.querySelector("text.c").getComputedTextLength()+8);}catch(_){}} g.classList.toggle("ghost",!pv);g.classList.toggle("sel",S.peer===c);g.classList.toggle("fade",pv&&(!!lin||!!L||(!!lp&&!sp.sessions.includes(lp))||(!!fs&&!lp&&svp!==sp.code)));});
   $("peerL").style.opacity=pv?(lin||L||fs?.2:1):0; if($("peerL2"))$("peerL2").style.opacity=$("peerL").style.opacity; if($("peerL3"))$("peerL3").style.opacity=$("peerL").style.opacity; if($("peerT"))$("peerT").style.opacity=$("peerL").style.opacity;
-  { let any=false; BANDH.forEach(b=>{ const on=b.ags.some(vis); any=any||on; b.el.style.opacity=on?1:0; }); $("bandT").style.opacity=any?1:0; }
   const anyC=["ts","ccp","ps"].some(vis); $("grpR").style.opacity=anyC?"":"0"; $("grpL").style.opacity=anyC?"":"0"; $("grpL").textContent=S.cmd||"Combatant command"; svg.setAttribute("aria-label","Map of U.S. national security documents and how they connect"+(S.cmd?", with "+S.cmd+"'s documents":""));
   { const t=nodeEl.ps.querySelector("text.d"); if(t)t.textContent=lastTxt(eff(byId.ps)); }
   LINKS.forEach(l=>{const off=!cmdOk(l.a)||!cmdOk(l.b);l.el.classList.toggle("off",off);if(l.lab)l.lab.classList.toggle("off",off);});
@@ -1759,7 +1905,7 @@ function paint(){
     const sb=$("sub"), o=(val,l)=>`<option value="${esc(val)}">${esc(l)}</option>`; let opts="", val="";
     if(v==="coc"){ opts=o("","All commands")+Object.keys(COMMANDS).map(c=>o(c,c)).join(""); val=S.cmd||""; }
     else if(v==="dow"){ opts=o("","All services")+SERVICES.map(x=>o(x.k,x.k)).join(""); val=S.filter.t==="svc"?S.filter.k:""; }
-    else if(v==="exec"){ const ds=DOCS.filter(d=>d.kind==="dept"); opts=o("","All departments")+ds.map(d=>o(d.id,d.code)).join(""); val=S.sel&&byId[S.sel]&&byId[S.sel].kind==="dept"?S.sel:""; }
+    else if(v==="exec"){ const ds=DOCS.filter(d=>d.kind==="dept"&&d.id!=="execband"); opts=o("","All departments")+ds.map(d=>o(d.id,d.code)).join(""); val=S.sel&&byId[S.sel]&&byId[S.sel].kind==="dept"?S.sel:""; }
     sb.hidden=!opts; if(sb.dataset.v!==v){ sb.dataset.v=v; sb.innerHTML=opts; } sb.value=val; }
   $("chain").setAttribute("aria-pressed",S.chain); $("full").setAttribute("aria-pressed",!!S.full);
   drawLegend(); drawSide(); drawShow(); drawCap();
@@ -1772,10 +1918,10 @@ function paintLinks(){
     if(l.thin){ const e=(S.sel&&(l.a===S.sel||l.b===S.sel))||(S.hover&&(l.a===S.hover||l.b===S.hover))||S.hoverL===l.i||L===l; const ov=(vis(l.a)&&vis(l.b)&&e)?.8:0; l.el.setAttribute("stroke-opacity",ov); l.el.style.pointerEvents=ov>0?"":"none"; return; }
     let o=0;
     if(vis(l.a)&&vis(l.b)){
-      if(L) o=l===L?.72:.035;
-      else if(lin) o=(l.a===S.sel||l.b===S.sel)?.62:lin.links.has(l)?(S.chain?.5:.12):.035;
+      const OFF=(S.filter&&S.filter.t==="view")?.018:.035; if(L) o=l===L?.72:OFF;
+      else if(lin) o=(l.a===S.sel||l.b===S.sel)?.62:lin.links.has(l)?(S.chain?.5:.12):OFF;
       else { const on=fs?(fs.members?(fs.members.has(l.a)||fs.members.has(l.b)):(fs.has(l.a)&&fs.has(l.b))):true;
-        const b=!S.focus&&S.sel; o=(b&&(l.a===b||l.b===b))?.62:on?(fs?.55:(l.hat?.5:.26)):.035; }
+        const b=!S.focus&&S.sel; o=(b&&(l.a===b||l.b===b))?.62:on?(fs?.55:(l.hat?.5:.26)):OFF; }
       if((S.hover&&(l.a===S.hover||l.b===S.hover))||S.hoverL===l.i) o=Math.max(o,.62);
     }
     if(l.ret){ if(o>0&&o<.3&&!selLin()&&S.link==null&&!fs)o=.7; l.el.setAttribute("stroke-opacity",o); } else l.el.setAttribute("fill-opacity",o);
@@ -1790,7 +1936,7 @@ const mob=()=>MQ.matches;
 function startVB(){
   if(!mob())return [0,0,W,HM];
   const r=svg.getBoundingClientRect();
-  let y0=1e9,y1=-1e9; Object.keys(P).filter(k=>!byId[k].band).forEach(k=>{const p=P[k];y0=Math.min(y0,p.y);y1=Math.max(y1,p.y+p.h);}); Object.values(PEERP).forEach(p=>{y1=Math.max(y1,p.y+U);}); y1=Math.max(y1,RETY-18);
+  let y0=1e9,y1=-1e9; Object.keys(P).filter(k=>!byId[k].band).forEach(k=>{const p=P[k];y0=Math.min(y0,p.y);y1=Math.max(y1,p.y+p.h);}); y1=Math.max(y1,RETY-18);
   y0-=40; y1+=96;
   const k=Math.min(1.8,Math.max(0.6,r.height/(y1-y0))), w=r.width/k, h=r.height/k;
   if(w>=W)return [0,0,W,HM]; const y=h>=(y1-y0)?y0-(h-(y1-y0))/2:y0;
@@ -1826,19 +1972,27 @@ function drawSide(){
       +`<div><dt>From</dt>${chips([L.a])}</div><div><dt>To</dt>${chips([L.b])}</div></dl>`;
   } else if(S.sel==="law"||(f&&f.t==="law"&&!S.sel)){
     const tl=lawTies();
-    h=`<div class="fam"><i style="background:var(--cong)"></i>Congress</div><h2>Required by law</h2><p class="nm">${tl.length} documents on this chart are required by a law. Congress also passes the two acts below each year.</p><div style="margin:8px 0 14px">${chips(["ndaa","approp"].filter(x=>byId[x]))}</div><div class="list">${tl.map(x=>`<div style="margin-bottom:10px"><button class="chip" data-go="${x[0]}">${esc(byId[x[0]].code)}</button><div style="font-size:13.5px;line-height:1.4;margin-top:4px">${esc(x[1])}</div><div class="qc">${esc(x[2])}</div></div>`).join("")}</div><p class="qc" style="margin-top:12px">The same law requires a strategic plan from every executive agency. The chart shows the eight tied to national security strategy.</p>`;
+    h=`<div class="fam"><i style="background:var(--cong)"></i>Congress</div><h2>Required by law</h2><p class="nm">${tl.length} documents on this chart are required by a law. Congress also passes the two acts below each year.</p><div style="margin:8px 0 14px">${chips(["ndaa","approp"].filter(x=>byId[x]))}</div><div class="list">${tl.map(x=>`<div style="margin-bottom:10px"><button class="chip" data-go="${x[0]}">${esc(byId[x[0]].code)}</button><div style="font-size:13.5px;line-height:1.4;margin-top:4px">${esc(x[1])}</div><div class="qc">${esc(x[2])}</div></div>`).join("")}</div><p class="qc" style="margin-top:12px">5 U.S.C. 306(a) requires a strategic plan from every executive agency. The chart shows the War Department’s plan as a block. Each other department’s plan is on its card under the chart.</p>`;
   } else if(S.sel){
     const d=eff(byId[S.sel]), rets=LINKS.filter(l=>l.ret), ins2=ins[d.id].map(l=>l.a).concat(rets.filter(l=>l.b===d.id).map(l=>l.a)).filter(cmdOk), outs2=outs[d.id].map(l=>l.b).concat(rets.filter(l=>l.a===d.id).map(l=>l.b)).filter(cmdOk), cQ=cq(d), euTop=f&&(f.t==="eu"||f.t==="view")&&cQ;
     h=`<div class="fam"><i style="background:var(--${d.kind})"></i>${esc(FAM[d.kind])}</div><h2>${esc(d.code)}</h2>`
       +`<p class="nm">${d.name.toLowerCase()!==d.code.toLowerCase()?esc(d.name):""}</p>`+(d.author?`<p class="by">${esc(d.author)}</p>`:"")
       +stats(d)+(isOrg(d)?openLink(((d.src||[]).find(x=>x.u)||{}).u,"Open the source"):openLink(d.id==="ps"?psLink():DOCLINK[d.id]))+`<dl>`+quote(d.says,false)+(euTop?quote(cQ,true):"")
-      +(isOrg(d)?`<div><dt>Part of</dt>${chips([d.kind==="agy"?d.up:"pres"])}</div>`+(d.kind==="dept"&&DOCS.some(a=>a.up===d.id)?`<div><dt>Includes</dt>${chips(DOCS.filter(a=>a.up===d.id).map(a=>a.id))}</div>`:"")
-        :((DOCS.some(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id))?`<div><dt>Prepared by</dt>${chips(DOCS.filter(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id)).map(o=>o.id))}</div>`:"")+(ins2.some(i=>i==="pres"||byId[i].kind==="dept")?`<div><dt>Issued by</dt>${chips(ins2.filter(i=>i==="pres"||byId[i].kind==="dept"))}</div>`:"")+(ins2.includes("law")?`<div><dt>Required by law</dt>${chips(["law"])}</div>`:"")
+      +(isOrg(d)?`<div><dt>Part of</dt>${chips([d.kind==="agy"?d.up:d.id==="execband"?"pres":"execband"].concat(d.sub?[d.sub]:[]))}</div>`+(d.hdr?`<div><dt>Includes</dt>${chips(DOCS.filter(a=>a.sub===d.id).map(a=>a.id))}</div>`:"")+(d.id==="execband"?`<div><dt>Required by law</dt>${chips(["law"])}</div><div><dt>Includes</dt>${chips(DOCS.filter(a=>a.kind==="dept"&&a.band).map(a=>a.id))}</div>`:"")+(d.kind==="dept"&&DOCS.some(a=>a.up===d.id)?`<div><dt>Includes</dt>${chips(DOCS.filter(a=>a.up===d.id).map(a=>a.id))}</div>`:"")
+        :((DOCS.some(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id))?`<div><dt>Prepared by</dt>${chips(DOCS.filter(o=>o.kind==="agy"&&(o.docs||[]).includes(d.id)).map(o=>o.id))}</div>`:"")+((ins2.includes("pres")||DOCS.some(o=>o.kind==="dept"&&(o.docs||[]).includes(d.id)))?`<div><dt>Issued by</dt>${chips(ins2.filter(i=>i==="pres").concat(DOCS.filter(o=>o.kind==="dept"&&(o.docs||[]).includes(d.id)).map(o=>o.id)))}</div>`:"")+(ins2.includes("law")?`<div><dt>Required by law</dt>${chips(["law"])}</div>`:"")
         +(ins2.some(i=>i!=="pres"&&i!=="law"&&byId[i].kind!=="dept")?`<div><dt>Takes from</dt>${chips(ins2.filter(i=>i!=="pres"&&i!=="law"&&byId[i].kind!=="dept"))}</div>`:"")
         +(outs2.length?`<div><dt>${d.id==="pres"?"Leads to":"Hands to"}</dt>${chips(outs2)}</div>`:"")))+`</dl>`
       +`<dl class="rest">`
       +row("For",d.forWhom)+row("Legal or policy basis",d.basis)+row("Required timing",d.timing)+row("Current edition",d.current)
-      +(cQ&&!euTop?`<div><dt>${esc(S.cmd)}</dt>${quote(cQ,true)}</div>`:"")+row("Link",d.link)+(d.id==="ipl"?`<div style="margin:6px 0 10px"><button class="chip" data-route="1">Show the route to the budget</button></div>`:"")+row("Role",d.role)+(typeof LEAD!=="undefined"&&LEAD[d.id]?`<div><dt>Led by</dt><dd>${esc(LEAD[d.id][0])}${LEAD[d.id][1]?` <a href="${esc(LEAD[d.id][1])}" target="_blank" rel="noopener">Leadership page</a>`:""}</dd></div>`:"")+row("Its own strategy",d.own)+(d.placed?`<div><dt>Legal or policy basis</dt><div>${esc(d.placed.t)}</div><div class="qc">${esc(d.placed.cite)}</div></div>`:"")+(d.docs?`<div><dt>Its documents on this chart</dt>${chips(d.docs.filter(x=>byId[x]&&cmdOk(x)))}</div>`:"")+(d.named&&d.named.some(n=>byId[n[0]]&&byId[n[0]].band)?`<div><dt>Also part of</dt>${d.named.filter(n=>byId[n[0]]&&byId[n[0]].band).map(n=>`<div style="margin:6px 0 10px">${chips([n[0]])}<div style="font-size:13.5px;line-height:1.4;margin-top:3px">${esc(n[1])}</div><div class="qc">${esc(n[2])}</div></div>`).join("")}</div>`:"")+(d.named&&d.named.some(n=>byId[n[0]]&&!byId[n[0]].band)?`<div><dt>Named in</dt>${d.named.filter(n=>byId[n[0]]&&!byId[n[0]].band).map(n=>`<div style="margin:6px 0 10px">${chips([n[0]])}<div style="font-size:13.5px;line-height:1.4;margin-top:3px">${esc(n[1])}</div><div class="qc">${esc(n[2])}</div></div>`).join("")}</div>`:"")+`</dl>`
+      +(cQ&&!euTop?`<div><dt>${esc(S.cmd)}</dt>${quote(cQ,true)}</div>`:"")+row("Link",d.link)+(d.id==="ipl"?`<div style="margin:6px 0 10px"><button class="chip" data-route="1">Show the route to the budget</button></div>`:"")+(d.list?`<div><dt>The series, by number</dt>${d.list.map(x=>`<div style="margin:5px 0;font-size:13.5px;line-height:1.4"><b>${esc(x[0])}</b> ${esc(x[1])}${x[2]?` <span class="qc">${esc(x[2])}</span>`:""}</div>`).join("")}<div class="qc">${esc(d.listCite||"")}</div></div>`:"")+row("Role",d.role)+(typeof LEAD!=="undefined"&&LEAD[d.id]?`<div><dt>Led by</dt><dd>${esc(LEAD[d.id][0])}${LEAD[d.id][1]?` <a href="${esc(LEAD[d.id][1])}" target="_blank" rel="noopener">Leadership page</a>`:""}</dd></div>`:"")+(d.plan?`<div><dt>Strategic plan</dt><div>${esc(d.plan.t)}</div>${d.plan.u?`<div style="margin:4px 0"><a href="${esc(d.plan.u)}" target="_blank" rel="noopener">${esc(d.plan.label||"Open the plan")} ↗</a></div>`:""}<div class="qc">Required by 5 U.S.C. 306(a)</div></div>`:"")+(d.post?`<div><dt>Posture statement, 2026</dt><div>${esc(d.post.t)}</div>${d.post.u?`<div style="margin:4px 0"><a href="${esc(d.post.u)}" target="_blank" rel="noopener">Open the statement ↗</a></div>`:""}</div>`:"")
+      +(d.sdocs&&d.sdocs.length?`<div><dt>Its documents</dt>${sdocH(d.sdocs)}</div>`:"")
+      +(d.groups?`<div><dt>By service</dt>${d.groups.map(g=>`<div style="margin:8px 0 2px">${chips([g.s])}</div>${sdocH(g.docs)}`).join("")}</div>`:"")
+      +(d.also&&d.also.length?`<div><dt>Also named in</dt>${d.also.map(a=>`<div style="margin:6px 0 10px"><div style="font-size:13.5px;line-height:1.4">${esc(a.t)}</div><div class="qc">${esc(a.cite)}</div></div>`).join("")}</div>`:"")
+      +(d.setcmd&&COMMANDS[d.setcmd]?(()=>{ const own=DOCS.filter(x=>x.cmd===d.setcmd).map(x=>x.id), hat=COMMANDS[d.setcmd].hat, list=ORDER.filter(x=>byId[x]&&cmdOk(x)&&cq(byId[x])).map(x=>byId[x]);
+        return (hat&&hat[2]?`<div><dt>Second role</dt><dd>${esc(hat[2])}</dd></div>`:"")+(own.length?`<div><dt>Documents shown only for ${esc(d.setcmd)}</dt>${chips(own)}</div>`:"")
+          +(list.length?`<div><dt>${esc(d.setcmd)} in each document</dt>${list.map(x=>`<div style="margin:6px 0 10px">${chips([x.id])}<div class="q eu" style="margin-top:6px">${esc(cq(x).q||cq(x).t)}</div><div class="qc">${esc(cq(x).cite)}</div></div>`).join("")}</div>`:""); })():"")
+      +(d.id==="ps"?`<div><dt>2026 statements</dt>${[["Services",p=>p.grp==="svc"],["Functional commands",p=>p.grp==="fn"],["Geographic commands",p=>!p.grp]].map(([lab,f])=>`<div class="qc" style="margin-top:8px">${lab}</div>`+PEERS.filter(f).map(p=>`<div style="margin:5px 0;font-size:13.5px;line-height:1.4">${PEERBLK[p.code]?`<button class="chip" data-go="${PEERBLK[p.code]}">${esc(p.code)}</button>`:esc(p.code)} <span class="qc">${fmt(p.last)}</span>${p.src[0]?` <a href="${esc(p.src[0].u)}" target="_blank" rel="noopener">Open ↗</a>`:""}</div>`).join("")).join("")}</div>`:"")
+      +row("Its own strategy",d.own)+(d.placed?`<div><dt>Legal or policy basis</dt><div>${esc(d.placed.t)}</div><div class="qc">${esc(d.placed.cite)}</div></div>`:"")+(d.docs?`<div><dt>Its documents on this chart</dt>${chips(d.docs.filter(x=>byId[x]&&cmdOk(x)))}</div>`:"")+(d.named&&d.named.some(n=>byId[n[0]]&&byId[n[0]].band)?`<div><dt>Also part of</dt>${d.named.filter(n=>byId[n[0]]&&byId[n[0]].band).map(n=>`<div style="margin:6px 0 10px">${chips([n[0]])}<div style="font-size:13.5px;line-height:1.4;margin-top:3px">${esc(n[1])}</div><div class="qc">${esc(n[2])}</div></div>`).join("")}</div>`:"")+(d.named&&d.named.some(n=>byId[n[0]]&&!byId[n[0]].band)?`<div><dt>Named in</dt>${d.named.filter(n=>byId[n[0]]&&!byId[n[0]].band).map(n=>`<div style="margin:6px 0 10px">${chips([n[0]])}<div style="font-size:13.5px;line-height:1.4;margin-top:3px">${esc(n[1])}</div><div class="qc">${esc(n[2])}</div></div>`).join("")}</div>`:"")+`</dl>`
       +(d.sessions.length?`<div class="ses">IS sessions ${d.sessions.map(x=>sesById[x]?`<button data-les="${x}">${esc(x)}</button>`:`<span>${esc(x)}</span>`).join("")}</div>`:"")
       +sources(d.src);
   } else if(S.peer){
@@ -1848,7 +2002,7 @@ function drawSide(){
       ${openLink(((p.src||[]).find(x=>/\.pdf$/i.test(x.u||""))||{}).u)}${p.says?quote(p.says):""}<dl>${row("Hearings",p.note)}</dl>`+(p.sessions.length?`<div class="ses">IS sessions ${p.sessions.map(x=>`<button data-les="${x}">${esc(x)}</button>`).join("")}</div>`:"")+sources(p.src||[]);
   } else if(f&&(f.t==="eu"||(f.t==="view"&&f.k==="coc"&&S.cmd))){
     const list=ORDER.filter(x=>byId[x]&&cmdOk(x)&&cq(byId[x])).map(x=>byId[x]);
-    h=`<div class="fam"><i style="background:var(--cocom)"></i>${esc(S.cmd)}</div><h2>${esc(S.cmd)} in each document</h2><p class="nm">${esc(COMMANDS[S.cmd].name)}</p><div class="list">${list.map(d=>`<div><button class="chip" data-go="${d.id}">${esc(d.code)}</button><div class="q eu" style="margin-top:6px">${esc(cq(d).q||cq(d).t)}</div><div class="qc">${esc(cq(d).cite)}</div></div>`).join("")}</div>`;
+    h=`<div class="fam"><i style="background:var(--cocom)"></i>${esc(S.cmd)}</div><h2>${esc(S.cmd)} in each document</h2><p class="nm">${esc(COMMANDS[S.cmd].name)}</p>${cmdInfo(S.cmd)}<dt style="margin-top:14px">In each document</dt><div class="list">${list.map(d=>`<div><button class="chip" data-go="${d.id}">${esc(d.code)}</button><div class="q eu" style="margin-top:6px">${esc(cq(d).q||cq(d).t)}</div><div class="qc">${esc(cq(d).cite)}</div></div>`).join("")}</div>`;
   } else if(f&&f.t==="les"){
     const s=sesById[f.k];
     h=`<div class="fam">Lesson</div><h2>${esc(s.id)}</h2><p class="nm">${esc(s.title)}</p><dl><div><dt>Documents</dt>${chips(DOCS.filter(d=>d.sessions.includes(f.k)).map(d=>d.id))}</div></dl><dt style="margin-top:12px">Outcomes</dt><ul class="out">${s.out.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -1874,7 +2028,7 @@ function drawSide(){
   if(pk){ let c="var(--mute)",t="",u="";
     if(S.sel&&S.focus){ const d=eff(byId[S.sel]); c=`var(--${d.kind})`; t=d.code; u=hasStats(d)?"Last published: "+lastFull(d):d.name; }
     else if(S.peer){ const p=PEERS.find(x=>x.code===S.peer); t=p.code; u="Last published: "+fmt(p.last); }
-    else if(f){ t=(f.t==="eu"||(f.t==="view"&&f.k==="coc"&&S.cmd))?S.cmd+" in each document":f.t==="les"?f.k+" "+sesById[f.k].title:filterLabel(f); const n=(filterSet().members||filterSet()).size-(f.t==="law"?3:0); u=n+" documents"; if(f.t==="fam")c=`var(--${f.k})`; if(f.t==="eu")c="var(--cocom)"; }
+    else if(f){ t=(f.t==="eu"||(f.t==="view"&&f.k==="coc"&&S.cmd))?S.cmd+" in each document":f.t==="les"?f.k+" "+sesById[f.k].title:filterLabel(f); const n=(filterSet().members||filterSet()).size-(f.t==="law"?4:0); u=n+" documents"; if(f.t==="fam")c=`var(--${f.k})`; if(f.t==="eu")c="var(--cocom)"; }
     else { t="U.S. Strategic Architecture Map"; u="Last checked "+CHECKED; }
     el.innerHTML=`<div class="pk"><button id="xp" aria-label="Open details for ${esc(t)}"><i style="background:${c}"></i><div class="tx"><b>${esc(t)}</b><span>${esc(u)}</span></div></button><button id="xs" aria-label="Close">&#x2715;</button></div>`;
     return; }
@@ -1923,7 +2077,7 @@ function drawShow(){
   $("showM").innerHTML=(mob()?`<div class="r"><button id="ov2" aria-pressed="${!!S.ov}">About</button></div>`:"")
    +`<h4>Light or dark</h4><div class="r">${[["light","Light"],["dark","Dark"],["auto","Match device"]].map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${th===k}">${l}</button>`).join("")}</div><div class="credit">Designed with Chad Wharton, TSDM Seminar 6</div>`;
   if(0){ const fo=$("focus"), key=S.cmd; if(fo.dataset.k!==key){ fo.dataset.k=key; const o=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
-      fo.innerHTML=o("","Focus: everything")+`<optgroup label="Command">${o("eu:1","What names "+S.cmd)}</optgroup><optgroup label="Congress">${o("law:1","Required by law")}</optgroup><optgroup label="Service">${SERVICES.map(x=>o("svc:"+x.k,x.k)).join("")}</optgroup><optgroup label="Lesson">${SESSIONS.map(x=>o("les:"+x.id,x.id+" "+x.title)).join("")}</optgroup><optgroup label="Family">${famList().map(([k,v])=>o("fam:"+k,v)).join("")}</optgroup><optgroup label="Last edition">${YR.map(([k,l])=>o("yr:"+k,l)).join("")}</optgroup>`; }
+      fo.innerHTML=o("","Focus: everything")+`<optgroup label="Command">${o("eu:1","What names "+S.cmd)}</optgroup><optgroup label="Congress">${o("law:1","Required by law")}</optgroup><optgroup label="Service">${SERVICES.map(x=>o("svc:"+x.k,x.k)).join("")}</optgroup><optgroup label="Family">${famList().map(([k,v])=>o("fam:"+k,v)).join("")}</optgroup><optgroup label="Last edition">${YR.map(([k,l])=>o("yr:"+k,l)).join("")}</optgroup>`; }
     fo.value=f?f.t+":"+f.k:""; }
   const c=$("fchip"); c.hidden=!f||f.t!=="les"; if(f){c.textContent=filterLabel(f)+"  ✕"; c.setAttribute("aria-label","Clear filter: "+filterLabel(f));}
 }
@@ -1964,7 +2118,7 @@ function drawCap(){
 const q=$("q"), qr=$("qr");
 function reveal(id){ S.extra.add(id); }
 function setLevel(n){ S.level=Math.max(1,Math.min(LMAX,n)); S.extra.clear(); clearSel(); if(S.level===6)bandView(); else { if(vb[1]>HM-300){vb=startVB();setVB();} paint(); } const b=document.querySelector('#lv [aria-pressed="true"]'); if(b&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center"}); }
-function select(id){ if(byId[id].cmd&&byId[id].cmd!==S.cmd){ S.cmd=byId[id].cmd; S.filter={t:"view",k:"coc"}; } if(!vis(id))reveal(id); S.sel=id; S.sheet="peek"; S.focus=true; S.peer=null; S.link=null; S.ov=false; S.hide=false; q.value=""; qr.hidden=true; paint(); if(isOrg(byId[id])&&!mob()){ vb=[0,0,W,H]; setVB(); } else if(!mob()&&!S.full&&(vb[3]>HM+50||vb[1]>HM-200)){ vb=[0,0,W,HM]; setVB(); } intoView(id); }
+function select(id){ if(byId[id].setcmd)S.cmd=byId[id].setcmd; if(byId[id].cmd&&byId[id].cmd!==S.cmd){ S.cmd=byId[id].cmd; S.filter={t:"view",k:"coc"}; } if(!vis(id))reveal(id); S.sel=id; S.sheet="peek"; S.focus=true; S.peer=null; S.link=null; S.ov=false; S.hide=false; q.value=""; qr.hidden=true; paint(); if(isOrg(byId[id])&&!mob()){ vb=[0,0,W,H]; setVB(); } else if(!mob()&&!S.full&&(vb[3]>HM+50||vb[1]>HM-200)){ vb=[0,0,W,HM]; setVB(); } intoView(id); }
 function intoView(id){ if(!mob()||!P[id])return; const p=P[id], x=p.x+40, y=p.y+p.h/2, r=svg.getBoundingClientRect(), vis_h=vb[3]*Math.max(.3,(r.height-150)/r.height);
   if(x<vb[0]+10||x>vb[0]+vb[2]-60||y<vb[1]+10||y>vb[1]+vis_h-10){ vb[0]=x-vb[2]*.35; vb[1]=y-vis_h*.45; setVB(); } }
 function setFilter(t,k){ S.filter=(S.filter&&S.filter.t===t&&S.filter.k===k)?null:{t,k}; S.sel=null; S.peer=null; S.link=null; S.hide=false; S.sheet="peek"; menu(false); q.value=""; qr.hidden=true; mainVB(); paint(); if(S.filter&&t==="fam"&&(k==="dept"||k==="agy"))bandView(); }
@@ -1999,6 +2153,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.va){ setView(t.dataset.va); return; }
   if(t.dataset.cmd){ setCmd(t.dataset.cmd); return; }
   if(t.dataset.id){ const id=t.dataset.id; hideTip(); if(S.sel===id&&S.focus){clearSel();paint();} else select(id); return; }
+  if(t.dataset.peer&&PEERBLK[t.dataset.peer]){ select(PEERBLK[t.dataset.peer]); return; }
   if(t.dataset.peer){ if(!peersVis())reveal("@peers"); const p=t.dataset.peer, was=S.peer===p; clearSel(); S.peer=was?null:p; S.hide=false; S.sheet="peek"; hideTip(); paint(); return; }
   if(t.dataset.link){ const i=+t.dataset.link, was=S.link===i; clearSel(); S.link=was?null:i; S.hide=false; hideTip(); paint(); return; }
   if(t.dataset.go){ select(t.dataset.go); return; }
