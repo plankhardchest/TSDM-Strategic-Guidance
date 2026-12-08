@@ -9,9 +9,9 @@
 <style>
 /* LAYOUT: a thin top bar, one Sankey chart filling the screen, a card that opens over the right side (bottom sheet on phones). */
 :root{--bg:#fbfaf7;--panel:#fffefb;--ink:#1c1b19;--mute:#6b6963;--line:#dcd9d0;--soft:#f2f0ea;
-  --nat:#b8432c;--other:#1d9e75;--def:#3d6db5;--cocom:#7b52b0;--ally:#d8892a;--ppbe:#c9478a;--norad:#d8892a;--cong:#8b5e34;--dept:#0e7f86;--agy:#5f7286;--gold:#c99400;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#3a3934;--soft:#262624;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#3a3934;--soft:#262624;color-scheme:dark}
+  --nat:#b8432c;--other:#1d9e75;--def:#3d6db5;--cocom:#7b52b0;--ally:#d8892a;--ppbe:#c9478a;--norad:#d8892a;--cong:#8b5e34;--dept:#0e7f86;--agy:#5f7286;--gold:#c99400;--conf:#d4463c;--act:#2b2a27;--un:#3f8fd1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#3a3934;--soft:#262624;--act:#e8e6df;color-scheme:dark}}
+:root[data-theme=dark]{--act:#e8e6df;--bg:#191918;--panel:#1f1f1d;--ink:#efeee9;--mute:#a3a199;--line:#3a3934;--soft:#262624;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
@@ -54,6 +54,22 @@ select,input[type=search]{background:var(--bg);border:1px solid var(--line);bord
 .nd:focus,.nd:focus-visible{outline:none}.nd:focus-visible .ring{opacity:1}
 .nd.ghost{opacity:.2}
 .nd.gone{opacity:0}
+.nd .glow{fill:none;stroke:transparent;stroke-width:2;transition:stroke .3s}
+.nd.lit-g .glow{stroke:var(--gold);filter:drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 7px var(--gold));animation:gl .8s ease-out 1}
+.nd.lit-r .glow{stroke:var(--conf);filter:drop-shadow(0 0 3px var(--conf)) drop-shadow(0 0 7px var(--conf));animation:gl .8s ease-out 1}
+@keyframes gl{0%{stroke-width:2}40%{stroke-width:5}100%{stroke-width:2}}
+.rb.t-a,.rb.t-s{fill:var(--gold)}.rb.t-c{fill:var(--conf)}
+.rb.t-s{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:6 4;stroke-opacity:.9}
+.key .rk{display:inline-block;width:18px;height:6px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.card .lab,#tip .lab{font-weight:650}
+.nd.desat{filter:grayscale(1);opacity:.4}
+.rb.desat:not(.ret){fill:#8f8d86}.rb.ret.desat{stroke:#8f8d86}
+#tip p{margin:4px 0 0}#tip cite,.tie cite{display:block;color:var(--mute);font-style:normal;font-size:12px}
+#tip h4{margin:0 0 2px;font-size:14px}#tip:has(.tie){max-width:380px}
+.tie{margin:0 0 10px}.st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-right:4px;border:1px solid var(--line)}.st-found{border-color:var(--gold)}.st-nf{border-color:var(--conf);color:var(--conf)}.st-due,.st-np{color:var(--mute);border-style:dashed}.lvs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}.lv{font-size:12px;font-weight:650;border:1.5px solid var(--line);border-radius:7px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}.lv b{font-weight:700}.lv-g{border-color:var(--gold)}.lv-r{border-color:var(--conf)}.lv-n{border-style:dashed;color:var(--mute)}.card .none{color:var(--mute);font-size:13.5px;margin:2px 0 8px}.tie p{margin:3px 0 0}
+.tk{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.tk.ta,.tk.ts{color:var(--gold)}.tk.tc{color:var(--conf)}
+.bar{column-gap:8px}#cmd{max-width:116px}#act{max-width:118px}#find{width:72px}#theme,#ab{padding:6px 10px}
 .colh{font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;fill:var(--mute)}
 .zc{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
 .zc button{background:var(--panel);min-height:36px;padding:4px 12px}
@@ -85,27 +101,73 @@ select,input[type=search]{background:var(--bg);border:1px solid var(--line);bord
 .sm{display:none}
 .grab{display:none}
 @media (max-width:760px){
-  .bar{padding:5px 6px;gap:5px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .bar{padding:5px 6px;gap:5px 4px;display:grid;grid-template-columns:repeat(24,minmax(0,1fr))}
   .bar button,.bar select,.bar input{min-height:32px;font-size:13px;padding:3px 6px}
   .bar h1,.bar .sp,#fs{display:none}
   .lg{display:none}.sm{display:inline}
   .seg{display:flex}.seg button{flex:1 1 auto;padding:3px 7px;white-space:nowrap}
-  #segv{grid-column:1/8;grid-row:1}
-  #segs{grid-column:8/13;grid-row:1}
-  #cmd{grid-column:1/5;grid-row:2;width:100%}
-  .findwrap{grid-column:5/8;grid-row:2}#find{width:100%}
+  #segv{grid-column:1/15;grid-row:1}
+  #segs{grid-column:15/25;grid-row:1}
+  #cmd{grid-column:1/7;grid-row:2;width:100%}#act{grid-column:7/12;grid-row:2;width:100%}
+  .findwrap{grid-column:12/16;grid-row:2}#find{width:100%}
   #hits{left:0;right:auto;width:min(300px,92vw);top:36px}
-  #theme{grid-column:8/11;grid-row:2;white-space:nowrap}
-  #ab{grid-column:11/13;grid-row:2}
+  #theme{grid-column:16/22;grid-row:2;white-space:nowrap;padding:3px 2px}
+  #ab{grid-column:22/25;grid-row:2;padding:3px 1px}
   .card{display:block;position:fixed;top:auto;width:auto;left:0;right:0;bottom:0;max-height:56%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.28);transform:translateY(105%);transition:transform .2s;padding-top:0;overscroll-behavior:contain}
   .card.up{transform:none}
   .grab{display:block;position:sticky;top:0;z-index:3;background:var(--panel);height:22px;margin:0 -18px;touch-action:none}
   .grab::after{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
   .x{position:sticky;top:22px;background:var(--panel);z-index:2}
+  .cbar{position:sticky;top:22px;background:var(--panel);z-index:2}.cbar .x{position:static}
   .key{display:none}
 }
 #tip{position:fixed;z-index:40;max-width:300px;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 11px;font-size:13px;line-height:1.35;display:none}
 #tip b{display:block;font-size:14px}#tip .k{font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:2px 0 4px}#tip p{margin:4px 0 0}.card abbr[data-x]{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}#tip .m{color:var(--mute)}
+/* ACTION SHEET */
+.csh{display:inline-block;min-height:32px;padding:3px 10px;font-size:13px;font-weight:650;margin-right:6px}
+.cbar{display:flex;justify-content:flex-end;gap:6px}.cbar .x{margin-left:0}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);overflow:auto;display:none;padding:18px 10px 40px}
+#sheet.on{display:block}
+#sheet .pg{background:#fff;color:#1c1b19;max-width:8.5in;margin:0 auto;padding:.55in .6in;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.35);font-size:10.5pt;line-height:1.4}
+#sheet .bar{max-width:8.5in;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
+#sheet .bar button{background:#fffefb;color:#1c1b19;border:1px solid #dcd9d0;border-radius:8px;padding:6px 12px;font-weight:600}
+#sheet .kick{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#6b6963;font-weight:700}
+#sheet h1{font-size:17pt;line-height:1.2;margin:2px 0 6px}
+#sheet .meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:9.5pt;margin:6px 0 8px}#sheet .meta b{color:#6b6963;font-weight:650}
+#sheet .rq{border-left:3px solid #2b2a27;padding:2px 0 2px 10px;margin:8px 0 10px;font-size:10pt}
+#sheet cite{display:block;font-style:normal;color:#6b6963;font-size:8.5pt}
+#sheet h2{font-size:9pt;letter-spacing:.07em;text-transform:uppercase;color:#6b6963;margin:14px 0 6px;border-bottom:1px solid #dcd9d0;padding-bottom:3px}
+#sheet .skey{display:flex;flex-wrap:wrap;gap:12px;font-size:8.5pt;color:#6b6963;margin:0 0 6px}
+#sheet .path{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr;align-items:stretch}
+#sheet .col{border:1.5px solid #dcd9d0;border-radius:8px;padding:6px 6px 8px;min-height:70px}
+#sheet .col.g{border-color:#c99400}#sheet .col.r{border-color:#d4463c}#sheet .col.n{border-style:dashed}
+#sheet .col h3{font-size:9pt;margin:0 0 5px;display:flex;justify-content:space-between}#sheet .col h3 span{color:#6b6963;font-weight:600}
+#sheet .arw{display:flex;align-items:center;justify-content:center;color:#6b6963;font-size:11pt}
+#sheet .chip{display:block;font-size:8.5pt;font-weight:650;border:1.5px solid #c99400;border-radius:5px;padding:2px 5px;margin:0 0 4px;line-height:1.25}
+#sheet .chip.s{background:#f7ebc4}#sheet .chip.c{border-color:#d4463c;color:#a8302a}
+#sheet .chip small{display:block;font-weight:500;color:#6b6963;font-size:7.5pt}#sheet .chip.c small{color:#a8302a}#sheet .col .em{font-size:8.5pt;color:#6b6963}
+#sheet .sw{display:inline-block;width:18px;height:10px;border:1.5px solid #c99400;border-radius:3px;vertical-align:-1px;margin-right:4px}#sheet .sw.s{background:#f7ebc4}#sheet .sw.c{border-color:#d4463c}
+#sheet .cx{margin:0 0 7px;break-inside:avoid}#sheet .cx .hd{font-weight:700;font-size:9.5pt}
+#sheet .cx .hd i{font-style:normal;font-weight:650;font-size:8pt;letter-spacing:.04em;text-transform:uppercase;margin-left:6px;color:#8a6a00}#sheet .cx .hd i.c{color:#a8302a}
+#sheet .cx p{margin:1px 0 0;font-size:9.5pt}#sheet .cx .l{color:#6b6963;font-weight:650}
+#sheet ul{margin:0;padding-left:16px}#sheet li{margin:0 0 4px;font-size:9.5pt}
+#sheet .st{font-size:7.5pt;padding:0 4px;border:1px solid #c99400;border-radius:4px;font-weight:700;text-transform:uppercase;margin-right:4px}#sheet .st-nf{border-color:#d4463c;color:#a8302a}#sheet .st-due,#sheet .st-np{border-style:dashed;color:#6b6963;border-color:#a3a199}
+#sheet .ft{margin-top:14px;font-size:8pt;color:#6b6963;border-top:1px solid #dcd9d0;padding-top:4px}
+#sheet a{color:inherit}
+#sheet li cite{display:inline;margin-left:4px}#sheet .srcs{font-size:8.3pt;margin:0;line-height:1.45}#sheet .fn{font-weight:500;color:#6b6963}#sheet .cx.cont{margin-top:-4px}
+@media (min-width:760px){#sheet .body{column-count:2;column-gap:.32in}#sheet .body h2{break-after:avoid;margin-top:10px}#sheet .body h2:first-child{margin-top:12px}#sheet .cx p,#sheet li{font-size:8.8pt}#sheet cite{font-size:7.8pt}#sheet .cx .hd{font-size:9pt}}
+@media print{#sheet .body{column-count:2;column-gap:.28in}#sheet .body h2{break-after:avoid;margin-top:8px;margin-bottom:4px}#sheet .cx{margin-bottom:5px}#sheet .cx p,#sheet li{font-size:8.3pt;line-height:1.27}#sheet li{margin-bottom:2px}#sheet cite{font-size:7.4pt}#sheet .rq{margin:6px 0 6px}#sheet .col{min-height:0}#sheet .cx .hd{font-size:8.8pt}#sheet li{break-inside:avoid}}
+@media (max-width:640px){#sheet{padding:8px 0 30px}#sheet .pg{padding:18px 16px;border-radius:0}#sheet .path{grid-template-columns:1fr 1fr;gap:8px}#sheet .arw{display:none}#sheet .bar{padding:0 8px}}
+@media print{
+ body.sheeton>*:not(#sheet){display:none!important}
+ html:has(body.sheeton),body.sheeton{height:auto!important;overflow:visible!important;background:#fff!important}
+ #sheet{position:static;background:none;padding:0;overflow:visible}#sheet .bar{display:none}
+ #sheet .pg{box-shadow:none;padding:0;max-width:none;border-radius:0}
+ #sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #sheet .path{break-inside:avoid}}
+.sec{border-top:1px solid var(--line)}.sec summary{cursor:pointer;list-style:none;padding:9px 0;display:grid;grid-template-columns:1fr auto;gap:2px 8px}.sec summary::-webkit-details-marker{display:none}
+.sec .sh{font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.sec summary::after{content:"+";grid-row:1;grid-column:2;color:var(--mute);font-weight:700}.sec[open] summary::after{content:"\2212"}
+.sec .ss{grid-column:1/3;font-size:13px;color:var(--ink)}.sec[open]>:not(summary){margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -115,6 +177,7 @@ select,input[type=search]{background:var(--bg);border:1px solid var(--line);bord
     <div class="seg" id="segv" role="group" aria-label="View"><button id="vP" aria-pressed="true">Process</button><button id="vO" aria-pressed="false">Organizations</button></div>
     <div class="seg" id="segs" role="group" aria-label="Scope"><button id="sA" aria-pressed="true"><span class="lg">Whole government</span><span class="sm">U.S. Gov</span></button><button id="sW" aria-pressed="false"><span class="lg">War Department</span><span class="sm">DoW</span></button></div>
     <select id="cmd" aria-label="Combatant command"><option value="">All commands</option></select>
+    <select id="act" aria-label="Action"><option value="">Actions</option></select>
     <span class="sp"></span>
     <div class="findwrap"><input type="search" id="find" placeholder="Find" aria-label="Find a document or organization" autocomplete="off"><div id="hits"></div></div>
     <button id="theme">Light / Dark</button>
@@ -126,7 +189,7 @@ select,input[type=search]{background:var(--bg);border:1px solid var(--line);bord
     <button class="crumb" id="crumb"></button>
     <div class="zc"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="fv">Full view</button><button id="cl">Copy link</button></div>
     <div class="key" id="key"></div>
-    <aside class="card" id="card" aria-live="polite"></aside><div id="tip" role="tooltip"></div>
+    <aside class="card" id="card" aria-live="polite"></aside><div id="tip" role="tooltip"></div><div id="sheet" role="dialog" aria-label="Action sheet"></div>
   </div>
 </div>
 <div id="about" role="dialog" aria-modal="true" aria-label="About"><div>
@@ -1561,6 +1624,324 @@ const PEERBLK={};
  DOCS.filter(x=>x.sub==="a_ccmd").forEach(x=>set(x.id,"The President, through the Secretary, establishes unified combatant commands to perform military missions.","10 U.S.C. 161(a)",["161"]));
 })();
 
+/* ACTIONS. Moved here from shell6.html on 8 Dec 2026, as they stood after every change of 7 and 8 Dec. Nothing in them was reworded in the move.
+   Read in the source: UNSCR 2803 and its annex (un.org), S. 4784 and H.R. 8800 (congress.gov), the CENTCOM posture statement, Stars and Stripes, the 2025 NSS and 2026 NDS PDFs (7 Dec).
+   Full-text sweep of 52 PDFs in the Strategies and course folders, statutes and orders on law.cornell.edu, congress.gov and whitehouse.gov (8 Dec).
+   Independent second read (trace\review_8Dec.md). Core reads: EO 14167, P.L. 119-21, P.L. 119-75 and P.L. 119-4 in full (8 Dec). The 30 Sep 2026 Agincourt memorandum from the PDF. 10 U.S.C. 161 in the browser.
+   Chad's calls of 8 Dec are applied. The step-by-step patches are in trace\ and in shell6_before_actions_move.html. No ledger rows yet.
+   UN2803 is the partner block beside CENTCOM. Each action's ties name a block id in t.b. A tie to a renamed or missing id drops off the chart. */
+const UN2803={
+  "id":"un2803",
+  "cmd":"CENTCOM",
+  "code":"UNSCR 2803",
+  "name":"UN Security Council Resolution 2803 and the Board of Peace",
+  "who":"UN Security Council",
+  "author":"UN Security Council",
+  "forWhom":"Member states and the Board of Peace",
+  "parent":null,
+  "kind":"un",
+  "current":"Adopted 17 Nov 2025, 13 in favour, none against, 2 abstentions. Authorized until 31 Dec 2027.",
+  "says":{"q":"“Authorizes Member States working with the BoP and the BoP to establish a temporary International Stabilization Force (ISF) in Gaza”","cite":"UNSCR 2803, 17 Nov 2025, para. 7"},
+  "_u":"https://docs.un.org/en/s/res/2803(2025)",
+  "_ul":"Open the resolution",
+  "editions":[{"d":"2025-11-17","label":"Resolution 2803 (2025)"}],
+  "src":[
+    {"t":"UN Security Council Resolution 2803 (2025)","u":"https://docs.un.org/en/s/res/2803(2025)"},
+    {"t":"Resolution 2803 with its annex, UN Question of Palestine site","u":"https://www.un.org/unispal/document/security-council-resolution-on-president-donald-j-trumps-comprehensive-plan-to-end-the-gaza-conflict-s-res-2803-2025/"}
+  ]
+};
+const ACTIONS=[
+{
+  "id":"x_gaza",
+  "kind":"act",
+  "cmd":"CENTCOM",
+  "code":"Gaza force",
+  "name":"International Stabilization Force: first deployment to Rafah announced",
+  "_sub":"3 Dec 2026",
+  "date":"3 Dec 2026",
+  "rep":{"q":"“We can receive up to 500 troops within the next 60 days.”","cite":"The ISF commander, quoted by Stars and Stripes, 4 Dec 2026"},
+  "by":[
+    {"t":"Stars and Stripes, 4 Dec 2026","u":"https://www.stripes.com/branches/army/2026-12-04/international-forces-gaza-23660365.html"},
+    {"t":"Military Times, 3 Dec 2026","u":"https://www.militarytimes.com/news/2026/12/03/us-general-outlines-gaza-peacekeeping-deployment-of-500-troops/"}
+  ],
+  "ties":[
+    {"b":"un2803","k":"s","lab":"Source","t":"“Authorizes Member States working with the BoP and the BoP to establish a temporary International Stabilization Force (ISF) in Gaza to deploy under unified command acceptable to the BoP”","cite":"UNSCR 2803, 17 Nov 2025, para. 7","no":"Names no commanding state.","noc":"UNSCR 2803, para. 7"},
+    {"b":"pres","k":"s","lab":"Source","t":"“The United States will work with Arab and international partners to develop a temporary International Stabilization Force (ISF) to immediately deploy in Gaza.”","cite":"Comprehensive Plan, 29 Sep 2025, point 15, annex 1 to UNSCR 2803","no":"The plan does not say who commands the force or whether U.S. troops serve in it.","noc":"Comprehensive Plan, points 15 and 16"},
+    {"b":"nss","k":"a","lab":"Guidance","t":"“The Israeli-Palestinian conflict remains thorny, but thanks to the ceasefire and release of hostages … progress toward a more permanent peace has been made.”","cite":"2025 NSS, section D, “The Middle East: Shift Burdens, Build Peace,” p. 28","no":"The strategy does not mention a stabilization force or U.S. forces in Gaza.","noc":"2025 NSS, pp. 27 to 29"},
+    {"b":"nds","k":"a","lab":"Guidance","t":"“strengthening incentives for allies and partners to take primary responsibility for their own defense in Europe, the Middle East, and on the Korean Peninsula, with critical but limited support from U.S. forces”","cite":"2026 NDS, line of effort 3, p. 19","r":"“Morocco, Kosovo and Albania have committed troops to the contingent.” The CENTCOM posture statement adds: “Kazakhstan will contribute troops to the International Stabilization Force.”","rc":"Stars and Stripes, 4 Dec 2026. CENTCOM posture statement, 14 May 2026, p. 15"},
+    {"b":"nds","k":"c","lab":"Contrasts","t":"“our allies and partners in the region itself. Our task is to support them in that effort”","cite":"2026 NDS, Middle East, p. 20","r":"“An American-led military coalition is preparing to deploy up to several hundred troops to the southern Gaza Strip within two months, following the signing of an agreement with Israel, its U.S. Army commander said Thursday.”","rc":"Stars and Stripes, 4 Dec 2026","no":"The strategy does not mention Gaza.","noc":"2026 NDS, full text"},
+    {"b":"ps","k":"a","lab":"Guidance","t":"“USCENTCOM has laid the foundation for the ISF.” “We built life support and mission support areas for ISF troop contributions.”","cite":"CENTCOM posture statement, Senate Armed Services Committee, 14 May 2026, p. 12","no":"Written in May 2026. It does not say whether U.S. troops will enter Gaza.","noc":"CENTCOM posture statement, 14 May 2026"},
+    {"b":"c_centcom","k":"a","lab":"Guidance","t":"“USCENTCOM continues to play a significant role in supporting the Comprehensive Plan to End the Conflict in Gaza through the Civil-Military Coordination Cell (CMCC) and enabling the International Security Force (ISF).” “The inaugural Commander of the ISF is Major General Jasper Jeffers, Commander of Special Operations Command-Central.”","cite":"CENTCOM posture statement, Senate Armed Services Committee, 14 May 2026, pp. 11 and 12. The posture statement calls the ISF the International Security Force."},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill lets the Secretary keep the Civil-Military Coordination Center as “an implementation body for the Board of Peace.” One goal of its plan: “training an international stabilization force.”","cite":"S. 4784, sec. 925, reported 15 Jun 2026","no":"Not law. The House-passed bill, H.R. 8800, has no section on the Board of Peace or the ISF. It has a study of security on the Gaza and Egypt border (sec. 1254).","noc":"H.R. 8800, engrossed 22 Jul 2026. congress.gov status: passed House, received in the Senate 14 Sep 2026"},
+    {"b":"ct","k":"a","lv":"inf","lab":"Guidance","t":"“We ended the war in Gaza, secured the release of all remaining hostages, and began the process of ensuring Gaza can no longer serve as a haven for terrorism and extremism by bringing security and prosperity to the region through the Board of Peace.”","cite":"2026 Counterterrorism Strategy, PDF p. 3","no":"The strategy does not mention the ISF.","noc":"2026 Counterterrorism Strategy, full text"}
+  ],
+  "hidden":[
+    {"b":"ucp","t":"Where a U.S. general commanding a force authorized by the UN and under the strategic guidance of the Board of Peace sits in the CENTCOM chain is not public.","cite":""},
+    {"b":"ccp","t":"The CENTCOM campaign plan is not public.","cite":""}
+  ],
+  "dropped":"A House floor amendment of June 2026 would have barred funds for the Board of Peace and the ISF. It is not in the House-passed text.",
+  "src":[
+    {"t":"S. 4784, text as reported, sec. 925","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
+    {"t":"H.R. 8800, text as engrossed","u":"https://www.congress.gov/bill/119th-congress/house-bill/8800/text"},
+    {"t":"CENTCOM posture statement, 14 May 2026","u":"https://www.centcom.mil/ABOUT-US/SASC-POSTURE-STATEMENT-2026/"},
+    {"t":"Board of Peace first report, 15 May 2026, as posted by israeled.org","u":"https://israeled.org/board-of-peaces-first-6-month-report-on-gaza-may-2026/"},
+    {"t":"Al Jazeera, 18 Nov 2026, on the second Board of Peace report","u":"https://www.aljazeera.com/amp/news/2026/11/18/board-of-peace-warns-gaza-ceasefire-faces-imminent-collapse-without-action"}
+  ],
+  "_u":"https://www.stripes.com/branches/army/2026-12-04/international-forces-gaza-23660365.html",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 52 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"A written report from the Board of Peace to the Security Council every six months.","cite":"UNSCR 2803, para. 10","st":"found","n":"First report dated 15 May 2026 (S/2026/418). A second report went to the Council in November 2026.","src":"https://press.un.org/en/2026/sc16364.doc.htm"},
+    {"t":"The Board of Peace and the ISF remain authorized until 31 Dec 2027, subject to further Council action.","cite":"UNSCR 2803, para. 8","st":"due","n":""}
+  ],
+  "lvnote":{"approp":{"t":"Donors pay. Under the resolution the ISF will “operate under the strategic guidance of the BoP and will be funded through voluntary contributions from donors and BoP funding vehicles and governments.” No U.S. appropriation for the ISF found. The FY 2026 act funds a West Bank and Gaza program and bars funds to Hamas.","cite":"UNSCR 2803, 17 Nov 2025, para. 7(B). P.L. 119-75, Division F, secs. 7039 and 7040(f), read 8 Dec 2026"}}
+},
+{
+  "id":"x_autowar",
+  "kind":"act",
+  "cmd":"",
+  "code":"AUTOWARCOM pathway",
+  "name":"Project Agincourt sets the pathway to U.S. Autonomous Warfare Command",
+  "_sub":"30 Nov 2026",
+  "date":"30 Nov 2026",
+  "rep":{"q":"“reaching Initial Operational Capability (IOC) by October 1, 2027”","cite":"Project Agincourt memorandum, 30 Nov 2026"},
+  "by":[
+    {"t":"CRS Insight IN12757, 18 Nov 2026","u":"https://www.congress.gov/crs-product/IN12757"},
+    {"t":"Military Times, 30 Sep 2026","u":"https://www.militarytimes.com/news/your-military/2026/09/30/hegseth-announces-new-four-star-command-for-autonomous-warfare/"}
+  ],
+  "ties":[
+    {"b":"awc","k":"s","lab":"Source","t":"“Establish the pathway to the Autonomous Warfare Command, a 4-star functional combatant command that will lead the Joint Force in unmanned and autonomous warfare.”","cite":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
+    {"b":"ucp","k":"a","lab":"Guidance","t":"The President, through the Secretary of Defense, shall “establish unified combatant commands and specified combatant commands to perform military missions” and “prescribe the force structure of those commands.”","cite":"10 U.S.C. 161(a). Law.","no":"Neither memorandum mentions the Unified Command Plan. The command would be expected in the next revision of the plan.","noc":"Project Agincourt memorandum, 30 Sep 2026, and the 30 Nov 2026 memorandum"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill would let the President, through the Secretary, “establish under section 161 of this title a unified combatant command for robotic and autonomous systems.”","cite":"S. 4784, sec. 917, reported 15 Jun 2026","no":"Not law. The House-passed bill has no similar provision. The Senate bill names it RASCOM, not AUTOWARCOM.","noc":"CRS IN12757, 18 Nov 2026","r":"DRPM-UxS will “collaborate directly with Congress to secure necessary legislation with a target establishment date of October 1, 2027.”","rc":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill’s acquisition authority covers “limited quantities” of equipment “for experimental, test and evaluation, rapid prototyping, and initial fielding purposes,” in contracts of no more than $20 million.","cite":"S. 4784, sec. 917(h). CRS IN12757 for the $20 million limit","r":"“Confer with Congress on proposed acquisition and service-like authorities. If legislation is not forthcoming, the SECWAR can delegate available authorities as necessary.”","rc":"Project Agincourt memorandum, 30 Nov 2026"},
+    {"b":"nss","k":"a","lab":"Guidance","t":"“The huge gap, demonstrated in recent conflicts, between low-cost drones and missiles versus the expensive systems required to defend against them has laid bare our need to change and adapt.”","cite":"2025 NSS, p. 14","no":"The strategy does not mention an autonomous warfare command.","noc":"2025 NSS, full text"},
+    {"b":"nds","k":"a","lab":"Guidance","t":"“adopting new advances in technology, like artificial intelligence (AI)”","cite":"2026 NDS, p. 5","no":"The AI line sits in the strategy’s call to reinvest in defense production. The strategy does not mention autonomous warfare or a new command.","noc":"2026 NDS, full text"},
+    {"b":"a_svc","k":"a","lab":"Guidance","t":"The services are to submit “phased manning plans and proposals to establish or adapt military occupational specialties (MOSs), ratings, or equivalent career fields for unmanned and autonomous systems.”","cite":"Project Agincourt memorandum, 30 Sep 2026, attachment, para. 2","r":"“Direct Services on career fields and ratings for robotics.” Due 4 Dec 2026.","rc":"Project Agincourt memorandum, 30 Nov 2026"},
+    {"b":"a_js","k":"a","lab":"Guidance","t":"“Within 30 days of this memorandum, DRPM-UxS, with the support of the Chairman of the Joint Chiefs of Staff (CJCS), will submit a plan of action and milestones (POAM) for my approval. Concurrently, the CJCS will designate a senior Joint Staff planning counterpart to support this effort.”","cite":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
+    {"b":"fascom","k":"a","lab":"Guidance","t":"“The memorandum follows Sec. Hegseth’s Sept. 30 State of the Force address, where he announced the establishment of an Autonomous Warfare Command and called on the military departments to build the organizations, acquisition approaches and career fields needed to accelerate autonomy.”","cite":"army.mil, 2 Oct 2026"},
+    {"b":"nssts","k":"a","lv":"inf","lab":"Guidance","t":"“AI and autonomy: Competitive advantage in the rapidly evolving area of military and other national security applications of AI and autonomy.”","cite":"2026 National Security S&T Strategy, p. 4","no":"The strategy does not mention a command for autonomous warfare.","noc":"2026 National Security S&T Strategy, full text"},
+    {"b":"ndsup","k":"a","lv":"inf","lab":"Guidance","t":"The Department “moved forward quickly on advanced weapons systems—such as the F-47, collaborative combat aircraft, lower-cost unmanned systems and drones …”","cite":"Update on Implementation of the 2026 NDS, p. 13","no":"The update does not mention Project Agincourt or an autonomous warfare command.","noc":"Update on Implementation of the 2026 NDS, full text"},
+    {"b":"dowai","k":"a","lv":"inf","lab":"Guidance","t":"“Efforts under the Department's six Critical Technology Areas - including autonomy, C-C5ISRT, and advanced manufacturing-must continue to push the pace”","cite":"Artificial Intelligence Strategy for the Department of War, p. 3","no":"The NDS update lists the critical technology areas as “artificial intelligence, directed energy, quantum technology, hypersonics, biomanufacturing, and contested logistics.”","noc":"Update on Implementation of the 2026 NDS, p. 15"},
+    {"b":"nspm","k":"a","lv":"auth","lab":"Guidance","t":"The Department is “updating the 3000.09 policy for lethal autonomous weapons systems as directed by NSPM-11.”","cite":"Update on Implementation of the 2026 NDS, p. 15"},
+    {"b":"awc","k":"s","lv":"auth","lab":"Source","t":"“Mission: Lead the Department of War in autonomous warfare by integrating the Joint Force and industry to rapidly build and sustain scalable, cost-effective unmanned capabilities”","cite":"Project Agincourt memorandum, 30 Nov 2026"},
+    {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"Congress appropriated “$500,000,000 to prevent delays in delivery of attritable autonomous military capabilities” and “$1,000,000,000 for the expansion of the one-way attack unmanned aerial systems industrial base.”","cite":"P.L. 119-21, sec. 20005(a)(19), 139 Stat. 119, and sec. 20004(a)(31), 139 Stat. 117. Law.","no":"The act funds autonomous systems. It names no command.","noc":"P.L. 119-21, full text","r":"“This command will possess directed manpower, budget, acquisition authorities”","rc":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
+    {"b":"ats","k":"a","lab":"Guidance","lv":"auth","t":"The Acquisition Transformation Strategy sets up “direct report program managers for GDA, submarines, unmanned systems, and Air Force critical weapons systems programs”.","cite":"Update on Implementation of the 2026 NDS, p. 15","no":"The update does not name Project Agincourt.","noc":"Update on Implementation of the 2026 NDS, full text"},
+    {"b":"c_centcom","k":"a","lab":"Guidance","lv":"exec","t":"“In alignment with the Department of War’s emphasis on establishing drone dominance, as outlined in Executive Order 14307, USCENTCOM has launched a focused effort to leverage innovation as a deterrent”","cite":"CENTCOM posture statement, Senate Armed Services Committee, 14 May 2026, PDF p. 9","no":"The statement does not mention an autonomous warfare command.","noc":"CENTCOM posture statement, 14 May 2026, full text"}
+  ],
+  "hidden":[
+    {"b":"awc","t":"The Implementation Guidance to the Joint Force, due 4 Dec 2026, is not public.","cite":"Project Agincourt memorandum, 30 Nov 2026"}
+  ],
+  "src":[
+    {"t":"S. 4784, text as reported, sec. 917","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
+    {"t":"Army announces Futures and Autonomous Systems Command, 2 Oct 2026","u":"https://www.army.mil/article/295913/army_announces_futures_and_autonomous_systems_command"},
+    {"t":"Project Agincourt memorandum, 30 Nov 2026. In the IS-10 folder. No public link found."},
+    {"t":"10 U.S.C. 161","u":"https://www.law.cornell.edu/uscode/text/10/161"},
+    {"t":"P.L. 119-21, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"},
+    {"t":"Project Agincourt memorandum, 30 Sep 2026, war.gov","u":"https://media.defense.gov/2026/Sep/30/2004009304/-1/-1/1/PROJECT-AGINCOURT-PATHWAY-TO-THE-AUTONOMOUS-WARFARE-COMMAND.PDF"}
+  ],
+  "_u":"https://www.congress.gov/crs-product/IN12757",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 52 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"Notice to Congress and a briefing not more than 60 days after a new combatant command is established.","cite":"10 U.S.C. 161(b)(2)(A)","st":"due","n":"Runs from the date the command is established, which has not been announced. The memorandum sets initial operational capability by 1 Oct 2027. The rule does not apply during hostilities or an imminent threat of hostilities."},
+    {"t":"Confer with Congress on acquisition and service-like authorities by 31 Dec 2026.","cite":"Project Agincourt memorandum, 30 Nov 2026","st":"due","n":""},
+    {"t":"Nominate the commander of USAUTOWARCOM to the President by 7 Jan 2027.","cite":"Project Agincourt memorandum, 30 Nov 2026","st":"due","n":""},
+    {"t":"A plan of action and milestones to the Secretary within 30 days, covering Service force contributions, command relationships, resources, required authorities and initial operating capability.","cite":"Project Agincourt memorandum, 30 Sep 2026, p. 1 and attachment, para. 1","st":"np","n":""},
+    {"t":"Monthly reports to the Secretary on operational results, Service adoption and progress against the plan.","cite":"Project Agincourt memorandum, 30 Sep 2026, attachment, para. 3","st":"np","n":""}
+  ]
+},
+{
+  "id":"x_meridian",
+  "kind":"act",
+  "cmd":"",
+  "code":"Project Meridian study",
+  "name":"Project Meridian: the future of warfare study, due 28 Jan 2027",
+  "_sub":"30 Sep 2026",
+  "date":"30 Sep 2026",
+  "rep":{"q":"“Project Meridian will study the battlefields of the future”","cite":"Secretary’s memorandum, 30 Sep 2026"},
+  "by":[
+    {"t":"Stars and Stripes, 1 Oct 2026","u":"https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html"},
+    {"t":"Commissioning memorandum, 30 Sep 2026","u":"https://media.defense.gov/2026/Sep/30/2004009287/-1/-1/1/COMMISSIONING-OF-PROJECT-MERIDIAN.PDF"}
+  ],
+  "ties":[
+    {"b":"merid","k":"s","lab":"Source","t":"“Project Meridian will study the battlefields of the future, identify which weapons and technologies warfighters will need to harness to dominate in these environments, and propose actionable solutions”","cite":"Commissioning of Project Meridian, 30 Sep 2026","no":"Findings are due “no later than … January 28, 2027.”","noc":"Commissioning of Project Meridian, 30 Sep 2026"},
+    {"b":"nssts","k":"s","lab":"Source","t":"The memorandum calls for solutions “in furtherance of the identified goals in the 2026 National Security Science and Technology Strategy.” The strategy names “AI and autonomy: Competitive advantage in the rapidly evolving area of military and other national security applications of AI and autonomy,” and lists “Directed energy” among key enabling technologies.","cite":"2026 National Security S&T Strategy, p. 4. Commissioning of Project Meridian, 30 Sep 2026"},
+    {"b":"nss","k":"a","lab":"Guidance","t":"“AI, quantum computing, and autonomous systems”","cite":"2025 NSS, p. 21, among technologies “that will decide the future of military power”","no":"The strategy does not mention Project Meridian.","noc":"2025 NSS, full text"},
+    {"b":"nds","k":"a","lab":"Guidance","t":"“adopting new advances in technology, like artificial intelligence (AI)”","cite":"2026 NDS, p. 5","no":"The AI line sits in the strategy’s call to reinvest in defense production. The strategy does not mention a future of warfare study.","noc":"2026 NDS, full text"},
+    {"b":"a_js","k":"a","lab":"Guidance","t":"“The Joint Staff and all services should be prepared to connect their future warfare efforts and research to Project Meridian.”","cite":"Commissioning of Project Meridian, 30 Sep 2026","lv":"exec"},
+    {"b":"a_svc","k":"a","lab":"Guidance","t":"“The Joint Staff and all services should be prepared to connect their future warfare efforts and research to Project Meridian.”","cite":"Commissioning of Project Meridian, 30 Sep 2026","lv":"exec"},
+    {"b":"inno","k":"a","lv":"exec","lab":"Guidance","t":"“unify the innovation ecosystem led by a single Chief Technology Officer (CTO) tasked to modernize the Department”","cite":"Transforming the Defense Innovation Ecosystem, 9 Jan 2026, p. 1. The Chief Technology Officer commissions Project Meridian."}
+  ],
+  "hidden":[
+    {"b":"merid","t":"The partner organization that runs the study is not named.","cite":"Commissioning of Project Meridian, 30 Sep 2026"}
+  ],
+  "src":[],
+  "_u":"https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 52 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"Findings and recommendations to the Secretary no later than 28 Jan 2027.","cite":"Commissioning of Project Meridian, 30 Sep 2026","st":"due","n":""}
+  ],
+  "dropped":"No appropriation names the study. P.L. 119-21 and P.L. 119-75 were searched 8 Dec 2026."
+},
+{
+  "id":"x_golddome",
+  "kind":"act",
+  "cmd":"NORTHCOM",
+  "code":"Golden Dome first stage",
+  "name":"Golden Dome: first stage aimed at decapitation and rogue-nation attacks",
+  "_sub":"17 Sep 2026",
+  "date":"17 Sep 2026",
+  "rep":{"q":"“a coercive decapitation or rogue nation attack against the homeland”","cite":"The Golden Dome director, 17 Sep 2026, quoted by Arms Control Today, Oct 2026"},
+  "by":[
+    {"t":"Arms Control Today, Oct 2026","u":"https://www.armscontrol.org/act/2026-10/news/golden-dome-defend-against-decapitation-rogue-attacks"}
+  ],
+  "ties":[
+    {"b":"gd","k":"s","lab":"Source","t":"“The United States will deter—and defend its citizens and critical infrastructure against— any foreign aerial attack on the Homeland”","cite":"Executive Order 14186, 27 Jan 2025, sec. 2"},
+    {"b":"gd","k":"c","lab":"Contrasts","t":"The architecture is to defend against aerial attacks “from peer, near-peer, and rogue adversaries.”","cite":"Executive Order 14186, 27 Jan 2025, sec. 3(a)(i)","r":"“The Pentagon would complete the first stage by 2028 and focus on integrating existing capabilities to defend against decapitation—surprise attacks on strategic decision-makers—and rogue state attacks.”","rc":"Arms Control Today, Oct 2026","no":"The order sets no order of phases.","noc":"Executive Order 14186"},
+    {"b":"mdr","k":"c","lab":"Contrasts","t":"“To address intercontinental-range, nuclear threats from Russia and the PRC, the United States will continue to rely on strategic deterrence”","cite":"2022 Missile Defense Review, p. 5","r":"The executive order calls that policy one that “has remained only to stay ahead of rogue-nation threats and accidental or unauthorized missile launches.”","rc":"Executive Order 14186, sec. 1"},
+    {"b":"nss","k":"a","lab":"Guidance","t":"“next-generation missile defenses—including a Golden Dome for the American homeland”","cite":"2025 NSS, p. 3"},
+    {"b":"nds","k":"a","lab":"Guidance","t":"“prioritize efforts to develop President Trump’s Golden Dome for America, with a specific focus on options to cost-effectively defeat large missile barrages and other advanced aerial attacks”","cite":"2026 NDS, line of effort 1, p. 17"},
+    {"b":"ps","k":"a","lab":"Guidance","t":"“as the supported combatant command for Golden Dome for America (GDA), USNORTHCOM drives the development of operational requirements”","cite":"NORTHCOM and NORAD posture statement, Senate Armed Services Committee, 19 Mar 2026, p. 3"},
+    {"b":"c_northcom","k":"a","lab":"Guidance","t":"“USNORTHCOM activated Joint Task Force – Gold (JTF-G) in January 2026 to serve as the operational arm of USNORTHCOM’s integrated air and missile defense (IAMD) enterprise. JTF-G reports directly to USNORTHCOM and interacts closely with the GDA Program Management team”","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 11"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill holds back part of the research office’s travel funds “pending independent analysis of space-based missile defense capability,” and moves Golden Dome reporting to its program manager.","cite":"S. 4784, secs. 1533 and 1534, reported 15 Jun 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
+    {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"With each budget until full operational capability, “the Secretary shall submit to the congressional defense committees a report on the development and deployment of such architecture.”","cite":"FY2026 NDAA, P.L. 119-60, sec. 1652(a)(1). Law."},
+    {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"Congress appropriated $24.4 billion for integrated air and missile defense, available until 30 Sep 2029. The largest lines are “$7,200,000,000 for the development, procurement, and integration of military space-based sensors” and “$5,600,000,000 for development of space-based and boost phase intercept capabilities.”","cite":"P.L. 119-21, sec. 20003(a) and (b), 139 Stat. 115. Law.","no":"The act does not use the name Golden Dome. Neither annual act for FY 2025 or FY 2026 uses it.","noc":"P.L. 119-21, P.L. 119-75 and P.L. 119-4, full text, 8 Dec 2026","r":"The Department’s financial report lists “Golden Dome for America” among the FY 2025 mandatory appropriations and a “$21.1 billion increase in Unobligated Prior Year Budget Authority.”","rc":"FY 2026 Agency Financial Report, PDF pp. 10 and 28"},
+    {"b":"nssts","k":"a","lv":"inf","lab":"Guidance","t":"“Deploying and maintaining a next-generation missile defense shield as directed under the Golden Dome for America initiative”","cite":"2026 National Security S&T Strategy, p. 5"},
+    {"b":"ndsup","k":"a","lv":"exec","lab":"Guidance","t":"“DoW has already conducted our first live-fire event, during which we successfully demonstrated key aspects of GDA command-and-control (C2)”","cite":"Update on Implementation of the 2026 NDS, p. 4"},
+    {"b":"c_pacom","k":"a","lab":"Guidance","lv":"exec","t":"“The Guam Defense System is a critical node in our IAMD constellation and serves as the pathfinder for Golden Dome for America, providing crucial lessons and capabilities for homeland defense.”","cite":"PACOM posture statement, April 2026, p. 14"},
+    {"b":"ats","k":"a","lab":"Guidance","lv":"auth","t":"The Acquisition Transformation Strategy sets up “direct report program managers for GDA, submarines, unmanned systems, and Air Force critical weapons systems programs”.","cite":"Update on Implementation of the 2026 NDS, p. 15"}
+  ],
+  "hidden":[
+    {"b":"gd","t":"Arms Control Today calls the director’s remarks the “first time a Pentagon official has provided public details” on how the order will be carried out.","cite":"Arms Control Today, Oct 2026"}
+  ],
+  "dropped":"The CBO cost estimate is reported in the article. It is not a block on the chart and was not read in the source.",
+  "src":[
+    {"t":"Executive Order 14186, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/DCPD-202500190/html/DCPD-202500190.htm"},
+    {"t":"S. 4784, text as reported, secs. 1533 and 1534","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
+    {"t":"FY2026 NDAA, S. 1071 (P.L. 119-60), sec. 1652","u":"https://www.congress.gov/bill/119th-congress/senate-bill/1071/text"},
+    {"t":"P.L. 119-21, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"},
+    {"t":"P.L. 119-75, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm"}
+  ],
+  "_u":"https://www.armscontrol.org/act/2026-10/news/golden-dome-defend-against-decapitation-rogue-attacks",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 52 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"A reference architecture, capabilities-based requirements and an implementation plan within 60 days.","cite":"Executive Order 14186, sec. 3(a)","st":"np","n":""},
+    {"t":"An annual report to the congressional defense committees with each budget, covering threats, architecture, cost and schedule.","cite":"FY2026 NDAA, P.L. 119-60, sec. 1652(a)","st":"nf","n":"No public copy found on 8 Dec 2026."},
+    {"t":"A plan to fund the order, with OMB, before the FY 2026 budget was final.","cite":"Executive Order 14186, sec. 3(c)","st":"np","n":""},
+    {"t":"An updated assessment of the strategic missile threat and a prioritized list of locations to defend, with STRATCOM and NORTHCOM.","cite":"Executive Order 14186, sec. 3(d)","st":"np","n":""},
+    {"t":"A review of theater missile defense posture after the architecture is submitted.","cite":"Executive Order 14186, sec. 4","st":"nf","n":"No public copy found on 8 Dec 2026."}
+  ]
+},
+{
+  "id":"x_border",
+  "kind":"act",
+  "cmd":"NORTHCOM",
+  "code":"Texas border NDAs",
+  "name":"National Defense Areas 3 and 6 along the Texas border",
+  "_sub":"6 Feb 2026",
+  "date":"6 Feb 2026",
+  "rep":{"q":"“temporarily detaining trespassers until they are transferred to the appropriate law enforcement authorities”","cite":"Secretary of the Air Force Public Affairs, af.mil, 6 Feb 2026"},
+  "by":[
+    {"t":"af.mil, 6 Feb 2026","u":"https://www.af.mil/News/Article-Display/Article/4399639/national-defense-areas-expanded-established-along-texas-border/"}
+  ],
+  "ties":[
+    {"b":"eo","k":"s","lv":"auth","lab":"Source","t":"“It is the policy of the United States to ensure that the Armed Forces of the United States prioritize the protection of the sovereignty and territorial integrity of the United States along our national borders.”","cite":"Executive Order 14167, 20 Jan 2025, sec. 2"},
+    {"b":"nspm","k":"s","lv":"auth","lab":"Source","t":"Federal lands are transferred so military activities “occur on a military installation under the jurisdiction of the Department of Defense,” with “the designation of such Federal lands as National Defense Areas by the Secretary of Defense.”","cite":"NSPM-4, 11 Apr 2025, sec. 1(a)(ii)"},
+    {"b":"law","k":"a","lv":"auth","lab":"Guidance","t":"NSPM-4 rests the mission on 10 U.S.C. 2672 and “the longstanding authority of a military installation commander to exclude persons from a military installation,” citing 50 U.S.C. 797 and 18 U.S.C. 1382.","cite":"NSPM-4, 11 Apr 2025, sec. 1(c)"},
+    {"b":"law","k":"c","lv":"auth","lab":"Contrasts","t":"“The Secretary of Defense shall prescribe such regulations as may be necessary to ensure that any activity (including the provision of any equipment or facility or the assignment or detail of any personnel) under this chapter does not include or permit direct participation by a member of the Army, Navy, Air Force, or Marine Corps in a search, seizure, arrest, or other similar activity unless participation in such activity by such member is otherwise authorized by law.”","cite":"10 U.S.C. 275. “This chapter” is chapter 15, military support for civilian law enforcement. NSPM-4 rests the NDAs on installation authority instead (sec. 1(c)).","r":"Troops in the NDAs are “temporarily detaining trespassers until they are transferred to the appropriate law enforcement authorities.”","rc":"af.mil, 6 Feb 2026","no":"The NORTHCOM posture statement: “military personnel do not participate directly in civilian law enforcement activities inside or outside the NDAs.”","noc":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 14"},
+    {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"The Senate bill would make the border mission a named operation “to provide unified identification, planning, budgeting, oversight, and reporting.”","cite":"S. 4784, sec. 1036, reported 15 Jun 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
+    {"b":"ndaa","k":"c","lv":"approp","lab":"Contrasts","t":"“None of the funds authorized to be appropriated by this Act or otherwise made available for fiscal year 2027 may be obligated or expended for Department of Defense support to the Department of Homeland Security until” DHS reimburses support provided since 1 Oct 2025.","cite":"S. 4784, sec. 1005, reported 15 Jun 2026","r":"The joint task force exists “to provide Department of War support to the Department of Homeland Security.” GAO: “Of the $2.64 billion DOD obligated, DOD reported $305 million is eligible for reimbursement by DHS.”","rc":"af.mil, 6 Feb 2026. GAO-26-108437, July 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
+    {"b":"nss","k":"a","lv":"inf","lab":"Guidance","t":"“We want full control over our borders, over our immigration system, and over transportation networks through which people come into our country”","cite":"2025 NSS, p. 3"},
+    {"b":"nds","k":"a","lv":"inf","lab":"Guidance","t":"“Secure Our Borders. Border security is national security. DoW will therefore prioritize efforts to seal our borders, repel forms of invasion, and deport illegal aliens in coordination with the Department of Homeland Security (DHS).”","cite":"2026 NDS, line of effort 1, p. 16"},
+    {"b":"ps","k":"a","lv":"exec","lab":"Guidance","t":"“USNORTHCOM is tasked with operational control and security of the NDAs.” Personnel “do not participate directly in civilian law enforcement activities inside or outside the NDAs” but may “temporarily detain trespassers until they can be transferred to law enforcement.”","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 14"},
+    {"b":"c_northcom","k":"a","lv":"exec","lab":"Guidance","t":"“USNORTHCOM is tasked with operational control and security of the NDAs.” The President tasked the War Department, “through USNORTHCOM, with both executing the military mission of sealing the border” under Executive Order 14167.","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, pp. 13 and 14. The posture statement calls Proclamation 10886 “Executive Order 10886.”"},
+    {"b":"s_af","k":"a","lv":"exec","lab":"Guidance","t":"“The U.S. Air Force will manage NDA 3 and NDA 6 on land transferred from the International Boundary and Water Commission through the General Services Administration.”","cite":"af.mil, 6 Feb 2026"},
+    {"b":"d_war","k":"a","lv":"exec","lab":"Guidance","t":"“The Secretary of War directed the expansion of the South Texas NDA to ensure the western endpoint reaches Roma, Texas, as originally intended.”","cite":"af.mil, 6 Feb 2026"},
+    {"b":"d_dhs","k":"a","lv":"exec","lab":"Guidance","t":"The joint task force under NORTHCOM provides “Department of War support to the Department of Homeland Security.”","cite":"af.mil, 6 Feb 2026"},
+    {"b":"approp","k":"a","lv":"approp","lab":"Guidance","t":"The Department “realigned $1.74 billion in funding from amounts appropriated for fiscal year 2025 from various funding categories.” Costs include “securing DOD-administered lands along the border, known as National Defense Areas.”","cite":"GAO-26-108437, July 2026, Highlights","no":"Neither annual act names border operations or the National Defense Areas. The FY 2026 act funds counter-drug work through the Drug Interdiction and Counter-Drug Activities, Defense account.","noc":"P.L. 119-75, the Consolidated Appropriations Act, 2026, and P.L. 119-4, the FY 2025 full-year continuing resolution, read in full 8 Dec 2026"},
+    {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"Congress appropriated “$1,000,000,000 for the deployment of military personnel in support of border operations, operations and maintenance activities in support of border operations, counter-narcotics and counter-transnational criminal organization mission support, the operation of national defense areas and construction in national defense areas, and the temporary detention of migrants on Department of Defense installations,” available until 30 Sep 2029.","cite":"P.L. 119-21, sec. 20011, 139 Stat. 125. Law.","r":"GAO: the Department “began obligating amounts from $1 billion appropriated in Public Law 119-21.”","rc":"GAO-26-108437, July 2026, Highlights"},
+    {"b":"drug","k":"a","lv":"inf","lab":"Guidance","t":"“DoW is the lead for securing the National Defense Areas.”","cite":"2026 National Drug Control Strategy, p. 146"},
+    {"b":"a_uscg","k":"a","lv":"exec","lab":"Guidance","t":"The Coast Guard “Stopped illegal migration and drug transshipment across the U.S. Southern Border along 260 river miles of the Rio Grande River in east Texas through Operation RIVER WALL.”","cite":"Coast Guard Force Design report, Nov 2026, p. 3"},
+    {"b":"nss","k":"a","lv":"inf","lab":"Guidance","t":"“Targeted deployments to secure the border and defeat cartels, including where necessary the use of lethal force to replace the failed law enforcement-only strategy of the last several decades”","cite":"2025 NSS, p. 16"},
+    {"b":"nssts","k":"a","lv":"inf","lab":"Guidance","t":"“Securing our borders at land, air, and maritime approaches”","cite":"2026 National Security S&T Strategy, p. 5"},
+    {"b":"s_army","k":"a","lv":"exec","lab":"Guidance","t":"“JTF-SB, currently led by the headquarters element of the U.S. Army’s 101st Airborne Division (Air Assault)”","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, pp. 13 and 14"},
+    {"b":"ucp","k":"s","lv":"auth","lab":"Source","t":"The order called for “a revision to the Unified Command Plan that assigns United States Northern Command (USNORTHCOM) the mission to seal the borders and maintain the sovereignty, territorial integrity, and security of the United States”","cite":"Executive Order 14167, 20 Jan 2025, sec. 3(a)","no":"The revised plan is not public.","noc":"Unified Command Plan block"}
+  ],
+  "hidden":[
+    {"b":"nspm","t":"The rules for the use of force that NSPM-4 has the Secretary prescribe are not public.","cite":"NSPM-4, sec. 1(d)"},
+    {"b":"cpg","t":"The order adds a Level 3 planning requirement and a campaign planning requirement for NORTHCOM to the Contingency Planning Guidance and the Guidance for Employment of the Force. Both documents are not public.","cite":"Executive Order 14167, sec. 3(b)"}
+  ],
+  "dropped":"",
+  "src":[
+    {"t":"NSPM-4, whitehouse.gov","u":"https://www.whitehouse.gov/presidential-actions/2025/04/military-mission-for-sealing-the-southern-border-of-the-united-states-and-repelling-invasions/"},
+    {"t":"10 U.S.C. 275","u":"https://www.law.cornell.edu/uscode/text/10/275"},
+    {"t":"S. 4784, text as reported, secs. 1005 and 1036","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
+    {"t":"GAO-26-108437, Southern Border Security, July 2026","u":"https://files.gao.gov/reports/GAO-26-108437/index.html"},
+    {"t":"50 U.S.C. 1641","u":"https://www.law.cornell.edu/uscode/text/50/1641"},
+    {"t":"Executive Order 14167, whitehouse.gov","u":"https://www.whitehouse.gov/presidential-actions/2025/01/clarifying-the-militarys-role-in-protecting-the-territorial-integrity-of-the-united-states/"},
+    {"t":"P.L. 119-21, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"},
+    {"t":"P.L. 119-75, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm"},
+    {"t":"P.L. 119-4, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm"}
+  ],
+  "_u":"https://www.af.mil/News/Article-Display/Article/4399639/national-defense-areas-expanded-established-along-texas-border/",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 52 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"An assessment of the initial phase within 45 days.","cite":"NSPM-4, sec. 2","st":"np","n":""},
+    {"t":"A report to Congress on total expenditures within 90 days after the end of each six-month period of the emergency.","cite":"50 U.S.C. 1641(c), on Proclamation 10886","st":"nf","n":"No public copy found on 8 Dec 2026."},
+    {"t":"Significant orders issued under the emergency transmitted to Congress promptly.","cite":"50 U.S.C. 1641(b)","st":"found","n":"The President’s notice to Congress on Proclamation 10886 is House Document 119-79.","src":"https://www.govinfo.gov/content/pkg/CDOC-119hdoc79/html/CDOC-119hdoc79.htm"},
+    {"t":"A notice in the Federal Register each year to continue the emergency.","cite":"National Emergencies Act, 50 U.S.C. 1622(d)","st":"found","n":"Continuation notice published 14 Jan 2026.","src":"https://www.federalregister.gov/documents/2026/01/14/2026-00731/continuation-of-the-national-emergencies-with-respect-to-the-southern-border-of-the-united-states"},
+    {"t":"A revision to the Unified Command Plan to the President within 10 days.","cite":"Executive Order 14167, sec. 3(a)","st":"np","n":""},
+    {"t":"A NORTHCOM commander’s estimate to the Secretary within 30 days.","cite":"Executive Order 14167, sec. 3(b)(i)","st":"np","n":""}
+  ]
+},
+{
+  "id":"x_shutdown",
+  "kind":"act",
+  "cmd":"EUCOM",
+  "code":"Shutdown redeployment memo",
+  "name":"Draft memo: redeploy from Europe and suspend Ukraine support in a shutdown",
+  "_sub":"7 Dec 2026",
+  "date":"7 Dec 2026",
+  "rep":{"q":"“will begin redeployment of U.S. forces as identified in the fifth option”","cite":"Draft memo, quoted by ABC News, 7 Dec 2026"},
+  "by":[
+    {"t":"ABC News, 7 Dec 2026","u":"https://abcnews.com/Politics/trump-threatens-removal-us-troops-world-government-shuts/story?id=138726761"}
+  ],
+  "ties":[
+    {"b":"pres","k":"s","lv":"auth","lab":"Source","t":"The President's post of 7 Dec 2026 ties moving troops from Asia, Europe and Africa to a shutdown.","cite":"ABC News, 7 Dec 2026"},
+    {"b":"approp","k":"s","lv":"approp","lab":"Source","t":"Funding for fiscal year 2027 runs until “December 11, 2026.”","cite":"P.L. 119-103, Continuing Appropriations Act, 2027, sec. 106(3), 140 Stat. 989. Law.","r":"“Due to the shutdown of the U.S. Government and insufficient funding for the Joint Force, the Department is obligated to take corrective action”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"},
+    {"b":"nss","k":"a","lv":"inf","lab":"Guidance","t":"“Enabling Europe to stand on its own feet and operate as a group of aligned sovereign nations, including by taking primary responsibility for its own defense”","cite":"2025 NSS, p. 27"},
+    {"b":"nds","k":"a","lv":"inf","lab":"Guidance","t":"“Our NATO allies are therefore strongly positioned to take primary responsibility for Europe’s conventional defense, with critical but more limited U.S. support. This includes taking the lead in supporting Ukraine’s defense.”","cite":"2026 NDS, p. 11"},
+    {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"An officer may not “involve either government in a contract or obligation for the payment of money before an appropriation is made unless authorized by law.”","cite":"31 U.S.C. 1341(a)(1)(B). Law."},
+    {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"The FY 2026 NDAA authorizes the Ukraine Security Assistance Initiative “For fiscal year 2027, $400,000,000” and extends it to 31 Dec 2029.","cite":"P.L. 119-60, sec. 1243, 139 Stat. 1102. Law.","r":"The Department’s financial report notes “the conclusion of funding support for the Ukraine Security Assistance Initiative (USAI) in FY 2025.”","rc":"FY 2026 Agency Financial Report, PDF p. 28","no":"The FY 2026 appropriations act does not name USAI.","noc":"P.L. 119-75, full text, read 8 Dec 2026"},
+    {"b":"ndaa","k":"c","lv":"auth","lab":"Contrasts","t":"Until the EUCOM commander and the Secretary each certify, and 60 days pass, no funds “may be obligated or expended” “to reduce the total number of members of the Armed Forces permanently stationed in or deployed to the area of responsibility of the United States European Command below 76,000 for longer than a 45-day period.”","cite":"P.L. 119-60, sec. 1249(a)(1), 139 Stat. 1108. Law.","r":"The fifth option “would call for the withdrawal of thousands of U.S. troops from NATO countries,” a Pentagon official said.","rc":"ABC News, 7 Dec 2026","no":"The limit covers fiscal year 2026 funds. S. 4784 sec. 1222 would set the same limit for 2027. Not law. The number of troops in the fifth option is not public.","noc":"P.L. 119-60, sec. 1249(a). S. 4784, sec. 1222(a), reported 15 Jun 2026"},
+    {"b":"d_war","k":"a","lv":"exec","lab":"Guidance","t":"The Europe review “will involve consultations with the U.S. Congress and with our allies.”","cite":"War Department news release, 18 Jun 2026, reposted on jbsa.mil 22 Jun 2026","r":"EUCOM “will begin redeployment of U.S. forces as identified in the fifth option provided by U.S. European Command on September 18, 2026, in support of the Department's Review of U.S. Force Posture and Basing in Europe.”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"},
+    {"b":"ndsup","k":"a","lv":"exec","lab":"Guidance","t":"The Department is “undertaking a formal six-month review of U.S. force posture and basing in Europe.” Its options “draw heavily on DoW-internal analysis led by U.S. European Command.”","cite":"Update on Implementation of the 2026 NDS, p. 9"},
+    {"b":"c_eucom","k":"a","lv":"exec","lab":"Guidance","t":"“USEUCOM coordinates and executes U.S. security assistance to Ukraine alongside our NATO Allies.”","cite":"EUCOM posture statement, House Armed Services Committee, 18 Mar 2026, p. 19","r":"“U.S. European Command and all other Department of War components will suspend all activities in support of Ukraine”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"}
+  ],
+  "hidden":[
+    {"b":"c_eucom","t":"The draft memo, EUCOM's fifth option of 18 Sep 2026, and the review's findings are not public.","cite":""}
+  ],
+  "src":[
+    {"t":"ABC News, 7 Dec 2026","u":"https://abcnews.com/Politics/trump-threatens-removal-us-troops-world-government-shuts/story?id=138726761"},
+    {"t":"P.L. 119-103, Continuing Appropriations and Extensions Act, 2027, govinfo","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"},
+    {"t":"31 U.S.C. 1341","u":"https://www.law.cornell.edu/uscode/text/31/1341"},
+    {"t":"P.L. 119-60, FY 2026 NDAA, secs. 1243, 1244 and 1249, govinfo","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm"},
+    {"t":"S. 4784, text as reported, sec. 1222","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
+    {"t":"War Department review to ensure 'NATO 3.0' becomes Europe-led defense alliance, 18 Jun 2026","u":"https://www.jbsa.mil/News/News/Article/4522604/war-department-review-to-ensure-nato-30-becomes-europe-led-defense-alliance/"}
+  ],
+  "_u":"https://abcnews.com/Politics/trump-threatens-removal-us-troops-world-government-shuts/story?id=138726761",
+  "_ul":"Open the article",
+  "sweep":"Full-text sweep, 8 Dec 2026: 54 documents in the Strategies and course folders searched.",
+  "req":[
+    {"t":"A certification and an assessment from the EUCOM commander and from the Secretary before funds are used to cut below 76,000.","cite":"P.L. 119-60, sec. 1249(a) to (c)","st":"due","n":""},
+    {"t":"Notice to the armed services and intelligence committees within 48 hours of a decision to pause intelligence support to Ukraine.","cite":"P.L. 119-60, sec. 1244(a)","st":"due","n":""}
+  ]
+}
+];
+
 </script>
 <script>
 "use strict";
@@ -1655,6 +2036,28 @@ const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=
   if(BY.nspm)BY.nspm.current="The chart ties eleven public memoranda to the departments and agencies they task. None names a strategy on this chart.";
   T.forEach(r=>{const d=BY[r[0]];if(d)(d.named=d.named||[]).push(["nspm",r[1],r[2]])});
 })();
+/* ACTIONS and UN2803 live in data.js since 8 Dec 2026. Registered here. */
+BY[UN2803.id]=UN2803;if(/(^|[#&])x=x_/.test(location.hash))DOCS.push(UN2803);
+ACTIONS.forEach(a=>{BY[a.id]=a});
+
+
+
+
+
+
+const KL={a:"Applies",s:"Sourced from",c:"Conflicts with"};
+const LV={inf:"Influenced",auth:"Authorized",approp:"Appropriated",exec:"Executed"},LVO=["inf","auth","approp","exec"];
+const DEFLV={nss:"inf",nds:"inf",mdr:"inf",nssts:"inf",dowai:"inf",ats:"inf",npr:"inf",law:"auth",ndaa:"auth",ucp:"auth",eo:"auth",nspm:"auth",pres:"auth",un2803:"auth",gd:"auth",awc:"auth",merid:"auth",approp:"approp",pb:"approp",pom:"approp",fydp:"approp",upl:"approp",ps:"exec",ccp:"exec",ts:"exec",jscp:"exec",fascom:"exec"};
+const lvOf=t=>t.lv||DEFLV[t.b]||(/^(c_|d_|a_|s_)/.test(t.b)?"exec":"inf");
+
+function addActions(g){
+  const a=S.act&&BY[S.act];if(!a)return;const ids=new Set(g.N.map(n=>n.id));if(!a.ties.some(t=>ids.has(t.b)))return;
+  g.N.forEach(n=>n.col++);if(g.heads)g.heads=["Actions"].concat(g.heads);if(g.top)g.top=g.top.map(c=>c+1);
+  g.N.push({id:a.id,col:0,ord:0});a.ties.forEach(t=>{if(ids.has(t.b))g.L.push({a:a.id,b:t.b,thin:false,tie:t.k})});g.acts=true;
+}
+function litOf(a,ids){const m={};a.ties.forEach(t=>{if(!ids.has(t.b))return;m[t.b]=(m[t.b]==="r"||t.k==="c")?"r":"g"});return m}
+function noteLab(t){return /^(Not law|The revised plan is not public|Findings are due|The NORTHCOM posture statement:|The (executive )?order calls|The NDS update lists|The limit covers)/.test(t.no||"")?"Note":"Silent on"}
+function tieHTML(t,noHead){return `<div class="tie"><div class="tk t${t.k}">${noHead?"":LV[lvOf(t)]+" \u00b7 "}${KL[t.k]}</div><p><span class="lab">${t.lab}:</span> ${esc(t.t)}<cite>${esc(t.cite)}</cite></p>${t.r?`<p><span class="lab">Reported:</span> ${esc(t.r)}<cite>${esc(t.rc)}</cite></p>`:""}${t.no?`<p><span class="lab">${noteLab(t)}:</span> ${esc(t.no)}<cite>${esc(t.noc||"")}</cite></p>`:""}</div>`}
 /* strategic plans and agency strategies that are text in the data become blocks here */
 const first=t=>String(t).split(/\.\s/)[0];
 const none=t=>/^(No |None)|not found|none found|was not found/i.test(first(t))||/No separate strategy document found/.test(String(t));
@@ -1662,12 +2065,12 @@ const yrs=t=>{const f=first(t).split(",").slice(0,2).join(",").replace(/\d{1,2} 
 Object.keys(PLAN).forEach(id=>{const d=BY[id];if(!d||id==="d_war")return;BY["plan_"+id]={id:"plan_"+id,syn:"plan",of:id,kind:"dept",code:"Strategic plan",name:d.name+": strategic plan",current:PLAN[id].t,_u:PLAN[id].u,author:d.name,src:d.src,_sub:yrs(PLAN[id].t)}});
 DOCS.forEach(d=>{if(d.kind==="agy"&&d.own&&!/on this chart/.test(d.own)&&!none(d.own)){BY["own_"+d.id]={id:"own_"+d.id,syn:"own",of:d.id,kind:"agy",code:d.code+" strategy",name:d.name+": agency strategy",current:d.own,author:d.name,src:d.src,_sub:yrs(d.own)}}});
 const LAWOF={};STATUTE.forEach(r=>LAWOF[r[0]]=r);
-const KIND={nat:"White House",other:"Other departments",def:"War Department",cocom:"Combatant command",ally:"NATO",norad:"NORAD",ppbe:"Budget",cong:"Congress",dept:"Department",agy:"Agency or unit"};
+const KIND={nat:"White House",other:"Other departments",def:"War Department",cocom:"Combatant command",ally:"NATO",un:"United Nations",act:"Actions",norad:"NORAD",ppbe:"Budget",cong:"Congress",dept:"Department",agy:"Agency or unit"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const short=s=>{const p=String(s).split("-").map(Number);return p[1]?MON[p[1]-1]+" "+p[0]:String(p[0])};
 const lastTxt=d=>{if(d.id==="ps"&&S.cmd&&typeof PEERS!=="undefined"){const p=PEERS.find(x=>x.code===S.cmd);if(p&&p.last)return short(p.last)}if(d._sub!=null)return d._sub;if(d._when)return d._when;const e=(d.editions||[]).slice(-1)[0];return e?short(e.d):(d.current&&/^Not public/.test(d.current)?"Not public":"")};
 const isOrg=d=>d&&(d.kind==="dept"||d.kind==="agy"||d.org)&&!d.syn;
-const S={view:"P",scope:"A",cmd:"",sel:null,focus:null,card:false};
+const S={view:"P",scope:"A",cmd:"",act:"",sel:null,focus:null,card:false};
 const phone=()=>matchMedia("(max-width:760px)").matches;
 
 /* ---------- the four charts, as nodes in columns and ribbons ---------- */
@@ -1681,7 +2084,7 @@ const COLS=[
  ["ccp","pb","fydp","upl"],
  ["ipl","oplan","ps"],
  ["ndaa","approp"]];
-const ALIAS={noragr:"nato",norjs:"natoms",nortor:"dda",norstrat:"natorp",normod:"natoct",unc:"nato"};
+const ALIAS={un2803:"nato",noragr:"nato",norjs:"natoms",nortor:"dda",norstrat:"natorp",normod:"natoct",unc:"nato"};
 const PCOL={};COLS.forEach((c,i)=>c.forEach(id=>PCOL[id]=i));Object.entries(ALIAS).forEach(([a,b])=>PCOL[a]=PCOL[b]);
 function processGraph(){
   const N=[],L=[],seen=new Set(),war=S.scope==="W";
@@ -1771,11 +2174,11 @@ function label(d){if(S.cmd&&["ts","ccp","ps","ipl","oplan"].includes(d.id))retur
   if(d.syn==="plan")return BY[d.of].code+" plan";return d.code}
 const EL={};
 function draw(first){
-  G=S.view==="P"?processGraph():orgGraph();G.traced=false;
-  if(S.sel&&G.N.some(n=>n.id===S.sel)){const keep=lineage(S.sel);
+  G=S.view==="P"?processGraph():orgGraph();addActions(G);G.traced=false;
+  if(S.sel&&!(S.full&&S.sel===S.act)&&G.N.some(n=>n.id===S.sel)){const keep=BY[S.sel].kind==="act"?new Set([S.sel].concat(BY[S.sel].ties.map(t=>t.b))):lineage(S.sel);
     if(keep.size<G.N.length){G.N=G.N.filter(n=>keep.has(n.id));G.L=G.L.filter(l=>keep.has(l.a)&&keep.has(l.b));G.R=G.R.filter(l=>keep.has(l.a)&&keep.has(l.b));
       const used=[...new Set(G.N.map(n=>n.col))].sort((a,b)=>a-b),m={};used.forEach((c,i)=>m[c]=i);G.N.forEach(n=>n.col=m[n.col]);
-      if(G.heads)G.heads=used.map(c=>G.heads[c]);if(G.top)G.top=G.top.filter(c=>c in m).map(c=>m[c]);G.traced=true;
+      if(G.heads)G.heads=used.map(c=>G.heads[c]);if(G.top)G.top=G.top.filter(c=>c in m).map(c=>m[c]);G.traced=true;if(BY[S.sel].kind==="act"){G.heads=null;G.top=null;G.GAP=Math.max(G.GAP,30);G.U=Math.max(G.U,12)}
       const rw=$("#svg").getBoundingClientRect().width-cardW()-60;if(rw>0&&!phone())G.DX=Math.max(132,Math.min(G.DX,rw/used.length))}}
   layout(G);
   const rb=$("#rb"),nd=$("#nd"),gh=$("#gh");rb.innerHTML="";gh.innerHTML="";
@@ -1783,7 +2186,7 @@ function draw(first){
     const lim=Math.max(8,Math.floor((G.DX-14)/7.2)),ln=[];w.forEach(x=>{const l=ln.length-1;if(l>=0&&(ln[l]+" "+x).length<=lim)ln[l]+=" "+x;else ln.push(x)});
     if(ln.length>1){t.setAttribute("y",22-6*(ln.length-1));ln.forEach((p,j)=>{const s=mk("tspan",{x,dy:j?12:0});s.textContent=p;t.appendChild(s)})}else t.textContent=h;gh.appendChild(t)}});
   G.L.forEach((l,i)=>{const a=P[l.a],b=P[l.b],x0=a.x+BW,x1=b.x,m=(x0+x1)/2,h=l.w-1.2;
-    l.el=mk("path",{class:"rb","data-a":l.a,"data-b":l.b,fill:col(BY[l.a]),"fill-opacity":0,d:`M${x0} ${l.sy}C${m} ${l.sy} ${m} ${l.ty} ${x1} ${l.ty}L${x1} ${l.ty+h}C${m} ${l.ty+h} ${m} ${l.sy+h} ${x0} ${l.sy+h}Z`});rb.appendChild(l.el);
+    l.el=mk("path",{"data-tie":l.tie||"",class:"rb"+(l.tie?" t-"+l.tie:""),"data-a":l.a,"data-b":l.b,fill:l.tie?(l.tie==="c"?"var(--conf)":"var(--gold)"):col(BY[l.a]),"fill-opacity":0,d:`M${x0} ${l.sy}C${m} ${l.sy} ${m} ${l.ty} ${x1} ${l.ty}L${x1} ${l.ty+h}C${m} ${l.ty+h} ${m} ${l.sy+h} ${x0} ${l.sy+h}Z`});rb.appendChild(l.el);
     if(l.hat){const t=mk("text",{class:"hatl",x:m,y:(l.sy+l.ty)/2-6,"text-anchor":"middle"});t.textContent=l.hat;rb.appendChild(t)}});
   G.R.forEach((r,i)=>{const a=P[r.a],b=P[r.b];let yb=0;G.N.forEach(n=>{const p=P[n.id];if(p.col>=b.col&&p.col<=a.col)yb=Math.max(yb,p.y+p.h)});yb+=34+i*24;
     const xa=a.x+BW/2,xl=b.x-18,yc=b.y+b.h/2,q=7;
@@ -1793,19 +2196,20 @@ function draw(first){
   Object.keys(EL).forEach(id=>{if(!keep.has(id)){const e=EL[id];e.classList.add("gone");setTimeout(()=>e.remove(),420);delete EL[id]}});
   G.N.forEach(n=>{const d=BY[n.id],p=P[n.id];let g=EL[n.id];const fresh=!g;
     if(fresh){g=mk("g",{class:"nd gone","data-id":n.id,tabindex:"0",role:"button","aria-label":d.name});
-      g.innerHTML=`<rect class="hit" x="-6" y="-6" fill="transparent"/><rect class="ring" x="-4" y="-4" rx="4"/><rect class="bar" width="${BW}" rx="1.5"/><text class="c" x="${BW+7}"></text><text class="d" x="${BW+7}"></text>`;
+      g.innerHTML=`<rect class="hit" x="-6" y="-6" fill="transparent"/><rect class="glow" x="-6" y="-6" rx="6"/><rect class="ring" x="-4" y="-4" rx="4"/><rect class="bar" width="${BW}" rx="1.5"/><text class="c" x="${BW+7}"></text><text class="d" x="${BW+7}"></text>`;
       g.style.transform=`translate(${p.x}px,${p.y}px)`;nd.appendChild(g);EL[n.id]=g}
     const lt=lastTxt(d),cy=p.h/2,c=g.querySelector(".c"),dd=g.querySelector("text.d"),two=lt&&p.h>=24||lt&&G.GAP>=20;
     g.querySelector(".bar").setAttribute("height",p.h);g.querySelector(".bar").setAttribute("fill",col(d));
+    const gw=g.querySelector(".glow");if(gw){gw.setAttribute("x",-5);gw.setAttribute("y",-5);gw.setAttribute("height",p.h+10)}
     const r=g.querySelector(".ring");r.setAttribute("width",BW+8);r.setAttribute("height",p.h+8);
     const hit=g.querySelector(".hit");hit.setAttribute("width",G.DX-34);hit.setAttribute("height",Math.max(p.h,26)+12);
     c.textContent=label(d)+(lt&&!two?"":"");c.setAttribute("y",two?cy-1:cy+5);c.removeAttribute("textLength");
     dd.textContent=two?lt:"";dd.setAttribute("y",cy+13);
     if(lt&&!two){c.innerHTML=esc(label(d))+` <tspan class="dt">${esc(lt)}</tspan>`}
     requestAnimationFrame(()=>{g.style.transform=`translate(${p.x}px,${p.y}px)`;g.classList.remove("gone");
-      try{if(c.getComputedTextLength()>G.DX-34){c.setAttribute("textLength",G.DX-34);c.setAttribute("lengthAdjust","spacingAndGlyphs")}}catch(e){}})});
+      try{if(c.getComputedTextLength()>G.DX-34){c.setAttribute("textLength",G.DX-34);c.setAttribute("lengthAdjust","spacingAndGlyphs")}const gw=g.querySelector(".glow");if(gw){const tw=Math.max(c.getComputedTextLength(),dd.textContent?dd.getComputedTextLength():0);gw.setAttribute("width",Math.min(G.DX-20,BW+7+tw+10))}}catch(e){}})});
   const used=[...new Set(G.N.map(n=>BY[n.id].kind))];
-  $("#key").innerHTML=used.map(k=>`<span><i style="background:var(--${k})"></i>${KIND[k]}</span>`).join("");
+  $("#key").innerHTML=used.map(k=>`<span><i style="background:var(--${k})"></i>${KIND[k]}</span>`).join("")+(G.acts?`<span><b class="rk" style="background:var(--gold)"></b>Applies</span><span><b class="rk" style="background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 8px)"></b>Sourced from</span><span><b class="rk" style="background:var(--conf)"></b>Conflicts with</span>`:"");
   const cr=$("#crumb");if(G.traced){cr.style.display="block";cr.textContent="← Show all"}else if(S.view==="O"&&S.scope==="A"&&S.focus){cr.style.display="block";cr.textContent="← All departments"}else cr.style.display="none";
   writeHash();fit();setTimeout(paint,first?30:260);
 }
@@ -1813,15 +2217,19 @@ function lineage(id){const out=new Set([id]),f={},b={};
   G.L.concat(G.R).forEach(l=>{(f[l.a]=f[l.a]||[]).push(l.b);(b[l.b]=b[l.b]||[]).push(l.a)});
   const walk=(m,s)=>{const q=[s];while(q.length){const x=q.pop();(m[x]||[]).forEach(y=>{if(!out.has(y)){out.add(y);q.push(y)}})}};
   walk(f,id);walk(b,id);return out}
+let GT=[];
 function paint(){
-  const id=S.sel&&P[S.sel]?S.sel:null,lit=id&&!G.traced?lineage(id):null;
-  G.N.forEach(n=>{const e=EL[n.id];if(!e)return;e.classList.toggle("sel",n.id===id);e.classList.toggle("ghost",!!lit&&!lit.has(n.id))});
-  G.L.forEach(l=>{const on=!lit||(lit.has(l.a)&&lit.has(l.b));l.el.setAttribute("fill-opacity",lit?(on?.55:.04):(l.thin?.16:.3))});
-  G.R.forEach(r=>{const on=!lit||(lit.has(r.a)&&lit.has(r.b));r.el.setAttribute("stroke-opacity",on?.75:.08)});
+  const id=S.sel&&P[S.sel]?S.sel:null,A=S.act&&P[S.act]?BY[S.act]:null,other=id&&A&&id!==A.id,lit=id&&!G.traced&&!(A&&id===A.id)?lineage(id):null;
+  GT.forEach(clearTimeout);GT=[];G.N.forEach(n=>{const e=EL[n.id];if(e)e.classList.remove("lit-g","lit-r")});
+  const ids=new Set(G.N.map(n=>n.id)),m=A&&!other?litOf(A,ids):{},gray=A&&!other&&!lit,touch=new Set(A?[A.id].concat(Object.keys(m)):[]);
+  Object.keys(m).forEach(k=>{const e=EL[k];if(e)GT.push(setTimeout(()=>e.classList.add("lit-"+m[k]),150+P[k].col*260))});
+  G.N.forEach(n=>{const e=EL[n.id];if(!e)return;e.classList.toggle("sel",n.id===id);e.classList.toggle("ghost",!!lit&&!lit.has(n.id));e.classList.toggle("desat",!!gray&&!touch.has(n.id))});
+  G.L.forEach(l=>{const on=!lit||(lit.has(l.a)&&lit.has(l.b));l.el.classList.toggle("desat",!!gray&&!l.tie);l.el.setAttribute("fill-opacity",lit?(on?.55:.04):(l.tie?.5:gray?.12:l.thin?.16:.3))});
+  G.R.forEach(r=>{const on=!lit||(lit.has(r.a)&&lit.has(r.b));r.el.classList.toggle("desat",!!gray);r.el.setAttribute("stroke-opacity",gray?.25:on?.75:.08)});
 }
 
 
-function ribHTML(a,b){const A=BY[a],B=BY[b];if(!A||!B)return"";const n=LINKNOTES[a+">"+b];
+function ribHTML(a,b){const A=BY[a],B=BY[b];if(!A||!B)return"";if(A.kind==="act"){const T=A.ties.filter(t=>t.b===b);return T.length?`<h4>${esc(B.name)}</h4>`+T.map(t=>tieHTML(t)).join(""):""}const n=LINKNOTES[a+">"+b];
   return `<b>${esc(A.code)} → ${esc(B.code)}</b>`+(n&&n.t?`<p>${esc(n.t)}</p>`:"")+(n&&n.cite?`<p class="m">${esc(n.cite)}</p>`:"")}
 /* acronyms in card text: spelled out on hover (desktop) or tap (phone) */
 const ABBX={"USW(A&S)":"Under Secretary of War for Acquisition and Sustainment","USW(R&E)":"Under Secretary of War for Research and Engineering","USW(P)":"Under Secretary of War for Policy","ASW(HA)":"Assistant Secretary of War for Health Affairs","FBWT":"Fund Balance with Treasury","PPBE":"Planning, Programming, Budgeting and Execution","CJCSI":"Chairman of the Joint Chiefs of Staff Instruction","CJCS":"Chairman of the Joint Chiefs of Staff","NSPM":"National Security Presidential Memorandum","CCMD":"Combatant command","DoW":"Department of War","DOW":"Department of War","OSW":"Office of the Secretary of War","JTTF":"Joint Terrorism Task Force","JTTFs":"Joint Terrorism Task Forces","CRS":"Congressional Research Service","GAO":"Government Accountability Office","CBO":"Congressional Budget Office","AFR":"Agency Financial Report","MHS":"Military Health System","FMS":"Foreign Military Sales"};
@@ -1837,7 +2245,7 @@ function markAbbr(root){const m=abbrMap(),keys=Object.keys(m).sort((a,b)=>b.leng
   root.querySelectorAll("button.lk[data-id]").forEach(b=>{const d=BY[b.getAttribute("data-id")];if(d&&d.name&&!b.title&&d.name!==b.textContent)b.title=d.name})}
 /* ---------- desktop hover: mini card ---------- */
 const canHover=()=>matchMedia("(hover:hover) and (pointer:fine)").matches&&!phone();
-function tipHTML(id){const d=BY[id];if(!d)return"";const org=isOrg(d);let s=`<b>${esc(d.name)}</b><div class="k">${esc(who(d))}</div>`;
+function tipHTML(id){const d=BY[id];if(!d)return"";{const A=S.act&&BY[S.act];if(A&&id!==A.id){const T=A.ties.filter(t=>t.b===id);if(T.length)return`<h4>${esc(d.name)}</h4>`+T.map(t=>tieHTML(t)).join("")}}const org=isOrg(d);let s=`<b>${esc(d.name)}</b><div class="k">${esc(who(d))}</div>`;
   if(org){const ld=LEAD[d.id],up=d.up&&LINKNOTES[d.up+">"+d.id];
     if(d.role)s+=`<p>${esc(d.role)}</p>`;else if(up&&up.t&&up.t!=="A "+d.desig+".")s+=`<p>${esc(up.t)}</p>`;
     if(ld&&ld[0])s+=`<p class="m">Led by: ${esc(ld[0])}</p>`;if(d.est)s+=`<p class="m">Established ${d.est}</p>`}
@@ -1889,8 +2297,31 @@ function who(d){if(d.syn==="plan")return"Strategic plan";if(d.syn==="own")return
   if(d.kl)return d.kl;
   if(d.desig)return d.desig;return isOrg(d)?(d.kind==="dept"?"Department":(d.sub==="a_ccmd"?"Combatant command":d.sub==="a_svc"?"Service":"Agency")):(d.kind==="cong"?"Congress":"Document · "+(KIND[d.kind]||""))}
 function li(id,t,c){const d=BY[id];return `<li><button class="lk" data-id="${id}">${esc(d?d.code:id)}</button>${t?" "+esc(t):""}${c?`<cite>${esc(c)}</cite>`:""}</li>`}
+function pubSrc(x){return {t:x.t.replace(/\. In the IS-10 folder\. No public link found\./," (not public)"),u:x.u}}
+function actCard(d){const el=$("#card");
+  const touch=[...new Set(d.ties.map(t=>t.b))].filter(b=>BY[b]);const lvT={};LVO.forEach(l=>lvT[l]=d.ties.filter(t=>BY[t.b]&&lvOf(t)===l));
+  const strip=`<div class="lvs">${LVO.map(l=>{const T=lvT[l],c=T.some(t=>t.k==="c")?"r":T.length?"g":"n";return `<span class="lv lv-${c}">${LV[l]}<b>${T.length?T.length:"\u2013"}</b></span>`}).join("")}</div>`;
+  const SEC=(id,h,sum,body)=>`<details class="sec" data-sec="${id}"><summary><span class="sh">${h}</span><span class="ss">${sum}</span></summary>${body}</details>`;
+  const KN={a:"Applies",s:"Sourced from",c:"Conflicts with"};
+  let more=LVO.map(l=>{const T=lvT[l];const kc={};T.forEach(t=>kc[t.k]=(kc[t.k]||0)+1);
+    const sum=T.length?[...new Set(T.map(t=>label(BY[t.b])))].join(", ")+(kc.c?`. ${kc.c} ${KN.c.toLowerCase()}`:""):(d.lvnote&&d.lvnote[l]?"No tie. See the note.":"No tie found in the sources read.");
+    const body=T.length?T.map(t=>`<button class="lk" data-id="${t.b}">${esc(label(BY[t.b]))}</button>`+tieHTML(t,true)).join(""):(d.lvnote&&d.lvnote[l]?`<p class="none">${esc(d.lvnote[l].t)}<cite style="display:block">${esc(d.lvnote[l].cite)}</cite></p>`:`<p class="none">No tie found in the sources read.</p>`);
+    return SEC(l,LV[l],sum,body)}).join("");
+  const ST={found:"Found",nf:"Not found",due:"Not yet due",np:"Not public"};
+  if((d.req||[]).length){const c={};d.req.forEach(r=>c[r.st]=(c[r.st]||0)+1);more+=SEC("req","Required by law or order",Object.keys(ST).filter(k=>c[k]).map(k=>c[k]+" "+ST[k].toLowerCase()).join(", "),`<ul>${d.req.map(r=>`<li><span class="st st-${r.st}">${ST[r.st]}</span> ${esc(r.t)}<cite>${esc(r.cite)}${r.n?". "+esc(r.n):""}</cite>${r.src?` <a href="${esc(r.src)}" target="_blank" rel="noopener">Open</a>`:""}</li>`).join("")}</ul>`)}
+  if((d.hidden||[]).length)more+=SEC("np","Not public",d.hidden.map(h=>BY[h.b]?label(BY[h.b]):h.b).join(", "),`<ul>${d.hidden.map(h=>`<li><button class="lk" data-id="${h.b}">${esc(BY[h.b]?label(BY[h.b]):h.b)}</button> ${esc(h.t)}${h.cite?`<cite>${esc(h.cite)}</cite>`:""}</li>`).join("")}</ul>`);
+  if(d.dropped)more+=SEC("off","Left off","1 item",`<ul><li>${esc(d.dropped)}</li></ul>`);
+  const SRC=d.by.concat(d.src||[]).map(pubSrc);
+  more+=SEC("src","Sources",SRC.length+" documents and articles",`<ul>${SRC.map(s=>s.u?`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`:`<li>${esc(s.t)}</li>`).join("")}</ul>`);
+  el.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="cbar"><button class="csh" id="csh" data-act="${d.id}">Action sheet</button><button class="x" id="cx" aria-label="Close the card">Close</button></div><div class="k"><i style="background:var(--act)"></i>Action</div><h2>${esc(d.name)}</h2>`
+   +`<p class="sum"><span class="lab">Reported:</span> ${esc(d.rep.q)}<cite>${esc(d.rep.cite)}</cite></p>`
+   +`<dl class="facts"><dt>Date</dt><dd>${esc(d.date)}</dd><dt>Reported by</dt><dd>${d.by.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("<br>")}</dd><dt>Touches</dt><dd>${touch.map(b=>`<button class="lk" data-id="${b}">${esc(label(BY[b]))}</button>`).join(" ")}</dd></dl>`
+   +strip+`<a class="open" href="${esc(d._u)}" target="_blank" rel="noopener">${esc(d._ul)}</a>`
+   +`<div class="more">${more}</div>`;
+  el.scrollTop=0;el.classList.add("up");if(typeof markAbbr==="function")markAbbr(el);}
 function card(id){
   const el=$("#card");let d=id&&BY[id];
+  if(d&&d.kind==="act"){actCard(d);return}
   if(!d){el.classList.remove("up");el.innerHTML="";return}
   if(d.id==="ps"&&S.cmd){const c=DOCS.find(x=>x.sub==="a_ccmd"&&x.setcmd===S.cmd);
     if(c&&c.post){const e=S.cmd==="EUCOM";d=Object.assign({},d,{name:S.cmd+" posture statement",of:c.id,author:null,who:null,current:c.post.t,
@@ -1936,6 +2367,7 @@ function card(id){
   if(d.id==="law")more+=`<h5>Required by law</h5><ul>${STATUTE.map(r=>li(r[0],r[1],r[2])).join("")}</ul>`;
   if(d.timing)more+=`<h5>Timing</h5><ul><li>${esc(d.timing)}</li></ul>`;
   if((d.editions||[]).length>1)more+=`<h5>Editions</h5><ul>${d.editions.slice().reverse().map(e=>`<li>${esc(e.d)}: ${esc(e.label)}</li>`).join("")}</ul>`;
+  {const AT=[];ACTIONS.forEach(a=>a.ties.forEach(t=>{if(t.b===d.id)AT.push(`<button class="lk" data-id="${a.id}">${esc(a.code)}</button>`+tieHTML(t))}));if(AT.length)more+=`<h5>Actions</h5>${AT.join("")}`;}
   if((d.src||[]).length)more+=`<h5>Sources, checked ${esc(CHECKED)}</h5><ul>${d.src.map(s=>`<li>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</li>`).join("")}</ul>`;
   el.innerHTML=`<div class="grab" aria-hidden="true"></div><button class="x" id="cx" aria-label="Close the card">Close</button><div class="k"><i style="background:${col(d)}"></i>${esc(who(d))}</div><h2>${esc(d.name)}</h2>`
    +(sum?`<p class="sum">${sum}</p>`:"")
@@ -1945,7 +2377,7 @@ function card(id){
   try{markAbbr(el)}catch(e){}
   el.scrollTop=0;el.classList.add("up");
 }
-$("#card").addEventListener("click",e=>{if(e.target.id==="cx"){closeCard();return}const b=e.target.closest("[data-id]");if(b)go(b.dataset.id)});
+$("#card").addEventListener("click",e=>{if(e.target.id==="cx"){closeCard();return}if(e.target.id==="csh"){openSheet(e.target.dataset.act);return}const b=e.target.closest("[data-id]");if(b)go(b.dataset.id)});
 
 /* swipe the card down to close it (phones) */
 (function(){const el=$("#card");let y0=null,dy=0,on=false;
@@ -1959,7 +2391,7 @@ $("#card").addEventListener("click",e=>{if(e.target.id==="cx"){closeCard();retur
 })();
 
 /* ---------- state ---------- */
-function pick(id){if(!id&&!S.sel)return;S.sel=id;S.card=!!id;card(id);draw();if(id)reveal(id)}
+function pick(id){if(!id&&!S.sel)return;S.full=false;S.sel=id;S.card=!!id;card(id);draw();if(id)reveal(id)}
 /* closing the card keeps the chain on screen. "Show all" or a tap on the background brings the whole chart back. */
 function closeCard(){S.card=false;card(null);draw();if(S.sel)reveal(S.sel)}
 function tap(id){const d=BY[id];
@@ -1968,7 +2400,7 @@ function tap(id){const d=BY[id];
     if(id==="d_war"){S.scope="W";S.sel=id;S.card=true;render();return}
     S.focus=id;S.sel=id;S.card=true;render();return}
   pick(id)}
-function go(id){const d=BY[id];if(!d)return;
+function go(id){const d=BY[id];if(!d)return;if(d.kind==="act"){pickAct(id);return}
   if(d.cmd&&S.cmd!==d.cmd){S.cmd=d.cmd;$("#cmd").value=S.cmd}
   if(isOrg(d)||d.syn||d._svc){const o=d.syn?BY[d.of]:d._svc?BY[d._svc]:d;S.view="O";
     if(o.id==="d_war"||o.up==="d_war"){S.scope="W"}else{S.scope="A";S.focus=o.kind==="dept"?o.id:o.up}
@@ -1986,9 +2418,9 @@ const clr=()=>{S.sel=null;S.card=false};
 $("#vP").onclick=()=>{S.view="P";clr();render()};$("#vO").onclick=()=>{S.view="O";clr();render()};
 $("#sA").onclick=()=>{S.scope="A";S.focus=null;clr();render()};$("#sW").onclick=()=>{S.scope="W";clr();render()};
 $("#crumb").onclick=()=>{if(G.traced){pick(null);return}S.focus=null;S.sel=null;S.card=false;render()};
-function writeHash(){try{const p=new URLSearchParams();p.set("v",S.view);p.set("s",S.scope);if(S.cmd)p.set("c",S.cmd);if(S.focus)p.set("f",S.focus);if(S.sel)p.set("b",S.sel);history.replaceState(null,"","#"+p.toString())}catch(e){}}
+function writeHash(){try{const p=new URLSearchParams();p.set("v",S.view);p.set("s",S.scope);if(S.cmd)p.set("c",S.cmd);if(S.act)p.set("x",S.act);if(S.focus)p.set("f",S.focus);if(S.sel)p.set("b",S.sel);history.replaceState(null,"","#"+p.toString())}catch(e){}}
 function readHash(){try{const p=new URLSearchParams(location.hash.slice(1));if(["P","O"].includes(p.get("v")))S.view=p.get("v");if(["A","W"].includes(p.get("s")))S.scope=p.get("s");
-  const c=p.get("c");if(c&&COMMANDS[c]){S.cmd=c;$("#cmd").value=c}const f=p.get("f");if(f&&BY[f]&&(BY[f].kind==="dept"||f==="law"))S.focus=f;const b=p.get("b");if(b&&BY[b]){S.sel=b;S.card=true}}catch(e){}}
+  const c=p.get("c");if(c&&COMMANDS[c]){S.cmd=c;$("#cmd").value=c}const x=p.get("x");if(x&&BY[x]&&BY[x].kind==="act"){S.act=x;$("#act").value=x;if(p.get("b")===x)S.full=true}const f=p.get("f");if(f&&BY[f]&&(BY[f].kind==="dept"||f==="law"))S.focus=f;const b=p.get("b");if(b&&BY[b]){S.sel=b;S.card=true}}catch(e){}}
 $("#cl").onclick=()=>{const b=$("#cl"),u=location.href,done=ok=>{b.textContent=ok?"Copied":"Copy failed";setTimeout(()=>b.textContent="Copy link",1600)};
   const old=()=>{try{const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();const ok=document.execCommand("copy");i.remove();done(ok)}catch(e){done(false)}};
   try{navigator.clipboard.writeText(u).then(()=>done(true),old)}catch(e){old()}};
@@ -2010,7 +2442,68 @@ fi.addEventListener("input",()=>{const q=fi.value.trim().toLowerCase();if(q.leng
 hits.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){hits.style.display="none";fi.value="";go(b.dataset.id)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){hits.style.display="none";$("#about").style.display="none";if(S.card)closeCard();else if(S.sel)pick(null)}});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
+const as=$("#act");ACTIONS.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.code;as.appendChild(o)});
+function pickAct(id){S.act=id||"";as.value=S.act;S.focus=null;if(id){const a=BY[id];S.view="P";S.scope="A";S.cmd=a.cmd||"";$("#cmd").value=S.cmd;S.sel=id;S.card=true;S.full=true}else{S.sel=null;S.card=false}render();if(id&&phone())setTimeout(()=>reveal(id),320)}
+/* ACTION SHEET, 8 Dec 2026 */
+function sheetHTML(d){const KS={a:"Applies",s:"Sourced from",c:"Conflicts with"};
+ const nm=b=>BY[b]?label(BY[b]):b,full=b=>BY[b]&&BY[b].name&&BY[b].name!==label(BY[b])?BY[b].name:"";
+ const T=d.ties.filter(t=>BY[t.b]),ord=[...new Set(d.ties.map(t=>t.b+t.k))];T.sort((a,b)=>ord.indexOf(a.b+a.k)-ord.indexOf(b.b+b.k));
+ const cols=LVO.map(l=>{const ts=T.filter(t=>lvOf(t)===l),seen=new Set(),chips=[];ts.forEach(t=>{const k=t.b+t.k+srcShort(t.cite);if(seen.has(k))return;seen.add(k);chips.push(`<span class="chip ${t.k}">${esc(nm(t.b))}<small>${esc(srcShort(t.cite))}</small></span>`)});
+  const c=ts.some(t=>t.k==="c")?"r":ts.length?"g":"n";
+  return `<div class="col ${c}"><h3>${LV[l]}<span>${ts.length||"–"}</span></h3>${chips.join("")||`<div class="em">${esc(d.lvnote&&d.lvnote[l]?d.lvnote[l].t:"No tie found in the sources read.")}</div>`}</div>`});
+ let h=`<div class="kick">Action sheet</div><h1>${esc(d.name)}</h1>`
+  +`<div class="meta"><b>Date</b><span>${esc(d.date)}</span><b>Reported by</b><span>${d.by.map(s=>esc(s.t)).join(", ")}</span>${d.cmd?`<b>Command</b><span>${esc(d.cmd)}</span>`:""}</div>`
+  +`<div class="rq"><b>Reported:</b> ${esc(d.rep.q)}<cite>${esc(d.rep.cite)}</cite></div>`
+  +`<h2>Levels</h2><div class="skey"><span><span class="sw"></span>Applies</span><span><span class="sw s"></span>Sourced from</span><span><span class="sw c"></span>Conflicts with</span></div>`
+  +`<div class="path">${cols.join(`<div class="arw">›</div>`)}</div>`;
+ h+=`<div class="body">`;
+ LVO.forEach(l=>{const ts=T.filter(t=>lvOf(t)===l);if(!ts.length)return;
+  h+=`<h2>${LV[l]}</h2>`+ts.map((t,i)=>{const same=i>0&&ts[i-1].b===t.b&&ts[i-1].k===t.k;return `<div class="cx${same?" cont":""}">`+(same?"":`<div class="hd">${esc(nm(t.b))}${full(t.b)?` <span class="fn">${esc(full(t.b))}</span>`:""}<i class="${t.k}">${KS[t.k]}</i></div>`)
+   +`<p><span class="l">${t.lab}:</span> ${esc(t.t)}<cite>${esc(t.cite)}</cite></p>`
+   +(t.r?`<p><span class="l">Reported:</span> ${esc(t.r)}<cite>${esc(t.rc||"")}</cite></p>`:"")
+   +(t.no?`<p><span class="l">${noteLab(t)}:</span> ${esc(t.no)}<cite>${esc(t.noc||"")}</cite></p>`:"")+`</div>`}).join("")});
+ const ST={found:"Found",nf:"Not found",due:"Not yet due",np:"Not public"};
+ if((d.req||[]).length)h+=`<h2>Required by law or order</h2><ul>${d.req.map(r=>`<li><span class="st st-${r.st}">${ST[r.st]}</span>${esc(r.t)}<cite>${esc(r.cite)}${r.n?". "+esc(r.n):""}</cite></li>`).join("")}</ul>`;
+ if((d.hidden||[]).length)h+=`<h2>Not public</h2><ul>${d.hidden.map(x=>`<li><b>${esc(nm(x.b))}</b> ${esc(x.t)}${x.cite?`<cite>${esc(x.cite)}</cite>`:""}</li>`).join("")}</ul>`;
+ if(d.dropped)h+=`<h2>Left off</h2><ul><li>${esc(d.dropped)}</li></ul>`;
+ h+=`<h2>Sources</h2><p class="srcs">${d.by.concat(d.src||[]).map(pubSrc).map(s=>s.u?`<a href="${esc(s.u)}">${esc(s.t)}</a>`:esc(s.t)).join(" \u00b7 ")}</p>`;
+ h+=`</div><div class="ft">U.S. Strategic Architecture Map.</div>`;
+ return h}
+function openSheet(id){const d=BY[id];if(!d)return;const el=$("#sheet");if(el.parentNode!==document.body)document.body.appendChild(el);
+ el.innerHTML=`<div class="bar"><button id="shp">Print or save as PDF</button><button id="shx">Close</button></div><div class="pg">${sheetHTML(d)}</div>`;
+ el.classList.add("on");document.body.classList.add("sheeton");el.scrollTop=0;$("#shx").focus()}
+function closeSheet(){$("#sheet").classList.remove("on");document.body.classList.remove("sheeton")}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="shx"||e.target.id==="sheet")closeSheet();else if(e.target.id==="shp")window.print()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet").classList.contains("on"))closeSheet()});
+as.onchange=()=>pickAct(as.value);
 readHash();render(true);
+/* PLAYTEST FIXES, 8 Dec 2026. Trace-only. Wraps main handlers instead of editing them. */
+(function(){
+ /* clearing the action resets the command menu and the full view */
+ const _pick=pickAct;pickAct=function(id){if(!id){S.cmd="";$("#cmd").value="";S.full=false}_pick(id);if(id&&phone())setTimeout(()=>fitAct(id),360)};
+ /* switching charts keeps the action card open */
+ ["vP","vO","sA","sW"].forEach(k=>{const el=$("#"+k),f=el.onclick;el.onclick=()=>{f();if(S.act){S.sel=S.act;S.card=true;S.full=true;render();if(phone())setTimeout(()=>fitAct(S.act),360)}}});
+ /* Escape closes one layer at a time: sheet, then card, then the action */
+ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+  if($("#sheet").classList.contains("on")){closeSheet();e.stopImmediatePropagation();return}
+  if(S.act&&!S.card){pickAct("");e.stopImmediatePropagation()}},true);
+ /* the level boxes on the card jump to their section */
+ })();
+/* fit every lit block on a phone screen above the card */
+function fitAct(id){const a=BY[id];if(!a)return;const ids=[id,...a.ties.map(t=>t.b)].filter(b=>P[b]);if(ids.length<2)return;
+ const r=$("#svg").getBoundingClientRect(),ch=$("#card").classList.contains("up")?$("#card").offsetHeight:0,vh=Math.max(140,r.height-ch-16),vw=r.width-16;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(b=>{const p=P[b];x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x+(p.w||150));y1=Math.max(y1,p.y+p.h)});
+ const k=Math.max(.16,Math.min(1.1,vw/(x1-x0),vh/(y1-y0)));VB.k=k;VB.x=8-x0*k+(vw-(x1-x0)*k)/2;VB.y=8-y0*k+Math.max(0,(vh-(y1-y0)*k)/2);apply()}
+/* sheet chips name the law or order behind each tie */
+function srcShort(c){c=(c||"").split(/,\s|\.\s(?=[A-Z“])/)[0].replace(/^Executive Order /,"EO ").replace(/ and NORAD posture statement| posture statement/," posture");if(/^S\. \d+$/.test(c))c+=" (bill)";return c.length>28?c.slice(0,27)+"…":c}
+/* UNSCR 2803 shows only while an action that touches it is open. Level boxes open their section. */
+(function(){const u=BY.un2803;
+ window.syncPartners=function(){if(!u)return false;const want=!!(S.act&&BY[S.act]&&BY[S.act].ties.some(t=>t.b==="un2803")),i=DOCS.indexOf(u);
+  if(want&&i<0){DOCS.push(u);return true}if(!want&&i>=0){DOCS.splice(i,1);return true}return false};
+ const _p=pickAct;pickAct=function(id){S.act=id||"";syncPartners();_p(id)};
+ if(syncPartners())render();
+ $("#card").addEventListener("click",e=>{const l=e.target.closest(".lv");if(!l)return;const k=LVO.find(x=>l.textContent.startsWith(LV[x]));const d=k&&$("#card").querySelector(`details[data-sec="${k}"]`);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}});
+})();
 </script>
 <script data-goatcounter="https://plankhardchest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
