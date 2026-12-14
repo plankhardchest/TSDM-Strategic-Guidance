@@ -63,6 +63,9 @@ select,input[type=search]{background:var(--bg);border:1px solid var(--line);bord
 .key .rk{display:inline-block;width:18px;height:6px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .card .lab,#tip .lab{font-weight:650}
 .nd.desat{filter:grayscale(1);opacity:.4}
+.nd.legacy .bar{fill-opacity:.4;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2}.nd.legacy text.c{font-style:italic}
+.key .lgc{font:inherit;font-size:11px;padding:1px 7px;border:1px solid var(--line,#ccc);border-radius:10px;background:transparent;color:inherit;cursor:pointer;margin-left:6px}.key .lgc[aria-pressed="true"]{border-style:dashed;font-weight:600}.lgi{display:inline-block;width:8px;height:10px;margin-right:4px;vertical-align:-1px;border:1.2px dashed currentColor;opacity:.7}
+.vnote{font-size:12.5px;color:var(--mute);margin:6px 0 4px;line-height:1.45}.vnote .vsw{font:inherit;font-size:12px;padding:1px 7px;margin-left:2px;border:1px solid var(--line,#ccc);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 .rb.desat:not(.ret){fill:#8f8d86}.rb.ret.desat{stroke:#8f8d86}
 #tip p{margin:4px 0 0}#tip cite,.tie cite{display:block;color:var(--mute);font-style:normal;font-size:12px}
 #tip h4{margin:0 0 2px;font-size:14px}#tip:has(.tie){max-width:380px}
@@ -238,7 +241,7 @@ const DOCS = [
   takes:["jrs"], hands:[], sessions:["IS-12"], editions:[], dues:[],
   src:[{t:"18 FAM 301.2, Department of State strategic planning",u:"https://fam.state.gov/fam/18FAM/18FAM030102.html"},{t:"Department of State, Integrated Country Strategies library",u:"https://www.state.gov/integrated-country-strategies"},{t:"CRS IF12044, Department of State: overview",u:"https://sgp.fas.org/crs/row/IF12044.pdf"},{t:"Department deck, IS-12 Theater Strategy (2026), slide 17"}]},
 
- {id:"nis", everyYears:4, often:"Every four years.", oftenCite:"50 U.S.C. 3043a", code:"NIS", name:"National Intelligence Strategy", who:"DNI", parent:"nss", kind:"other",
+ {id:"nis", cycle:2023, everyYears:4, often:"Every four years.", oftenCite:"50 U.S.C. 3043a", code:"NIS", name:"National Intelligence Strategy", who:"DNI", parent:"nss", kind:"other",
   says:{q:"“lays out the Intelligence Community’s role in supporting the priorities outlined in the President’s National Security Strategy”", cite:"2023 National Intelligence Strategy, PDF p. 3"},
   author:"Director of National Intelligence", forWhom:"Intelligence Community. Congressional intelligence committees.",
   basis:"50 U.S.C. 3043a.",
@@ -249,7 +252,7 @@ const DOCS = [
   dues:[{d:"2017",label:"2017",met:"2019-01"},{d:"2021",label:"2021",met:"2023-08-10"},{d:"2025",label:"2025",met:null,open:true}],
   src:[{t:"50 U.S.C. 3043a",u:"https://www.govinfo.gov/link/uscode/50/3043a"},{t:"ODNI, 2023 National Intelligence Strategy",u:"https://www.intelligence.gov/templates/intelgov-template/custom-sections/the-nis-at-a-glance/nis-2023/pdf/nis-2023.pdf"},{t:"Federation of American Scientists, official documents list (January 2019 edition)",u:"https://irp.fas.org/offdocs/"}]},
 
- {id:"qhsr", everyYears:4, often:"Every four years.", oftenCite:"6 U.S.C. 347", code:"QHSR", name:"Quadrennial Homeland Security Review", who:"Homeland Security", parent:"nss", kind:"other",
+ {id:"qhsr", cycle:2023, everyYears:4, often:"Every four years.", oftenCite:"6 U.S.C. 347", code:"QHSR", name:"Quadrennial Homeland Security Review", who:"Homeland Security", parent:"nss", kind:"other",
   author:"Secretary of Homeland Security", forWhom:"Congress",
   basis:"6 U.S.C. 347.",
   timing:"A review in fiscal year 2009 and every four years after. Through the 2021 review the report was due 31 December of the review year. Later reviews: 60 days after the budget submission for the following fiscal year.",
@@ -271,7 +274,7 @@ const DOCS = [
   dues:[{d:"2018-01",label:"January 2018",met:"2018-01"},{d:"2022-01",label:"January 2022",met:"2022-03-28"},{d:"2026-01",label:"January 2026",met:"2026-01-23"}],
   src:[{t:"10 U.S.C. 113",u:"https://www.law.cornell.edu/uscode/text/10/113"},{t:"2026 National Defense Strategy",u:"https://media.defense.gov/2026/Jan/23/2003864773/-1/-1/0/2026-NATIONAL-DEFENSE-STRATEGY.PDF"},{t:"USNI News, 2026 U.S. National Defense Strategy, 24 Jan 2026",u:"https://news.usni.org/2026/01/24/2026-u-s-national-defense-strategy"},{t:"Fact Sheet: 2022 National Defense Strategy, 28 Mar 2022",u:"https://media.defense.gov/2022/Mar/28/2002964702/-1/-1/1/NDS-FACT-SHEET.Pdf"},{t:"Lawfare, unclassified 2022 NDS released, 27 Oct 2022",u:"https://www.lawfaremedia.org/article/department-defense-releases-unclassified-2022-national-defense-strategy"},{t:"2025 Interim National Defense Strategic Guidance, March 2025",u:"https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/Other/25-F-3084_Interim_National_Defense_Strategic_Guidance_March-2025.pdf"}]},
 
- {id:"nms", often:"The Chairman decides each even-numbered year.", oftenCite:"10 U.S.C. 153(b)", code:"NMS", name:"National Military Strategy", who:"Chairman", parent:"nds", kind:"def",
+ {id:"nms", cycle:2022, often:"The Chairman decides each even-numbered year.", oftenCite:"10 U.S.C. 153(b)", code:"NMS", name:"National Military Strategy", who:"Chairman", parent:"nds", kind:"def",
   author:"Chairman of the Joint Chiefs of Staff", forWhom:"Secretary of War. Senate and House Armed Services Committees.",
   basis:"10 U.S.C. 153(b).",
   timing:"Each even-numbered year the Chairman determines whether to prepare a new strategy or an update. Any strategy or update goes to Congress by 15 February of that year. A risk assessment goes every year by 15 February.",
@@ -282,7 +285,7 @@ const DOCS = [
   dues:[], recurs:{month:2,day:15,every:2,from:2018,label:"15 February, even years"},
   src:[{t:"10 U.S.C. 153",u:"https://www.law.cornell.edu/uscode/text/10/153"},{t:"National Military Strategy, list of editions",u:"https://en.wikipedia.org/wiki/National_Military_Strategy"},{t:"Strategy Without Noise, A 2022 Strategy for a 2026 World, Aug 2026",u:"https://strategywithoutnoise.substack.com/p/a-2022-strategy-for-a-2026-world"}]},
 
- {id:"jscp", code:"JSCP", name:"Joint Strategic Campaign Plan", who:"Chairman", parent:"nms", kind:"def",
+ {id:"jscp", cycle:2023, code:"JSCP", name:"Joint Strategic Campaign Plan", who:"Chairman", parent:"nms", kind:"def",
   author:"Chairman of the Joint Chiefs of Staff", forWhom:"Combatant commanders",
   basis:"10 U.S.C. 153(a). CJCSI 3100.01F, Joint Strategic Planning System, 29 Jan 2024.",
   timing:null,
@@ -355,7 +358,7 @@ const DOCS = [
   editions:[], dues:[],
   src:[{t:"CJCS Guide 3130",u:"https://www.jcs.mil/Portals/36/Documents/Library/Handbooks/CJCS%20Guide%203130.pdf"},{t:"CJCSI 3100.01F, Enclosure E, Global Force Management",u:"https://www.jcs.mil/Portals/36/Documents/Library/Instructions/CJCSI%203100.01F.pdf"}]},
 
- {id:"npr", code:"NPR", name:"Nuclear Posture Review", who:"Secretary of War", parent:"nds", kind:"def",
+ {id:"npr", cycle:2022, code:"NPR", name:"Nuclear Posture Review", who:"Secretary of War", parent:"nds", kind:"def",
   says:{q:"“This Nuclear Posture Review (NPR) describes United States nuclear strategy, policy, posture, and forces in support of the National Security Strategy (NSS) and National Defense Strategy (NDS).”", cite:"2022 NDS, NPR and MDR, PDF p. 37 (NPR p. 1)"},
   author:"Secretary of War", forWhom:null, basis:null, timing:null,
   current:"2022 Nuclear Posture Review. Classified version to Congress 28 Mar 2022. Unclassified 27 Oct 2022, in the same document as the 2022 NDS. The Department told the Senate Armed Services Committee on 3 Mar 2026 that it will not conduct a new one. A Department official told the House committee on 5 Mar 2026 that it is thinking about a nuclear strategy.",
@@ -363,7 +366,7 @@ const DOCS = [
   editions:[{d:"2018",label:"2018 NPR"},{d:"2022-03-28",label:"2022 NPR, classified, to Congress"},{d:"2022-10-27",label:"2022 NPR, unclassified"}], dues:[],
   src:[{t:"Fact Sheet: 2022 Nuclear Posture Review and Missile Defense Review",u:"https://media.defense.gov/2022/Mar/29/2002965339/-1/-1/1/FACT-SHEET-2022-NUCLEAR-POSTURE-REVIEW-AND-MISSILE-DEFENSE-REVIEW.PDF"},{t:"Air & Space Forces Magazine, no 2026 Nuclear Posture Review, Mar 2026",u:"https://www.airandspaceforces.com/no-2026-nuclear-posture-review-pentagon-policy-czar/"},{t:"Arms Control Today, April 2026",u:"https://www.armscontrol.org/act/2026-04/news/pentagon-review-assess-strategic-numbers"}]},
 
- {id:"mdr", code:"MDR", name:"Missile Defense Review", who:"Secretary of War", parent:"nds", kind:"def",
+ {id:"mdr", cycle:2022, code:"MDR", name:"Missile Defense Review", who:"Secretary of War", parent:"nds", kind:"def",
   says:{q:"“provides direction to the Department of Defense (DoD) and guidance to its interagency partners on U.S. missile defense strategy and policy”", cite:"2022 NDS, NPR and MDR, PDF p. 67 (MDR p. 1)"},
   author:"Secretary of War", forWhom:null,
   basis:"Guidance from the President and the Secretary, and a legislative requirement to assess missile defense policy and strategy (Department statement, 27 Oct 2022).",
@@ -417,7 +420,7 @@ const DOCS = [
   editions:[{d:"2026-05-04",label:"2026 strategy"}], dues:[],
   src:[{t:"White House, 2026 National Drug Control Strategy Released, 4 May 2026",u:"https://www.whitehouse.gov/releases/2026/05/2026-national-drug-control-strategy-released/"},{t:"NACo, ONDCP releases 2026 National Drug Control Strategy",u:"https://www.naco.org/news/ondcp-releases-2026-national-drug-control-strategy"}]},
 
- {id:"bio", often:"Reviewed every two years.", oftenCite:"6 U.S.C. 104", code:"Biodefense Strategy", name:"National Biodefense Strategy and Implementation Plan", who:"War, HHS, DHS, USDA", parent:null, kind:"other",
+ {id:"bio", cycle:2022, often:"Reviewed every two years.", oftenCite:"6 U.S.C. 104", code:"Biodefense Strategy", name:"National Biodefense Strategy and Implementation Plan", who:"War, HHS, DHS, USDA", parent:null, kind:"other",
   says:{q:"“a single coordinated effort to orchestrate the full range of activity that is carried out across the U.S. Government to protect the American people ... from biological threats”", cite:"National Biodefense Strategy and Implementation Plan, October 2022, PDF p. 5"},
   author:"Secretaries of War, Health and Human Services, Homeland Security and Agriculture, jointly", forWhom:null,
   basis:"6 U.S.C. 104.",
@@ -485,7 +488,7 @@ const DOCS = [
   editions:[], dues:[],
   src:[{t:"Executive Order 14186, 27 Jan 2025",u:"https://www.govinfo.gov/content/pkg/DCPD-202500190/html/DCPD-202500190.htm"},{t:"CRS Insight IN12544, The Golden Dome (Iron Dome) for America, 16 Apr 2025",u:"https://www.everycrsreport.com/reports/IN12544.html"}]},
 
- {id:"arctic", code:"Arctic Strategy", name:"Department of Defense Arctic Strategy, 2024", who:"Secretary", parent:"nds", kind:"def",
+ {id:"arctic", cycle:2024, code:"Arctic Strategy", name:"Department of Defense Arctic Strategy, 2024", who:"Secretary", parent:"nds", kind:"def",
   author:"Secretary of Defense", forWhom:null, basis:null, timing:null,
   current:"2024 Arctic Strategy. Released 22 Jul 2024.",
   says:{q:"“This strategy lays out the Department of Defense’s (DoD’s) approach to the Arctic as the region undergoes rapid geophysical and geopolitical change.”", cite:"2024 DoD Arctic Strategy, PDF p. 9"},
@@ -555,7 +558,7 @@ const DOCS = [
   editions:[{d:"2026-03-18",label:"2026 Annual Threat Assessment"}], dues:[],
   src:[{t:"ODNI news release 03-26, 18 Mar 2026",u:"https://www.odni.gov/12660/pr-03-26/"},{t:"2026 Annual Threat Assessment",u:"https://www.intelligence.senate.gov/wp-content/uploads/2026/03/ATA-2026-unclassified-16-Mar-FINAL.pdf"}]},
 
- {id:"nci", code:"CI Strategy", name:"National Counterintelligence Strategy", who:"NCSC", parent:"nss", kind:"other",
+ {id:"nci", cycle:2024, code:"CI Strategy", name:"National Counterintelligence Strategy", who:"NCSC", parent:"nss", kind:"other",
   author:"National Counterintelligence and Security Center", forWhom:null, basis:"50 U.S.C. 3383(e)(2). The President approves it before it takes effect, under 3383(f)(2).", timing:"Updated at least once every three years.",
   current:"2024 National Counterintelligence Strategy. Released 1 Aug 2024.",
   says:{q:"It aligns counterintelligence priorities “with broader strategic priorities set forth in the National Security Strategy.”", cite:"National Counterintelligence Strategy 2024, p. 2"},
@@ -588,7 +591,7 @@ const DOCS = [
   editions:[{d:"2026-03-02",label:"2026 Trade Policy Agenda"}], dues:[],
   src:[{t:"USTR, 2026 Trade Policy Agenda and 2025 Annual Report, 2 Mar 2026",u:"https://ustr.gov/about/policy-offices/press-office/press-releases/2026/march/ambassador-greer-announces-2026-trade-policy-agenda-and-2025-annual-report"},{t:"2026 Trade Policy Agenda and 2025 Annual Report",u:"https://www.ustr.gov/sites/default/files/files/Press/Releases/2026/2026%20Trade%20Policy%20Agenda%202025%20Annual%20Report.pdf"}]},
 
- {id:"illicit", code:"Illicit Finance Strategy", name:"National Strategy for Combating Terrorist and Other Illicit Financing", who:"Treasury", parent:null, kind:"other",
+ {id:"illicit", cycle:2024, code:"Illicit Finance Strategy", name:"National Strategy for Combating Terrorist and Other Illicit Financing", who:"Treasury", parent:null, kind:"other",
   author:"Department of the Treasury", forWhom:null, basis:"Sections 261 and 262 of the Countering America\u2019s Adversaries Through Sanctions Act, Public Law 115-44 (2017), as the 2024 strategy states.", timing:null,
   current:"2024 strategy. Issued 16 May 2024. Earlier editions: 2018, 2020, 2022.",
   says:{q:"“The 2024 Strategy sets forth four priorities and 15 associated supporting actions”", cite:"2024 Illicit Finance Strategy, PDF p. 12"},
@@ -604,7 +607,7 @@ const DOCS = [
   editions:[{d:"2020",label:"Force Design 2030"},{d:"2025-10",label:"Force Design Update"}], dues:[],
   src:[{t:"Marine Corps, Force Design Update, October 2025",u:"https://www.marines.mil/Portals/1/Docs/Force_Design_Update-October_2025.pdf"},{t:"Federal News Network, December 2025",u:"https://federalnewsnetwork.com/defense-main/2025/12/air-force-abandons-sweeping-reoptimization-as-army-marines-push-forward-with-transformation-efforts/"}]},
 
- {id:"nes", code:"Nuclear Employment Strategy", name:"Report on the Nuclear Employment Strategy of the United States", who:"President. Secretary reports.", parent:"npr", kind:"def",
+ {id:"nes", cycle:2024, code:"Nuclear Employment Strategy", name:"Report on the Nuclear Employment Strategy of the United States", who:"President. Secretary reports.", parent:"npr", kind:"def",
   says:{q:"“Guidance directly informs DoD’s development of nuclear employment options for consideration by the President in extreme circumstances”", cite:"Report on the Nuclear Employment Strategy, 2024, PDF p. 2"},
   author:"The President issues the employment guidance. The Secretary submits the report.", forWhom:"Congress",
   basis:"10 U.S.C. 491.",
@@ -614,7 +617,7 @@ const DOCS = [
   editions:[{d:"2020",label:"2020 report"},{d:"2024-11-15",label:"2024 report"}], dues:[],
   src:[{t:"10 U.S.C. 491",u:"https://www.law.cornell.edu/uscode/text/10/491"},{t:"Report on the Nuclear Employment Strategy of the United States, November 2024",u:"https://man.fas.org/eprint/employment-strategy.pdf"},{t:"Arms Control Today, December 2024",u:"https://www.armscontrol.org/index%2Ephp/node/14399"}]},
 
- {id:"gcp", code:"GCPs", name:"Global Campaign Plans", who:"Chairman", parent:"jscp", kind:"def",
+ {id:"gcp", cycle:2024, code:"GCPs", name:"Global Campaign Plans", who:"Chairman", parent:"jscp", kind:"def",
   says:{q:"“provide a global perspective and shared understanding of threats, hazards, opportunities, demand for forces, sustainment, risks, and trade-offs.”", cite:"CJCSI 3100.01F, PDF p. 29"},
   author:"Chairman of the Joint Chiefs of Staff. Tasked through the JSCP.", forWhom:"Combatant commanders",
   basis:"CJCSI 3100.01F, Joint Strategic Planning System, 29 Jan 2024. CJCSI 3141.01G, 24 Sep 2026.",
@@ -745,14 +748,14 @@ const DOCS = [
   editions:[{d:"2022-11",label:"2022 plan"},{d:"2026-09-30",label:"Fiscal Years 2026 to 2031"}], dues:[],
   src:[{t:"Department of War Manufacturing Technology Program Strategic Plan, Fiscal Years 2026 to 2031, 30 Sep 2026",u:"https://www.dodmantech.mil/Portals/107/2026%20Strategic%20Plan/DoW_ManTech_Strategy_FINAL_2026-10-01.pdf"},{t:"DoW ManTech, release of the 2026 to 2031 Strategic Plan, 2 Oct 2026",u:"https://www.dodmantech.mil/News/Article/4617696/dow-mantech-releases-20262031-strategic-plan/"},{t:"10 U.S.C. 4841",u:"https://www.law.cornell.edu/uscode/text/10/4841"}]},
 
- {id:"cuxs", code:"Counter-Unmanned Strategy", name:"Strategy for Countering Unmanned Systems", who:"Secretary of Defense", parent:null, kind:"def",
+ {id:"cuxs", cycle:2024, code:"Counter-Unmanned Strategy", name:"Strategy for Countering Unmanned Systems", who:"Secretary of Defense", parent:null, kind:"def",
   author:"Secretary of Defense", forWhom:null, basis:null, timing:null,
   current:"Signed 2 Dec 2024. Classified. An unclassified fact sheet was released 5 Dec 2024.",
   takes:[], hands:[], sessions:[],
   editions:[{d:"2024-12-02",label:"Strategy for Countering Unmanned Systems"}], dues:[],
   src:[{t:"Department of Defense, DoD Announces Strategy for Countering Unmanned Systems, 5 Dec 2024",u:"https://www.globalsecurity.org/military/library/news/2024/12/mil-241205-dod02.htm"},{t:"Fact Sheet: Department of Defense Strategy for Countering Unmanned Systems",u:"https://www.suasnews.com/wp-content/uploads/2024/12/FACT-SHEET-STRATEGY-FOR-COUNTERING-UNMANNED-SYSTEMS.pdf"}]},
 
- {id:"ndis", code:"Industrial Strategy", name:"National Defense Industrial Strategy", who:"Department of Defense", parent:"nds", kind:"def",
+ {id:"ndis", cycle:2023, code:"Industrial Strategy", name:"National Defense Industrial Strategy", who:"Department of Defense", parent:"nds", kind:"def",
   author:"Department of Defense. Foreword by the Deputy Secretary of Defense.", forWhom:null, basis:null, timing:null,
   current:"Cover dated 2023. Released 11 Jan 2024. Written under the 2022 National Defense Strategy. An implementation plan followed. No later edition found.",
   takes:["nds"], hands:[], sessions:[],
@@ -962,18 +965,18 @@ const DOCS = [
   author:"Congress. House and Senate Appropriations Committees, Subcommittees on Defense.", forWhom:null,
   basis:"U.S. Constitution, Article I, Section 9.",
   timing:"Each fiscal year. If the act is not finished by 1 October, a continuing resolution can carry funding for a time.",
-  current:"Fiscal year 2026 act: Public Law 119-75, division A, approved 3 Feb 2026. Fiscal year 2027: the first continuing resolution, Public Law 119-103, ran through 11 Dec 2026. The House passed H.R. 1520 on 9 Dec 2026 and the Senate passed it on 11 Dec 2026. It extends the continuing resolution through 19 Mar 2027. Signature not confirmed on 12 Dec 2026.",
+  current:"Fiscal year 2026 act: Public Law 119-75, division A, approved 3 Feb 2026. Fiscal year 2027: the first continuing resolution, Public Law 119-103, ran through 11 Dec 2026. The House passed H.R. 1520 on 9 Dec 2026 and the Senate passed it on 11 Dec 2026. It extends the continuing resolution through 19 Mar 2027. The President signed it on 12 Dec 2026.",
   says:{q:"“No money shall be drawn from the Treasury, but in Consequence of Appropriations”", cite:"U.S. Constitution, Article I, Section 9"},
   takes:["pb","upl"], hands:["inno"], sessions:[],
   editions:[{d:"2026-02-03",label:"FY2026 act, Public Law 119-75"}], dues:[],
-  src:[{t:"CRS IF10514, Defense Primer: Defense Appropriations Process, 11 Feb 2026",u:"https://crsreports.congress.gov/product/pdf/IF/IF10514"},{t:"Public Law 119-75, division A, Department of Defense Appropriations Act, 2026",u:"https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm"},{t:"Committee for a Responsible Federal Budget, Appropriations Watch: FY 2027, 3 Sep 2026",u:"https://www.crfb.org/blogs/appropriations-watch-fy-2027"},{t:"SpacePolicyOnline, Senate appropriators release defense bill, 17 Nov 2026",u:"https://spacepolicyonline.com/news/senate-appropriators-release-1-072-trillion-defense-bill/"},{t:"House Appropriations Committee, House passes H.R. 1520, 9 Dec 2026",u:"https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch"},{t:"H.R. 1520, House amendment as engrossed, 9 Dec 2026, govinfo",u:"https://www.govinfo.gov/app/details/BILLS-119hr1520eah"},{t:"Chair, Senate Appropriations Subcommittee on Military Construction and Veterans Affairs, release on Senate passage, 11 Dec 2026",u:"https://www.boozman.senate.gov/public/index.cfm/2026/12/boozman-authored-fy27-bill-funding-military-infrastructure-and-veterans-affairs-passes-senate"}]},
+  src:[{t:"White House, Congressional Bill H.R. 1520 Signed into Law, 12 Dec 2026",u:"https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"},{t:"CRS IF10514, Defense Primer: Defense Appropriations Process, 11 Feb 2026",u:"https://crsreports.congress.gov/product/pdf/IF/IF10514"},{t:"Public Law 119-75, division A, Department of Defense Appropriations Act, 2026",u:"https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm"},{t:"Committee for a Responsible Federal Budget, Appropriations Watch: FY 2027, 3 Sep 2026",u:"https://www.crfb.org/blogs/appropriations-watch-fy-2027"},{t:"SpacePolicyOnline, Senate appropriators release defense bill, 17 Nov 2026",u:"https://spacepolicyonline.com/news/senate-appropriators-release-1-072-trillion-defense-bill/"},{t:"House Appropriations Committee, House passes H.R. 1520, 9 Dec 2026",u:"https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch"},{t:"H.R. 1520, House amendment as engrossed, 9 Dec 2026, govinfo",u:"https://www.govinfo.gov/app/details/BILLS-119hr1520eah"},{t:"Chair, Senate Appropriations Subcommittee on Military Construction and Veterans Affairs, release on Senate passage, 11 Dec 2026",u:"https://www.boozman.senate.gov/public/index.cfm/2026/12/boozman-authored-fy27-bill-funding-military-infrastructure-and-veterans-affairs-passes-senate"}]},
  /* ---- NORAD. Shown when the command is NORTHCOM. cmd names the command a document belongs to. ---- */
  {id:"noragr", cmd:"NORTHCOM", often:"Reviewed at least every four years.", oftenCite:"NORAD, U.S., Canada strengthen NORAD agreement, 2006", code:"NORAD Agreement", name:"Agreement between the United States and Canada on the North American Aerospace Defense Command", who:"United States and Canada", parent:null, kind:"norad",
   author:"Governments of the United States and Canada", forWhom:"Commander, NORAD",
   basis:"A government-to-government agreement, first signed in 1958.",
   timing:"Renewed on a permanent basis in 2006. Subject to review at least every four years, or when either country asks.",
   current:"28 Apr 2006. NORAD listed it as current as of 7 Sep 2023.",
-  says:{t:"The 2006 renewal added a maritime warning mission to aerospace warning and aerospace control.", cite:"NORAD, NORAD Agreement fact sheet"},
+  says:{q:"The 2006 renewal added a maritime warning mission to aerospace warning and aerospace control.", cite:"NORAD, NORAD Agreement fact sheet"},
   takes:[], hands:["nortor"], sessions:["IS-13"],
   editions:[{d:"2006-04-28",label:"NORAD Agreement"}], dues:[],
   src:[{t:"NORAD Agreement, 28 Apr 2006",u:"https://www.norad.mil/Portals/29/Documents/History/NORAD%20Agreements/2006%20NORAD%20Agreement.pdf"},{t:"NORAD, NORAD Agreement fact sheet",u:"https://www.norad.mil/Newsroom/Fact-Sheets/Article-View/Article/578772/norad-agreement"},{t:"NORAD, U.S., Canada strengthen NORAD agreement",u:"https://www.norad.mil/Newsroom/Article/578134/us-canada-strengthen-norad-agreement"}]},
@@ -1727,7 +1730,7 @@ const ACTIONS=[
     {"b":"nds","k":"c","lab":"Contrasts","t":"“our allies and partners in the region itself. Our task is to support them in that effort”","cite":"2026 NDS, Middle East, p. 20","r":"“An American-led military coalition is preparing to deploy up to several hundred troops to the southern Gaza Strip within two months, following the signing of an agreement with Israel, its U.S. Army commander said Thursday.”","rc":"Stars and Stripes, 4 Dec 2026","no":"The strategy does not mention Gaza.","noc":"2026 NDS, full text"},
     {"b":"ps","k":"a","lab":"Guidance","t":"“USCENTCOM has laid the foundation for the ISF.” “We built life support and mission support areas for ISF troop contributions.”","cite":"CENTCOM posture statement, Senate Armed Services Committee, 14 May 2026, p. 12","no":"Written in May 2026. It does not say whether U.S. troops will enter Gaza.","noc":"CENTCOM posture statement, 14 May 2026"},
     {"b":"c_centcom","k":"a","lab":"Guidance","t":"“USCENTCOM continues to play a significant role in supporting the Comprehensive Plan to End the Conflict in Gaza through the Civil-Military Coordination Cell (CMCC) and enabling the International Security Force (ISF).” “The inaugural Commander of the ISF is Major General Jasper Jeffers, Commander of Special Operations Command-Central.”","cite":"CENTCOM posture statement, Senate Armed Services Committee, 14 May 2026, pp. 11 and 12. The posture statement calls the ISF the International Security Force."},
-    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill lets the Secretary keep the Civil-Military Coordination Center as “an implementation body for the Board of Peace.” One goal of its plan: “training an international stabilization force.”","cite":"S. 4784, sec. 925, reported 15 Jun 2026","no":"Not law. The House-passed bill, H.R. 8800, has no section on the Board of Peace or the ISF. It has a study of security on the Gaza and Egypt border (sec. 1254).","noc":"H.R. 8800, engrossed 22 Jul 2026. congress.gov status: passed House, received in the Senate 14 Sep 2026"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill lets the Secretary keep the Civil-Military Coordination Center as “an implementation body for the Board of Peace.” One goal of its plan: “training an international stabilization force.”","cite":"S. 4784, sec. 925, reported 15 Jun 2026","no":"Not law. The House-passed bill, H.R. 8800, has no section on the Board of Peace or the ISF. It has a study of security on the Gaza and Egypt border (sec. 1254). The negotiated text of 8 Dec 2026 keeps the center and the same goal as sec. 903.","noc":"H.R. 8800, engrossed 22 Jul 2026. congress.gov status: passed House, received in the Senate 14 Sep 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, sec. 903, pp. 987 to 989"},
     {"b":"ct","k":"a","lv":"inf","lab":"Guidance","t":"“We ended the war in Gaza, secured the release of all remaining hostages, and began the process of ensuring Gaza can no longer serve as a haven for terrorism and extremism by bringing security and prosperity to the region through the Board of Peace.”","cite":"2026 Counterterrorism Strategy, PDF p. 3","no":"The strategy does not mention the ISF.","noc":"2026 Counterterrorism Strategy, full text"}
   ],
   "hidden":[
@@ -1736,6 +1739,7 @@ const ACTIONS=[
   ],
   "dropped":"A House floor amendment of June 2026 would have barred funds for the Board of Peace and the ISF. It is not in the House-passed text.",
   "src":[
+    {"t":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026","u":"https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_text.pdf"},
     {"t":"S. 4784, text as reported, sec. 925","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
     {"t":"H.R. 8800, text as engrossed","u":"https://www.congress.gov/bill/119th-congress/house-bill/8800/text"},
     {"t":"CENTCOM posture statement, 14 May 2026","u":"https://www.centcom.mil/ABOUT-US/SASC-POSTURE-STATEMENT-2026/"},
@@ -1767,8 +1771,8 @@ const ACTIONS=[
   "ties":[
     {"b":"awc","k":"s","lab":"Source","t":"“Establish the pathway to the Autonomous Warfare Command, a 4-star functional combatant command that will lead the Joint Force in unmanned and autonomous warfare.”","cite":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
     {"b":"ucp","k":"a","lab":"Guidance","t":"The President, through the Secretary of Defense, shall “establish unified combatant commands and specified combatant commands to perform military missions” and “prescribe the force structure of those commands.”","cite":"10 U.S.C. 161(a). Law.","no":"Neither memorandum mentions the Unified Command Plan. The command would be expected in the next revision of the plan.","noc":"Project Agincourt memorandum, 30 Sep 2026, and the 30 Nov 2026 memorandum"},
-    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill would let the President, through the Secretary, “establish under section 161 of this title a unified combatant command for robotic and autonomous systems.”","cite":"S. 4784, sec. 917, reported 15 Jun 2026","no":"Not law. The House-passed bill has no similar provision. The Senate bill names it RASCOM, not AUTOWARCOM.","noc":"CRS IN12757, 18 Nov 2026","r":"DRPM-UxS will “collaborate directly with Congress to secure necessary legislation with a target establishment date of October 1, 2027.”","rc":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
-    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill’s acquisition authority covers “limited quantities” of equipment “for experimental, test and evaluation, rapid prototyping, and initial fielding purposes,” in contracts of no more than $20 million.","cite":"S. 4784, sec. 917(h). CRS IN12757 for the $20 million limit","r":"“Confer with Congress on proposed acquisition and service-like authorities. If legislation is not forthcoming, the SECWAR can delegate available authorities as necessary.”","rc":"Project Agincourt memorandum, 30 Nov 2026"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill would let the President, through the Secretary, “establish under section 161 of this title a unified combatant command for robotic and autonomous systems.”","cite":"S. 4784, sec. 917, reported 15 Jun 2026","no":"Not law. The House-passed bill has no similar provision. The Senate bill names it RASCOM. The negotiated text of 8 Dec 2026 names it the “United States Autonomous Warfare Command” (sec. 904(a)).","noc":"CRS IN12757, 18 Nov 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, sec. 904(a), p. 995","r":"DRPM-UxS will “collaborate directly with Congress to secure necessary legislation with a target establishment date of October 1, 2027.”","rc":"Project Agincourt memorandum, 30 Sep 2026, p. 1"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill’s acquisition authority covers “limited quantities” of equipment “for experimental, test and evaluation, rapid prototyping, and initial fielding purposes,” in contracts of no more than $20 million.","cite":"S. 4784, sec. 917(h). CRS IN12757 for the $20 million limit","r":"“Confer with Congress on proposed acquisition and service-like authorities. If legislation is not forthcoming, the SECWAR can delegate available authorities as necessary.”","rc":"Project Agincourt memorandum, 30 Nov 2026","no":"Not law. The negotiated text of 8 Dec 2026 drops the “limited quantities” authority and the $20 million limit. Its sec. 904(f) gives the commander acquisition authority, with transactions over $100,000,000 approved by the Under Secretary for Acquisition and Sustainment.","noc":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, sec. 904(f), pp. 1001 to 1006"},
     {"b":"nss","k":"a","lab":"Guidance","t":"“The huge gap, demonstrated in recent conflicts, between low-cost drones and missiles versus the expensive systems required to defend against them has laid bare our need to change and adapt.”","cite":"2025 NSS, p. 14","no":"The strategy does not mention an autonomous warfare command.","noc":"2025 NSS, full text"},
     {"b":"nds","k":"a","lab":"Guidance","t":"“adopting new advances in technology, like artificial intelligence (AI)”","cite":"2026 NDS, p. 5","no":"The AI line sits in the strategy’s call to reinvest in defense production. The strategy does not mention autonomous warfare or a new command.","noc":"2026 NDS, full text"},
     {"b":"a_svc","k":"a","lab":"Guidance","t":"The services are to submit “phased manning plans and proposals to establish or adapt military occupational specialties (MOSs), ratings, or equivalent career fields for unmanned and autonomous systems.”","cite":"Project Agincourt memorandum, 30 Sep 2026, attachment, para. 2","r":"“Direct Services on career fields and ratings for robotics.” Due 4 Dec 2026.","rc":"Project Agincourt memorandum, 30 Nov 2026"},
@@ -1787,6 +1791,7 @@ const ACTIONS=[
     {"b":"awc","t":"The Implementation Guidance to the Joint Force, due 4 Dec 2026, is not public.","cite":"Project Agincourt memorandum, 30 Nov 2026"}
   ],
   "src":[
+    {"t":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026","u":"https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_text.pdf"},
     {"t":"S. 4784, text as reported, sec. 917","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
     {"t":"Army announces Futures and Autonomous Systems Command, 2 Oct 2026","u":"https://www.army.mil/article/295913/army_announces_futures_and_autonomous_systems_command"},
     {"t":"Establishing the Pathway to U.S. Autonomous Warfare Command, memo, 3 Dec 2026","u":"https://media.defense.gov/2026/Dec/03/2004040318/-1/-1/1/ESTABLISHING-THE-PATHWAY-TO-U.S.-AUTONOMOUS-WARFARE-COMMAND.PDF"},
@@ -1859,7 +1864,7 @@ const ACTIONS=[
     {"b":"nds","k":"a","lab":"Guidance","t":"“prioritize efforts to develop President Trump’s Golden Dome for America, with a specific focus on options to cost-effectively defeat large missile barrages and other advanced aerial attacks”","cite":"2026 NDS, line of effort 1, p. 17"},
     {"b":"ps","k":"a","lab":"Guidance","t":"“as the supported combatant command for Golden Dome for America (GDA), USNORTHCOM drives the development of operational requirements”","cite":"NORTHCOM and NORAD posture statement, Senate Armed Services Committee, 19 Mar 2026, p. 3"},
     {"b":"c_northcom","k":"a","lab":"Guidance","t":"“USNORTHCOM activated Joint Task Force – Gold (JTF-G) in January 2026 to serve as the operational arm of USNORTHCOM’s integrated air and missile defense (IAMD) enterprise. JTF-G reports directly to USNORTHCOM and interacts closely with the GDA Program Management team”","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 11"},
-    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill holds back part of the research office’s travel funds “pending independent analysis of space-based missile defense capability,” and moves Golden Dome reporting to its program manager.","cite":"S. 4784, secs. 1533 and 1534, reported 15 Jun 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
+    {"b":"ndaa","k":"a","lab":"Guidance","t":"The Senate bill holds back part of the research office’s travel funds “pending independent analysis of space-based missile defense capability,” and moves Golden Dome reporting to its program manager.","cite":"S. 4784, secs. 1533 and 1534, reported 15 Jun 2026","no":"Not law. The negotiated text of 8 Dec 2026 lists no section on these travel funds in its table of contents. Its sec. 1656 calls for an independent life-cycle cost estimate of the space-based interceptor program.","noc":"congress.gov status, 7 Dec 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, table of contents and sec. 1656, p. 1570"},
     {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"With each budget until full operational capability, “the Secretary shall submit to the congressional defense committees a report on the development and deployment of such architecture.”","cite":"FY2026 NDAA, P.L. 119-60, sec. 1652(a)(1). Law."},
     {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"Congress appropriated $24.4 billion for integrated air and missile defense, available until 30 Sep 2029. The largest lines are “$7,200,000,000 for the development, procurement, and integration of military space-based sensors” and “$5,600,000,000 for development of space-based and boost phase intercept capabilities.”","cite":"P.L. 119-21, sec. 20003(a) and (b), 139 Stat. 115. Law.","no":"The act does not use the name Golden Dome. Neither annual act for FY 2025 or FY 2026 uses it.","noc":"P.L. 119-21, P.L. 119-75 and P.L. 119-4, full text, 8 Dec 2026","r":"The Department’s financial report lists “Golden Dome for America” among the FY 2025 mandatory appropriations and a “$21.1 billion increase in Unobligated Prior Year Budget Authority.”","rc":"FY 2026 Agency Financial Report, PDF pp. 10 and 28"},
     {"b":"nssts","k":"a","lv":"inf","lab":"Guidance","t":"“Deploying and maintaining a next-generation missile defense shield as directed under the Golden Dome for America initiative”","cite":"2026 National Security S&T Strategy, p. 5"},
@@ -1872,6 +1877,7 @@ const ACTIONS=[
   ],
   "dropped":"The CBO cost estimate is reported in the article. It is not a block on the chart and was not read in the source.",
   "src":[
+    {"t":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026","u":"https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_text.pdf"},
     {"t":"Executive Order 14186, govinfo.gov","u":"https://www.govinfo.gov/content/pkg/DCPD-202500190/html/DCPD-202500190.htm"},
     {"t":"S. 4784, text as reported, secs. 1533 and 1534","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
     {"t":"FY2026 NDAA, S. 1071 (P.L. 119-60), sec. 1652","u":"https://www.congress.gov/bill/119th-congress/senate-bill/1071/text"},
@@ -1906,8 +1912,8 @@ const ACTIONS=[
     {"b":"nspm","k":"s","lv":"auth","lab":"Source","t":"Federal lands are transferred so military activities “occur on a military installation under the jurisdiction of the Department of Defense,” with “the designation of such Federal lands as National Defense Areas by the Secretary of Defense.”","cite":"NSPM-4, 11 Apr 2025, sec. 1(a)(ii)"},
     {"b":"law","k":"a","lv":"auth","lab":"Guidance","t":"NSPM-4 rests the mission on 10 U.S.C. 2672 and “the longstanding authority of a military installation commander to exclude persons from a military installation,” citing 50 U.S.C. 797 and 18 U.S.C. 1382.","cite":"NSPM-4, 11 Apr 2025, sec. 1(c)"},
     {"b":"law","k":"c","lv":"auth","lab":"Contrasts","t":"“The Secretary of Defense shall prescribe such regulations as may be necessary to ensure that any activity (including the provision of any equipment or facility or the assignment or detail of any personnel) under this chapter does not include or permit direct participation by a member of the Army, Navy, Air Force, or Marine Corps in a search, seizure, arrest, or other similar activity unless participation in such activity by such member is otherwise authorized by law.”","cite":"10 U.S.C. 275. “This chapter” is chapter 15, military support for civilian law enforcement. NSPM-4 rests the NDAs on installation authority instead (sec. 1(c)).","r":"Troops in the NDAs are “temporarily detaining trespassers until they are transferred to the appropriate law enforcement authorities.”","rc":"af.mil, 6 Feb 2026","no":"The NORTHCOM posture statement: “military personnel do not participate directly in civilian law enforcement activities inside or outside the NDAs.”","noc":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 14"},
-    {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"The Senate bill would make the border mission a named operation “to provide unified identification, planning, budgeting, oversight, and reporting.”","cite":"S. 4784, sec. 1036, reported 15 Jun 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
-    {"b":"ndaa","k":"c","lv":"approp","lab":"Contrasts","t":"“None of the funds authorized to be appropriated by this Act or otherwise made available for fiscal year 2027 may be obligated or expended for Department of Defense support to the Department of Homeland Security until” DHS reimburses support provided since 1 Oct 2025.","cite":"S. 4784, sec. 1005, reported 15 Jun 2026","r":"The joint task force exists “to provide Department of War support to the Department of Homeland Security.” GAO: “Of the $2.64 billion DOD obligated, DOD reported $305 million is eligible for reimbursement by DHS.”","rc":"af.mil, 6 Feb 2026. GAO-26-108437, July 2026","no":"Not law.","noc":"congress.gov status, 7 Dec 2026"},
+    {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"The Senate bill would make the border mission a named operation “to provide unified identification, planning, budgeting, oversight, and reporting.”","cite":"S. 4784, sec. 1036, reported 15 Jun 2026","no":"Not law. The negotiated text of 8 Dec 2026 lists no section naming a border operation in its table of contents.","noc":"congress.gov status, 7 Dec 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, table of contents"},
+    {"b":"ndaa","k":"c","lv":"approp","lab":"Contrasts","t":"“None of the funds authorized to be appropriated by this Act or otherwise made available for fiscal year 2027 may be obligated or expended for Department of Defense support to the Department of Homeland Security until” DHS reimburses support provided since 1 Oct 2025.","cite":"S. 4784, sec. 1005, reported 15 Jun 2026","r":"The joint task force exists “to provide Department of War support to the Department of Homeland Security.” GAO: “Of the $2.64 billion DOD obligated, DOD reported $305 million is eligible for reimbursement by DHS.”","rc":"af.mil, 6 Feb 2026. GAO-26-108437, July 2026","no":"Not law. In the negotiated text of 8 Dec 2026, sec. 1005 is about audits. Its table of contents lists no section on reimbursement by Homeland Security.","noc":"congress.gov status, 7 Dec 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, table of contents"},
     {"b":"nss","k":"a","lv":"inf","lab":"Guidance","t":"“We want full control over our borders, over our immigration system, and over transportation networks through which people come into our country”","cite":"2025 NSS, p. 3"},
     {"b":"nds","k":"a","lv":"inf","lab":"Guidance","t":"“Secure Our Borders. Border security is national security. DoW will therefore prioritize efforts to seal our borders, repel forms of invasion, and deport illegal aliens in coordination with the Department of Homeland Security (DHS).”","cite":"2026 NDS, line of effort 1, p. 16"},
     {"b":"ps","k":"a","lv":"exec","lab":"Guidance","t":"“USNORTHCOM is tasked with operational control and security of the NDAs.” Personnel “do not participate directly in civilian law enforcement activities inside or outside the NDAs” but may “temporarily detain trespassers until they can be transferred to law enforcement.”","cite":"NORTHCOM and NORAD posture statement, 19 Mar 2026, p. 14"},
@@ -1930,6 +1936,7 @@ const ACTIONS=[
   ],
   "dropped":"",
   "src":[
+    {"t":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026","u":"https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_text.pdf"},
     {"t":"NSPM-4, whitehouse.gov","u":"https://www.whitehouse.gov/presidential-actions/2025/04/military-mission-for-sealing-the-southern-border-of-the-united-states-and-repelling-invasions/"},
     {"t":"10 U.S.C. 275","u":"https://www.law.cornell.edu/uscode/text/10/275"},
     {"t":"S. 4784, text as reported, secs. 1005 and 1036","u":"https://www.congress.gov/bill/119th-congress/senate-bill/4784/text"},
@@ -1966,12 +1973,12 @@ const ACTIONS=[
   ],
   "ties":[
     {"b":"pres","k":"s","lv":"auth","lab":"Source","t":"The President's post of 7 Dec 2026 ties moving troops from Asia, Europe and Africa to a shutdown.","cite":"ABC News, 7 Dec 2026"},
-    {"b":"approp","k":"s","lv":"approp","lab":"Source","t":"Funding for fiscal year 2027 runs until “December 11, 2026.”","cite":"P.L. 119-103, Continuing Appropriations Act, 2027, sec. 106(3), 140 Stat. 989. Law.","r":"“Due to the shutdown of the U.S. Government and insufficient funding for the Joint Force, the Department is obligated to take corrective action”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"},
+    {"b":"approp","k":"s","lv":"approp","lab":"Source","t":"The first continuing resolution funded fiscal year 2027 until “December 11, 2026.”","cite":"P.L. 119-103, Continuing Appropriations Act, 2027, sec. 106(3), 140 Stat. 989. Law.","r":"“Due to the shutdown of the U.S. Government and insufficient funding for the Joint Force, the Department is obligated to take corrective action”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026","no":"H.R. 1520, signed 12 Dec 2026, moves that date to 19 Mar 2027.","noc":"H.R. 1520, sec. 101, House amendment as engrossed, 9 Dec 2026. White House, Congressional Bill H.R. 1520 Signed into Law, 12 Dec 2026"},
     {"b":"nss","k":"a","lv":"inf","lab":"Guidance","t":"“Enabling Europe to stand on its own feet and operate as a group of aligned sovereign nations, including by taking primary responsibility for its own defense”","cite":"2025 NSS, p. 27"},
     {"b":"nds","k":"a","lv":"inf","lab":"Guidance","t":"“Our NATO allies are therefore strongly positioned to take primary responsibility for Europe’s conventional defense, with critical but more limited U.S. support. This includes taking the lead in supporting Ukraine’s defense.”","cite":"2026 NDS, p. 11"},
     {"b":"law","k":"a","lv":"approp","lab":"Guidance","t":"An officer may not “involve either government in a contract or obligation for the payment of money before an appropriation is made unless authorized by law.”","cite":"31 U.S.C. 1341(a)(1)(B). Law."},
     {"b":"ndaa","k":"a","lv":"auth","lab":"Guidance","t":"The FY 2026 NDAA authorizes the Ukraine Security Assistance Initiative “For fiscal year 2027, $400,000,000” and extends it to 31 Dec 2029.","cite":"P.L. 119-60, sec. 1243, 139 Stat. 1102. Law.","r":"The Department’s financial report notes “the conclusion of funding support for the Ukraine Security Assistance Initiative (USAI) in FY 2025.”","rc":"FY 2026 Agency Financial Report, PDF p. 28","no":"The FY 2026 appropriations act does not name USAI.","noc":"P.L. 119-75, full text, read 8 Dec 2026"},
-    {"b":"ndaa","k":"c","lv":"auth","lab":"Contrasts","t":"Until the EUCOM commander and the Secretary each certify, and 60 days pass, no funds “may be obligated or expended” “to reduce the total number of members of the Armed Forces permanently stationed in or deployed to the area of responsibility of the United States European Command below 76,000 for longer than a 45-day period.”","cite":"P.L. 119-60, sec. 1249(a)(1), 139 Stat. 1108. Law.","r":"The fifth option “would call for the withdrawal of thousands of U.S. troops from NATO countries,” a Pentagon official said.","rc":"ABC News, 7 Dec 2026","no":"The limit covers fiscal year 2026 funds. S. 4784 sec. 1222 would set the same limit for 2027. Not law. The number of troops in the fifth option is not public.","noc":"P.L. 119-60, sec. 1249(a). S. 4784, sec. 1222(a), reported 15 Jun 2026"},
+    {"b":"ndaa","k":"c","lv":"auth","lab":"Contrasts","t":"Until the EUCOM commander and the Secretary each certify, and 60 days pass, no funds “may be obligated or expended” “to reduce the total number of members of the Armed Forces permanently stationed in or deployed to the area of responsibility of the United States European Command below 76,000 for longer than a 45-day period.”","cite":"P.L. 119-60, sec. 1249(a)(1), 139 Stat. 1108. Law.","r":"The fifth option “would call for the withdrawal of thousands of U.S. troops from NATO countries,” a Pentagon official said.","rc":"ABC News, 7 Dec 2026","no":"The limit covers fiscal year 2026 funds. S. 4784 sec. 1222 would set the same limit for 2027. The negotiated text of 8 Dec 2026 keeps it as sec. 1222, for fiscal year 2027 funds. Not law. The number of troops in the fifth option is not public.","noc":"P.L. 119-60, sec. 1249(a). S. 4784, sec. 1222(a), reported 15 Jun 2026. Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026, sec. 1222, p. 1271"},
     {"b":"d_war","k":"a","lv":"exec","lab":"Guidance","t":"The Europe review “will involve consultations with the U.S. Congress and with our allies.”","cite":"War Department news release, 18 Jun 2026, reposted on jbsa.mil 22 Jun 2026","r":"EUCOM “will begin redeployment of U.S. forces as identified in the fifth option provided by U.S. European Command on September 18, 2026, in support of the Department's Review of U.S. Force Posture and Basing in Europe.”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"},
     {"b":"ndsup","k":"a","lv":"exec","lab":"Guidance","t":"The Department is “undertaking a formal six-month review of U.S. force posture and basing in Europe.” Its options “draw heavily on DoW-internal analysis led by U.S. European Command.”","cite":"Update on Implementation of the 2026 NDS, p. 9"},
     {"b":"c_eucom","k":"a","lv":"exec","lab":"Guidance","t":"“USEUCOM coordinates and executes U.S. security assistance to Ukraine alongside our NATO Allies.”","cite":"EUCOM posture statement, House Armed Services Committee, 18 Mar 2026, p. 19","r":"“U.S. European Command and all other Department of War components will suspend all activities in support of Ukraine”","rc":"Draft memo, quoted by ABC News, 7 Dec 2026"}
@@ -1980,6 +1987,8 @@ const ACTIONS=[
     {"b":"c_eucom","t":"The draft memo, EUCOM's fifth option of 18 Sep 2026, and the review's findings are not public.","cite":""}
   ],
   "src":[
+    {"t":"White House, Congressional Bill H.R. 1520 Signed into Law, 12 Dec 2026","u":"https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"},
+    {"t":"Senate Armed Services Committee, negotiated FY2027 NDAA text, 8 Dec 2026","u":"https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_text.pdf"},
     {"t":"ABC News, 7 Dec 2026","u":"https://abcnews.com/Politics/trump-threatens-removal-us-troops-world-government-shuts/story?id=138726761"},
     {"t":"P.L. 119-103, Continuing Appropriations and Extensions Act, 2027, govinfo","u":"https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"},
     {"t":"31 U.S.C. 1341","u":"https://www.law.cornell.edu/uscode/text/31/1341"},
@@ -1997,15 +2006,14 @@ const ACTIONS=[
 }
 ];
 
-</script>
-<script>
-"use strict";
-const $=s=>document.querySelector(s), esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NS="http://www.w3.org/2000/svg",mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const BY={};DOCS.forEach(d=>BY[d.id]=d);
-const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=g.docs;g.docs.forEach(x=>{if(x.full&&!BY[x.full.id]){x.full._svc=g.s;x.full._u=x.u;x.full._when=x.when;BY[x.full.id]=x.full}})});
-/* PREVIEW ONLY, 7 Dec 2026. These facts are not in data.js or the ledger yet. Move them there when Chad approves. */
+/* Chairman of the Joint Chiefs, approved summaries, Congress organized, the force design path and the NSPM taskings.
+ Written 7 to 10 Dec 2026 as inline blocks in shell6.html, moved here 13 Dec 2026 with no change to any fact.
+ Ledger: Facts rows a_js|ADV, JCS, CMD, JS; ucp, dpg, jscp, ccp, ps|SUM; the ~asc and ~defcomm notes; c_*|JUR and |UP; senate, house, crs, gao, cbo|UP and DUTY;
+ fd>pom, ati>pb, nds>mcfd|NOTE; affd, objf|LINK; nspm|CUR and nspm~*|N2 to N8; cyber~ and space~ rows. Links rows for every address. */
 (function(){
+  const W=typeof window!=="undefined"?window:globalThis,BY={};DOCS.forEach(d=>BY[d.id]=d);
+  /* the service documents live inside Service Strategies, as the shell registers them */
+  (BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>g.docs.forEach(x=>{if(x.full&&!BY[x.full.id])BY[x.full.id]=x.full}));
   const j=BY.a_js;
   if(j){j.code="Chairman, JCS";j.name="Chairman of the Joint Chiefs of Staff";j.kl="War Department";
     j.docs=["nms","jscp","cra","jwc","jfrp","cpr"];
@@ -2044,7 +2052,7 @@ const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=
    {id:"c_hfac",code:"House Foreign Affairs",name:"House Committee on Foreign Affairs",_u:"https://foreignaffairs.house.gov/",docs:[],named:[],
     extra:[["Jurisdiction","Relations of the United States with foreign nations generally.","House Rule X, clause 1(i)"]],src:[{t:"Rules of the House of Representatives, Rule X, House Manual, 119th Congress",u:HR}]}];
   CM.forEach(c=>{c.kind="cong";c.org=true;c.up="law";c.kl="Committee of Congress";c._ul="Committee website";c.nl="Documents received";c.takes=[];c.hands=[];c.editions=[];BY[c.id]=c;DOCS.push(c)});
-  window.COMM=CM.map(c=>c.id);
+  W.COMM=CM.map(c=>c.id);
   /* Congress setting. Read 10 Dec 2026 in the built-in browser: U.S. Constitution Art. I sec. 1, Senate Rule XXV (Senate Manual, 118th Congress), House Rule X (House Manual, 119th Congress), S. Res. 400 (intelligence.senate.gov), 2 U.S.C. 166, 601, 602, 31 U.S.C. 702, 717, 1105, 50 U.S.C. 3043a, 3043b, 6 U.S.C. 347, 19 U.S.C. 2213 (law.cornell.edu), gao.gov/about. */
   const CU=p=>"https://www.law.cornell.edu/uscode/text/"+p,S400="https://www.intelligence.senate.gov/about-the-committee/s-res-400/",ART1="https://www.law.cornell.edu/constitution/articlei";
   const sRule={t:"Standing Rules of the Senate, Rule XXV, Senate Manual, 118th Congress",u:SR},hRule={t:"Rules of the House of Representatives, Rule X, House Manual, 119th Congress",u:HR};
@@ -2086,9 +2094,9 @@ const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=
     serves:[["c_sbud","CBO’s primary duty is to inform the Budget Committees. The committee reviews CBO’s work.","2 U.S.C. 602(a). Senate Rule XXV, 1(e)(2)(D)"],["c_hbud","CBO’s primary duty is to inform the Budget Committees. The committee reviews CBO’s work.","2 U.S.C. 602(a). House Rule X, clause 4(b)(1)"]],
     src:[{t:"2 U.S.C. 601, Establishment",u:CU("2/601")},{t:"2 U.S.C. 602, Duties and functions",u:CU("2/602")},{t:"CBO, Introduction to CBO",u:"https://www.cbo.gov/about/overview"},sRule,hRule]}];
   CH.forEach(c=>{c.kind="cong";c.org=true;c.up="law";c.takes=[];c.hands=[];c.editions=[];c.extra=c.extra||[];BY[c.id]=c;DOCS.push(c)});
-  window.CHAMB=CH.map(c=>c.id);
-  window.CONG=["c_sasc","c_sapp","c_sfrc","c_ssci","c_hsgac","c_sbud","c_hasc","c_happ","c_hfac","c_hpsci","c_hhsc","c_hbud"];
-  window.CONGDOCS=["nss","pb","drug","trade","qhsr"];
+  W.CHAMB=CH.map(c=>c.id);
+  W.CONG=["c_sasc","c_sapp","c_sfrc","c_ssci","c_hsgac","c_sbud","c_hasc","c_happ","c_hfac","c_hpsci","c_hhsc","c_hbud"];
+  W.CONGDOCS=["nss","pb","drug","trade","qhsr"];
   const LN=(a,b,t,cite)=>{LINKNOTES[a+">"+b]={t,cite}};
   LN("law","senate","Congress consists of a Senate and House of Representatives.","U.S. Constitution, Article I, section 1");
   LN("law","house","Congress consists of a Senate and House of Representatives.","U.S. Constitution, Article I, section 1");
@@ -2115,7 +2123,7 @@ const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=
   if(BY.affd)BY.affd.link="The announcement of 10 Nov 2026 names no higher strategy. It says the design builds on One Force Design 2024.";
   if(BY.objf)BY.objf.link="The announcement of 15 Apr 2026 names no higher strategy. It says the Objective Force is shaped by the Future Operating Environment.";
   const FDC={ati:"Army Transformation",svc:"Navy Fighting Instructions",mcfd:"Marine Corps Force Design",affd:"Air Force Force Design",objf:"Space Force Objective Force"};FD.forEach(k=>{if(BY[k])BY[k].code=FDC[k]});
-  window.FDIDS=FD;
+  W.FDIDS=FD;
   const T=[
    ["d_treas","NSPM-2 directs the Secretary of the Treasury to impose and enforce sanctions on those who violate sanctions on Iran.","NSPM-2, 4 Feb 2025, sec. 2(a)"],
    ["d_state","NSPM-2 directs the Secretary of State to cut sanctions waivers and drive Iran’s oil exports to zero.","NSPM-2, 4 Feb 2025, sec. 2(b)"],
@@ -2151,6 +2159,15 @@ const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=
   if(BY.nspm)BY.nspm.current="The chart ties eleven public memoranda to the departments and agencies they task. None names a strategy on this chart.";
   T.forEach(r=>{const d=BY[r[0]];if(d)(d.named=d.named||[]).push(["nspm",r[1],r[2]])});
 })();
+
+</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NS="http://www.w3.org/2000/svg",mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const BY={};DOCS.forEach(d=>BY[d.id]=d);
+const SVCDOCS={};(BY.svcstrat&&BY.svcstrat.groups||[]).forEach(g=>{SVCDOCS[g.s]=g.docs;g.docs.forEach(x=>{if(x.full&&!BY[x.full.id]){x.full._svc=g.s;x.full._u=x.u;x.full._when=x.when;BY[x.full.id]=x.full}})});
+/* The Chairman, summaries, Congress, force design and NSPM blocks live in data.js since 13 Dec 2026. */
 /* ACTIONS and UN2803 live in data.js since 8 Dec 2026. Registered here. */
 BY[UN2803.id]=UN2803;if(/(^|[#&])x=x_/.test(location.hash))DOCS.push(UN2803);
 ACTIONS.forEach(a=>{BY[a.id]=a});
@@ -2171,7 +2188,7 @@ function addActions(g){
   g.N.push({id:a.id,col:0,ord:0});a.ties.forEach(t=>{if(ids.has(t.b))g.L.push({a:a.id,b:t.b,thin:false,tie:t.k})});g.acts=true;
 }
 function litOf(a,ids){const m={};a.ties.forEach(t=>{if(!ids.has(t.b))return;m[t.b]=(m[t.b]==="r"||t.k==="c")?"r":"g"});return m}
-function noteLab(t){return /^(Not law|The revised plan is not public|Findings are due|The NORTHCOM posture statement:|The (executive )?order calls|The NDS update lists|The limit covers)/.test(t.no||"")?"Note":"Silent on"}
+function noteLab(t){return /^(Not law|H\.R\. 1520|The revised plan is not public|Findings are due|The NORTHCOM posture statement:|The (executive )?order calls|The NDS update lists|The limit covers)/.test(t.no||"")?"Note":"Silent on"}
 function tieHTML(t,noHead){return `<div class="tie"><div class="tk t${t.k}">${noHead?"":LV[lvOf(t)]+" \u00b7 "}${KL[t.k]}</div><p><span class="lab">${t.lab}:</span> ${esc(t.t)}<cite>${esc(t.cite)}</cite></p>${t.r?`<p><span class="lab">Reported:</span> ${esc(t.r)}<cite>${esc(t.rc)}</cite></p>`:""}${t.no?`<p><span class="lab">${noteLab(t)}:</span> ${esc(t.no)}<cite>${esc(t.noc||"")}</cite></p>`:""}</div>`}
 /* strategic plans and agency strategies that are text in the data become blocks here */
 const first=t=>String(t).split(/\.\s/)[0];
@@ -2223,7 +2240,7 @@ const WARG=["a_svc","a_4e","a_ccmd","a_js"];
 function warMembers(g){const all=kids("d_war");
   if(g==="a_js")return[];
   if(g==="a_4e")return all.filter(d=>d.sub==="a_4e"||(!d.sub&&!d.hdr&&d.id!=="a_js"));
-  let L=all.filter(d=>d.sub===g);if(g==="a_ccmd"&&S.cmd)L=L.filter(d=>d.setcmd===S.cmd);return L}
+  let L=all.filter(d=>d.sub===g);if(g==="a_ccmd"&&S.cmd){const T=new Set(S.act&&BY[S.act]?BY[S.act].ties.map(t=>t.b):[]);L=L.filter(d=>d.setcmd===S.cmd||T.has(d.id))}return L}
 function orgDocs(d){const out=[];(d.docs||[]).forEach(x=>{if(x!=="svcstrat"&&BY[x])out.push(x)});
   (SVCDOCS[d.id]||[]).forEach(x=>{if(x.full)out.push(x.full.id)});
   if(BY["plan_"+d.id])out.push("plan_"+d.id);if(BY["own_"+d.id])out.push("own_"+d.id);
@@ -2319,8 +2336,8 @@ function draw(first){
     if(fresh){g=mk("g",{class:"nd gone","data-id":n.id,tabindex:"0",role:"button","aria-label":d.name});
       g.innerHTML=`<rect class="hit" x="-6" y="-6" fill="transparent"/><rect class="glow" x="-6" y="-6" rx="6"/><rect class="ring" x="-4" y="-4" rx="4"/><rect class="bar" width="${BW}" rx="1.5"/><text class="c" x="${BW+7}"></text><text class="d" x="${BW+7}"></text>`;
       g.style.transform=`translate(${p.x}px,${p.y}px)`;nd.appendChild(g);EL[n.id]=g}
-    const lt=lastTxt(d),cy=p.h/2,c=g.querySelector(".c"),dd=g.querySelector("text.d"),two=lt&&p.h>=24||lt&&G.GAP>=20;
-    g.querySelector(".bar").setAttribute("height",p.h);g.querySelector(".bar").setAttribute("fill",col(d));
+    const lt0=lastTxt(d),lt=S.legacy&&d.cycle&&!/\d{4}/.test(String(lt0))?(lt0?lt0+" · ":"")+d.cycle:lt0,cy=p.h/2,c=g.querySelector(".c"),dd=g.querySelector("text.d"),two=lt&&p.h>=24||lt&&G.GAP>=20;
+    g.classList.toggle("legacy",!!(S.legacy&&d.cycle));g.querySelector(".bar").setAttribute("height",p.h);g.querySelector(".bar").setAttribute("fill",col(d));
     const gw=g.querySelector(".glow");if(gw){gw.setAttribute("x",-5);gw.setAttribute("y",-5);gw.setAttribute("height",p.h+10)}
     const r=g.querySelector(".ring");r.setAttribute("width",BW+8);r.setAttribute("height",p.h+8);
     const hit=g.querySelector(".hit");hit.setAttribute("width",G.DX-34);hit.setAttribute("height",Math.max(p.h,26)+12);
@@ -2330,9 +2347,9 @@ function draw(first){
     requestAnimationFrame(()=>{g.style.transform=`translate(${p.x}px,${p.y}px)`;g.classList.remove("gone");
       try{if(c.getComputedTextLength()>G.DX-34){c.setAttribute("textLength",G.DX-34);c.setAttribute("lengthAdjust","spacingAndGlyphs")}const gw=g.querySelector(".glow");if(gw){const tw=Math.max(c.getComputedTextLength(),dd.textContent?dd.getComputedTextLength():0);gw.setAttribute("width",Math.min(G.DX-20,BW+7+tw+10))}}catch(e){}})});
   const used=[...new Set(G.N.map(n=>BY[n.id].kind))];
-  $("#key").innerHTML=used.map(k=>`<span><i style="background:var(--${k})"></i>${KIND[k]}</span>`).join("")+(G.acts?`<span><b class="rk" style="background:var(--gold)"></b>Applies</span><span><b class="rk" style="background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 8px)"></b>Sourced from</span><span><b class="rk" style="background:var(--conf)"></b>Conflicts with</span>`:"");
+  $("#key").innerHTML=used.map(k=>`<span><i style="background:var(--${k})"></i>${KIND[k]}</span>`).join("")+(G.acts?`<span><b class="rk" style="background:var(--gold)"></b>Applies</span><span><b class="rk" style="background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 8px)"></b>Sourced from</span><span><b class="rk" style="background:var(--conf)"></b>Conflicts with</span>`:"")+(G.N.some(n=>BY[n.id].cycle)?`<button class="lgc" id="lgc" aria-pressed="${!!S.legacy}" title="Mark documents from before 2025 that are still in force">${S.legacy?'<i class="lgi"></i>':""}Prior cycle</button>`:"");
   const cr=$("#crumb");if(G.traced){cr.style.display="block";cr.textContent="← Show all"}else if(S.view==="O"&&S.scope==="A"&&S.focus){cr.style.display="block";cr.textContent="← All departments"}else cr.style.display="none";
-  writeHash();fit();setTimeout(paint,first?30:260);
+  writeHash();fit();setTimeout(paint,first?30:260);actVis();
 }
 function lineage(id){const out=new Set([id]),f={},b={};
   G.L.concat(G.R).forEach(l=>{(f[l.a]=f[l.a]||[]).push(l.b);(b[l.b]=b[l.b]||[]).push(l.a)});
@@ -2370,7 +2387,7 @@ function tipHTML(id){const d=BY[id];if(!d)return"";{const A=S.act&&BY[S.act];if(
   if(org){const ld=LEAD[d.id],up=d.up&&LINKNOTES[d.up+">"+d.id];
     if(d.role)s+=`<p>${esc(d.role)}</p>`;else if(up&&up.t&&up.t!=="A "+d.desig+".")s+=`<p>${esc(up.t)}</p>`;
     if(ld&&ld[0])s+=`<p class="m">Led by: ${esc(ld[0])}</p>`;if(d.est)s+=`<p class="m">Established ${d.est}</p>`}
-  else{const q=d.says&&d.says.q;if(q)s+=`<p>${esc(q.length>180?q.slice(0,177).replace(/\s+\S*$/,"")+"…":q)}</p>`;if(d.current)s+=`<p class="m">Published: ${esc(d.current)}</p>`}
+  else{const q=d.says&&(d.says.q||d.says.t);if(q)s+=`<p>${esc(q.length>180?q.slice(0,177).replace(/\s+\S*$/,"")+"…":q)}</p>`;if(d.current)s+=`<p class="m">Published: ${esc(d.current)}</p>`}
   return s}
 (function(){const tip=$("#tip");let cur=null;
   const place=e=>{const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-12;tip.style.left=x+"px";tip.style.top=y+"px"};
@@ -2437,7 +2454,7 @@ function actCard(d){const el=$("#card");
   el.innerHTML=`<div class="grab" aria-hidden="true"></div><div class="cbar"><button class="csh" id="csh" data-act="${d.id}">Action sheet</button><button class="x" id="cx" aria-label="Close the card">Close</button></div><div class="k"><i style="background:var(--act)"></i>Action</div><h2>${esc(d.name)}</h2>`
    +`<p class="sum"><span class="lab">Reported:</span> ${esc(d.rep.q)}<cite>${esc(d.rep.cite)}</cite></p>`
    +`<dl class="facts"><dt>Date</dt><dd>${esc(d.date)}</dd><dt>Reported by</dt><dd>${d.by.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("<br>")}</dd><dt>Touches</dt><dd>${touch.map(b=>`<button class="lk" data-id="${b}">${esc(label(BY[b]))}</button>`).join(" ")}</dd></dl>`
-   +strip+`<a class="open" href="${esc(d._u)}" target="_blank" rel="noopener">${esc(d._ul)}</a>`
+   +strip+`<p class="vnote" id="actvis" hidden></p><a class="open" href="${esc(d._u)}" target="_blank" rel="noopener">${esc(d._ul)}</a>`
    +`<div class="more">${more}</div>`;
   el.scrollTop=0;el.classList.add("up");if(typeof markAbbr==="function")markAbbr(el);}
 function card(id){
@@ -2451,7 +2468,7 @@ function card(id){
   const org=isOrg(d),law=LAWOF[d.id],lead=LEAD[d.id],plan=PLAN[d.id],lk=docLink(d);
   let sum="";
   if(org)sum=esc(d.role||(d.placed&&d.placed.t)||"");
-  else if(d.says)sum=esc(d.says.q)+(d.says.cite?`<cite>${esc(d.says.cite)}</cite>`:"");
+  else if(d.says&&(d.says.q||d.says.t))sum=esc(d.says.q||d.says.t)+(d.says.cite?`<cite>${esc(d.says.cite)}</cite>`:"");
   const f=[];
   if(!org){
     if(d.current)f.push(["Published",esc(d.current)]);
@@ -2527,7 +2544,7 @@ function go(id){const d=BY[id];if(!d)return;if(d.kind==="act"){pickAct(id);retur
   if(d.cmd&&S.cmd!==d.cmd){S.cmd=d.cmd;$("#cmd").value=S.cmd}
   if(isOrg(d)||d.syn||d._svc){const o=d.syn?BY[d.of]:d._svc?BY[d._svc]:d;S.view="O";
     if(o.kind==="cong"){S.scope="C";S.focus=null}else if(o.id==="d_war"||o.up==="d_war"){S.scope="W"}else{S.scope="A";S.focus=o.kind==="dept"?o.id:o.up}
-  }else{S.view="P";if(S.scope==="W"&&d.kind==="other")S.scope="A"}
+  }else{S.view="P";if(S.scope==="C"||(S.scope==="W"&&d.kind==="other"))S.scope="A"}
   S.sel=id;S.card=true;render();
   if(P[id]){const r=$("#svg").getBoundingClientRect();VB.x=Math.min(VB.x,(r.width-cardW())/2-(P[id].x)*VB.k);VB.y=Math.min(VB.y,r.height/3-P[id].y*VB.k);apply()}
 }
@@ -2538,12 +2555,12 @@ function render(first){
 }
 /* changing the chart clears the chain. Picking a command keeps it. */
 const clr=()=>{S.sel=null;S.card=false};
-$("#vP").onclick=()=>{S.view="P";clr();render()};$("#vO").onclick=()=>{S.view="O";clr();render()};
-$("#sA").onclick=()=>{S.scope="A";S.focus=null;clr();render()};$("#sW").onclick=()=>{S.scope="W";clr();render()};$("#sC").onclick=()=>{S.scope="C";S.focus=null;clr();render()};
+$("#vP").onclick=()=>{S.view="P";if(S.scope==="C")S.scope="A";clr();render()};$("#vO").onclick=()=>{S.view="O";clr();render()};
+$("#sA").onclick=()=>{S.scope="A";S.focus=null;clr();render()};$("#sW").onclick=()=>{S.scope="W";clr();render()};$("#sC").onclick=()=>{S.scope="C";S.focus=null;S.view="O";clr();render()};
 $("#crumb").onclick=()=>{if(G.traced){pick(null);return}S.focus=null;S.sel=null;S.card=false;render()};
-function writeHash(){try{const p=new URLSearchParams();p.set("v",S.view);p.set("s",S.scope);if(S.cmd)p.set("c",S.cmd);if(S.act)p.set("x",S.act);if(S.focus)p.set("f",S.focus);if(S.sel)p.set("b",S.sel);history.replaceState(null,"","#"+p.toString())}catch(e){}}
+function writeHash(){try{const p=new URLSearchParams();p.set("v",S.view);p.set("s",S.scope);if(S.legacy)p.set("l","1");if(S.cmd)p.set("c",S.cmd);if(S.act)p.set("x",S.act);if(S.focus)p.set("f",S.focus);if(S.sel)p.set("b",S.sel);history.replaceState(null,"","#"+p.toString())}catch(e){}}
 function readHash(){try{const p=new URLSearchParams(location.hash.slice(1));if(["P","O"].includes(p.get("v")))S.view=p.get("v");if(["A","W","C"].includes(p.get("s")))S.scope=p.get("s");
-  const c=p.get("c");if(c&&COMMANDS[c]){S.cmd=c;$("#cmd").value=c}const x=p.get("x");if(x&&BY[x]&&BY[x].kind==="act"){S.act=x;$("#act").value=x;if(p.get("b")===x)S.full=true}const f=p.get("f");if(f==="law"){S.scope="C";S.focus=null}else if(f&&BY[f]&&BY[f].kind==="dept")S.focus=f;const b=p.get("b");if(b&&BY[b]){S.sel=b;S.card=true}}catch(e){}}
+  const c=p.get("c");if(c&&COMMANDS[c]){S.cmd=c;$("#cmd").value=c}const x=p.get("x");if(x&&BY[x]&&BY[x].kind==="act"){S.act=x;$("#act").value=x;if(p.get("b")===x)S.full=true}const f=p.get("f");if(f==="law"){S.scope="C";S.focus=null}else if(f&&BY[f]&&BY[f].kind==="dept")S.focus=f;const b=p.get("b");if(b&&BY[b]){S.sel=b;S.card=true}if(S.view==="P"&&S.scope==="C")S.view="O";S.legacy=p.get("l")==="1"}catch(e){}}
 $("#cl").onclick=()=>{const b=$("#cl"),u=location.href,done=ok=>{b.textContent=ok?"Copied":"Copy failed";setTimeout(()=>b.textContent="Copy link",1600)};
   const old=()=>{try{const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();const ok=document.execCommand("copy");i.remove();done(ok)}catch(e){done(false)}};
   try{navigator.clipboard.writeText(u).then(()=>done(true),old)}catch(e){old()}};
@@ -2567,6 +2584,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){hits.style.display=
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
 const as=$("#act");ACTIONS.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.code;as.appendChild(o)});
 function pickAct(id){S.act=id||"";as.value=S.act;S.focus=null;if(id){const a=BY[id];S.view="P";S.scope="A";S.cmd=a.cmd||"";$("#cmd").value=S.cmd;S.sel=id;S.card=true;S.full=true}else{S.sel=null;S.card=false}render();if(id&&phone())setTimeout(()=>reveal(id),320)}
+/* ties whose blocks are not on this chart: say where they are, with a switch (13 Dec 2026) */
+const warOrg=b=>b==="d_war"||(BY[b]&&BY[b].up==="d_war");
+function actVis(){const el=document.getElementById("actvis");if(!el)return;const a=S.act&&BY[S.act];
+  const miss=a?[...new Set(a.ties.map(t=>t.b))].filter(b=>BY[b]&&!P[b]):[];if(!miss.length){el.hidden=true;el.innerHTML="";return}
+  const nm=b=>esc(label(BY[b])),org=miss.filter(b=>isOrg(BY[b])),doc=miss.filter(b=>!isOrg(BY[b]));let h=[];
+  if(S.view==="P"&&org.length){const sc=org.every(warOrg)?"W":"A";h.push(`${org.length===1?"1 tie points to a block":org.length+" ties point to blocks"} shown in the Organizations view: ${org.map(nm).join(", ")}. <button class="vsw" data-v="O" data-s="${sc}">Show in Organizations</button>`)}
+  else if(S.view==="O"){if(doc.length)h.push(`${doc.length===1?"1 tie points to a document":doc.length+" ties point to documents"} shown in the Process view: ${doc.map(nm).join(", ")}. <button class="vsw" data-v="P" data-s="A">Show in Process</button>`);
+    if(org.length){const sc=S.scope!=="W"&&org.some(warOrg)?"W":S.scope!=="A"&&!org.every(warOrg)?"A":"";h.push(`${org.length===1?"1 tie points to a block":org.length+" ties point to blocks"} not on this chart: ${org.map(nm).join(", ")}.`+(sc?` <button class="vsw" data-v="O" data-s="${sc}">Show ${sc==="W"?"War Department":"Whole government"}</button>`:""))}}
+  if(!h.length){el.hidden=true;el.innerHTML="";return}el.innerHTML=h.join("<br>");el.hidden=false}
+$("#card").addEventListener("click",e=>{const b=e.target.closest(".vsw");if(!b)return;S.view=b.dataset.v;S.scope=b.dataset.s;S.focus=null;if(S.act){S.sel=S.act;S.card=true;S.full=true}render();if(S.act&&phone())setTimeout(()=>fitAct(S.act),360)});
+$("#key").addEventListener("click",e=>{if(e.target.closest("#lgc")){S.legacy=!S.legacy;render()}});
 /* ACTION SHEET, 8 Dec 2026 */
 function sheetHTML(d){const KS={a:"Applies",s:"Sourced from",c:"Conflicts with"};
  const nm=b=>BY[b]?label(BY[b]):b,full=b=>BY[b]&&BY[b].name&&BY[b].name!==label(BY[b])?BY[b].name:"";
@@ -2605,7 +2633,7 @@ readHash();render(true);
  /* clearing the action resets the command menu and the full view */
  const _pick=pickAct;pickAct=function(id){if(!id){S.cmd="";$("#cmd").value="";S.full=false}_pick(id);if(id&&phone())setTimeout(()=>fitAct(id),360)};
  /* switching charts keeps the action card open */
- ["vP","vO","sA","sW"].forEach(k=>{const el=$("#"+k),f=el.onclick;el.onclick=()=>{f();if(S.act){S.sel=S.act;S.card=true;S.full=true;render();if(phone())setTimeout(()=>fitAct(S.act),360)}}});
+ ["vP","vO","sA","sW","sC"].forEach(k=>{const el=$("#"+k),f=el.onclick;el.onclick=()=>{f();if(S.act){S.sel=S.act;S.card=true;S.full=true;render();if(phone())setTimeout(()=>fitAct(S.act),360)}}});
  /* Escape closes one layer at a time: sheet, then card, then the action */
  document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if($("#sheet").classList.contains("on")){closeSheet();e.stopImmediatePropagation();return}
